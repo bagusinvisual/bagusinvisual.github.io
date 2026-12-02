@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Pilih Foto Wedding — BAGUSINVISUAL</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#FF2E4C',
+                            dark: '#0A0A0C',
+                            card: '#121216',
+                            border: '#22222A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
+        });
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    </script>
+    <style>
+        .bg-pro-cinematic {
+            background-color: #0A0A0C;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(255, 46, 76, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 46, 76, 0.05) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-modal {
+            animation: modalFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0C; }
+        ::-webkit-scrollbar-thumb { background: #22222A; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF2E4C; }
+    </style>
+</head>
+<body style="background-color: #0A0A0C; color: #f1f5f9;" class="bg-brand-dark text-slate-100 antialiased font-sans selection:bg-brand-red selection:text-white bg-pro-cinematic min-h-screen flex flex-col justify-between pb-28">
+
+    <!-- NAVBAR HEADER -->
+    <header class="fixed top-0 w-full bg-brand-dark/80 backdrop-blur-xl z-40 border-b border-brand-border/60">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex justify-between items-center">
+            <a href="index.html" id="txt_brand_logo" class="text-xl font-extrabold tracking-wider">
+                BAGUS<span class="text-brand-red">INVISUAL</span>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <a id="headerWaBtn" href="#" target="_blank" class="bg-brand-red hover:bg-red-600 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-full transition shadow-lg shadow-brand-red/20 flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> <span id="txt_nav_contact_btn">Kontak Vendor</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WRAPPER -->
+    <main class="pt-28 px-4 sm:px-8 max-w-7xl mx-auto w-full flex-grow space-y-8">
+
+        <!-- PERINGATAN JIKA URL APPS SCRIPT BELUM DIISI -->
+        <div id="appsScriptWarning" class="hidden bg-amber-950/50 border border-amber-500/40 rounded-3xl p-5 sm:p-6 text-sm text-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <p class="font-bold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span id="txt_warning_script_title">URL Google Apps Script Belum Diatur</span>
+                </p>
+                <p id="txt_warning_script_desc" class="text-xs text-amber-200/80 leading-relaxed">
+                    Tempel URL Web App (<code class="bg-black/40 px-1.5 py-0.5 rounded text-white">.../exec</code>) ke variabel <code class="bg-black/40 px-1.5 py-0.5 rounded text-white">APPS_SCRIPT_URL</code> di dalam file <code class="bg-black/40 px-1.5 py-0.5 rounded text-white">pilih-foto.html</code>.
+                </p>
+            </div>
+            <button id="txt_warning_demo_btn" onclick="loadDemoPhotos()" class="shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                Coba Mode Demo
+            </button>
+        </div>
+
+        <!-- HEADER INFO KLIEN -->
+        <section id="clientHeaderCard" class="hidden bg-brand-card/90 backdrop-blur-xl border border-brand-border/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="clientCategoryBadge" class="text-[11px] font-bold uppercase tracking-wider text-brand-red bg-brand-red/15 border border-brand-red/30 px-3 py-1 rounded-full">
+                            Wedding Photo Selection
+                        </span>
+                        <span id="clientDateBadge" class="text-xs text-slate-400 font-medium">
+                            <i class="fa-regular fa-calendar me-1"></i> -
+                        </span>
+                        <span id="quotaBadge" class="hidden text-xs text-amber-300 bg-amber-950/60 border border-amber-500/30 px-3 py-0.5 rounded-full font-semibold">
+                            Kuota: 0 Foto
+                        </span>
+                    </div>
+                    <h1 id="displayClientName" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">-</h1>
+                    <div id="displayClientDesc" class="text-slate-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
+                        Silakan pilih foto yang Anda inginkan, berikan label penanda (seperti Cetak Album / Retouch) atau catatan khusus, lalu klik tombol <strong>Review & Submit</strong> di bagian bawah.
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap md:flex-col items-start md:items-end gap-2 shrink-0">
+                    <div id="vendorBadge" class="text-xs text-slate-300 bg-brand-dark border border-brand-border px-3.5 py-2 rounded-xl">
+                        <span id="txt_vendor_label_prefix">Vendor:</span> <span id="displayVendorName" class="font-bold text-white">Bagusinvisual</span>
+                    </div>
+                    <button onclick="resetAllSelections()" class="text-xs text-slate-400 hover:text-brand-red transition px-2 py-1">
+                        <i class="fa-solid fa-rotate-left me-1"></i> <span id="txt_reset_all_btn">Reset Semua Pilihan</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTER & SEARCH TOOLBAR -->
+        <section id="filterToolbar" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-brand-card/70 border border-brand-border rounded-2xl p-3 sm:p-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="setFilter('all')" id="filter-all" class="filter-btn bg-brand-red text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                    <span id="txt_filter_all_label">Semua</span> (<span id="countAll">0</span>)
+                </button>
+                <button onclick="setFilter('selected')" id="filter-selected" class="filter-btn bg-brand-dark text-slate-300 hover:text-white border border-brand-border text-xs font-semibold px-4 py-2 rounded-xl transition">
+                    <span id="txt_filter_selected_label">Sudah Dipilih</span> (<span id="countSelected">0</span>)
+                </button>
+                <button onclick="setFilter('unselected')" id="filter-unselected" class="filter-btn bg-brand-dark text-slate-300 hover:text-white border border-brand-border text-xs font-semibold px-4 py-2 rounded-xl transition">
+                    <span id="txt_filter_unselected_label">Belum Dipilih</span> (<span id="countUnselected">0</span>)
+                </button>
+            </div>
+
+            <div class="relative sm:w-64">
+                <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="searchFileInput" type="text" oninput="renderPhotoGrid()" placeholder="Cari nama file (mis. DSC01)..."
+                       class="w-full bg-brand-dark border border-brand-border focus:border-brand-red rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none">
+            </div>
+        </section>
+
+        <!-- LOADING INDICATOR -->
+        <div id="loadingState" class="hidden py-20 text-center space-y-4">
+            <div class="w-12 h-12 border-4 border-brand-border border-t-brand-red rounded-full animate-spin mx-auto"></div>
+            <p id="txt_loading_title" class="text-sm font-semibold text-slate-300">Memuat daftar foto dari Google Drive...</p>
+            <p id="txt_loading_subtitle" class="text-xs text-slate-500">Mohon tunggu beberapa detik sementara server membaca isi folder.</p>
+        </div>
+
+        <!-- ERROR / NO-ID STATE -->
+        <div id="errorState" class="hidden py-16 sm:py-20 text-center space-y-5 bg-brand-card/85 backdrop-blur-xl border border-brand-border rounded-3xl p-8 sm:p-12 shadow-2xl animate-modal">
+            <div class="w-16 h-16 rounded-2xl bg-brand-red/15 border border-brand-red/30 text-brand-red flex items-center justify-center text-2xl mx-auto">
+                <i id="errorIcon" class="fa-solid fa-link"></i>
+            </div>
+            <div class="space-y-2 max-w-md mx-auto">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white" id="errorTitle">Tautan Galeri Tidak Ditemukan</h3>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" id="errorMessage">
+                    Halaman ini hanya dapat diakses melalui tautan khusus yang diberikan oleh vendor. Silakan hubungi vendor untuk mendapatkan link pemilihan foto Anda.
+                </p>
+            </div>
+            <div id="errorActionWrap" class="hidden pt-2">
+                <a id="errorWaBtn" href="#" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-emerald-600/20">
+                    <i class="fa-brands fa-whatsapp text-base"></i> <span id="txt_no_id_wa_btn">Minta Link ke Vendor</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- PHOTO GRID -->
+        <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        </div>
+
+    </main>
+
+    <!-- FLOATING BOTTOM BAR -->
+    <div id="floatingBar" class="hidden fixed bottom-4 inset-x-4 z-30">
+        <div class="max-w-4xl mx-auto bg-brand-card/95 backdrop-blur-xl border border-brand-border shadow-2xl rounded-2xl px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-red/15 border border-brand-red/30 flex items-center justify-center text-brand-red font-extrabold text-sm">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <div>
+                    <p id="txt_floating_label" class="text-xs text-slate-400">Foto Terpilih</p>
+                    <p class="text-sm sm:text-base font-extrabold text-white">
+                        <span id="floatingSelectedCount" class="text-brand-red">0</span>
+                        <span id="floatingMaxCount" class="text-slate-400 font-medium text-xs sm:text-sm"> foto</span>
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="openSubmitModal()" class="bg-brand-red hover:bg-red-600 text-white text-xs sm:text-sm font-bold px-5 sm:px-6 py-3 rounded-xl transition shadow-lg shadow-brand-red/25 flex items-center gap-2">
+                <span id="txt_floating_submit_btn">Review & Submit</span>
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL (PREVIEW FOTO BESAR + PENANDAAN) -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md">
+        <div onclick="closeLightbox()" class="absolute inset-0"></div>
+
+        <div class="relative w-full max-w-5xl bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal flex flex-col max-h-[92vh]">
+            <div class="px-5 py-3.5 border-b border-brand-border flex justify-between items-center bg-brand-dark/80">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="lbIndexBadge" class="text-xs font-bold bg-brand-red/20 text-brand-red px-2.5 py-1 rounded-lg">#1</span>
+                    <h3 id="lbFileName" class="font-bold text-sm sm:text-base text-white truncate">IMG_0001.JPG</h3>
+                </div>
+                <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-brand-red flex items-center justify-center transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="relative flex-grow bg-black flex items-center justify-center overflow-hidden min-h-[280px] sm:min-h-[420px]">
+                <button onclick="navigateLightbox(-1)" class="absolute left-3 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition border border-white/10">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <img id="lbImage" src="" alt="Preview" class="max-h-[58vh] w-auto object-contain select-none">
+
+                <button onclick="navigateLightbox(1)" class="absolute right-3 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition border border-white/10">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-brand-card border-t border-brand-border space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button id="lbToggleSelectBtn" onclick="toggleSelectFromLightbox()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i> <span>Pilih Foto Ini</span>
+                    </button>
+
+                    <div id="lbTagsContainer" class="flex flex-wrap gap-1.5">
+                    </div>
+                </div>
+
+                <div>
+                    <input id="lbNoteInput" type="text" oninput="updateNoteFromLightbox(this.value)"
+                           placeholder="Tambahkan catatan khusus untuk foto ini (opsional)..."
+                           class="w-full bg-brand-dark border border-brand-border focus:border-brand-red rounded-xl px-4 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL HASIL SUBMIT & KIRIM KE VENDOR -->
+    <div id="submitModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+        <div onclick="closeSubmitModal()" class="absolute inset-0"></div>
+
+        <div class="relative w-full max-w-2xl bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 border-b border-brand-border flex justify-between items-center bg-brand-dark/60">
+                <div>
+                    <h3 id="txt_submit_modal_title" class="font-bold text-base sm:text-lg text-white">Daftar Foto Terpilih</h3>
+                    <p id="txt_submit_modal_subtitle" class="text-xs text-slate-400">Periksa kembali daftar foto sebelum dikirim ke vendor.</p>
+                </div>
+                <button onclick="closeSubmitModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-brand-red flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 flex-grow">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label id="txt_submit_client_label" class="text-[11px] font-semibold text-slate-400 block mb-1">Nama Klien / Pasangan</label>
+                        <input id="submitClientNameInput" type="text" oninput="refreshSummaryText()" placeholder="Nama Anda"
+                               class="w-full bg-brand-dark border border-brand-border focus:border-brand-red rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white">
+                    </div>
+                    <div>
+                        <label id="txt_submit_note_label" class="text-[11px] font-semibold text-slate-400 block mb-1">Catatan Tambahan (Opsional)</label>
+                        <input id="submitGeneralNoteInput" type="text" oninput="refreshSummaryText()" placeholder="Misal: Tone warna cerah natural"
+                               class="w-full bg-brand-dark border border-brand-border focus:border-brand-red rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label id="txt_submit_preview_label" class="text-xs font-bold text-slate-300">Preview Pesan / Daftar File:</label>
+                        <span id="summaryCountBadge" class="text-xs font-bold text-brand-red">0 Foto</span>
+                    </div>
+                    <textarea id="summaryOutputBox" rows="10" readonly
+                              class="w-full bg-brand-dark border border-brand-border rounded-2xl p-4 text-xs font-mono text-slate-200 leading-relaxed focus:outline-none"></textarea>
+                </div>
+
+                <p id="waLengthNotice" class="hidden text-[11px] text-amber-300 bg-amber-950/50 border border-amber-500/30 rounded-xl p-3">
+                    <i class="fa-solid fa-circle-info me-1"></i> <span id="txt_submit_wa_notice">Karena jumlah foto cukup banyak, klik tombol <strong>Kirim ke WhatsApp</strong> akan otomatis menyalin seluruh daftar ke clipboard—Anda tinggal menekan <strong>Tempel (Paste)</strong> di chat WhatsApp vendor.</span>
+                </p>
+            </div>
+
+            <div class="px-6 py-4 border-t border-brand-border bg-brand-dark/60 flex flex-wrap items-center justify-end gap-3">
+                <button onclick="downloadListTxt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i> <span id="txt_submit_download_btn">Download .TXT</span>
+                </button>
+                <button id="copyListBtn" onclick="copySummaryList()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-regular fa-copy"></i> <span id="txt_submit_copy_btn">Salin Daftar</span>
+                </button>
+                <button onclick="sendToVendorWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-600/20 flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> <span id="txt_submit_wa_btn">Kirim ke WhatsApp Vendor</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM WEB POP-UP DIALOG -->
+    <div id="customDialogModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div onclick="resolveCustomDialog(false)" class="absolute inset-0"></div>
+
+        <div class="relative w-full max-w-md bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-7 shadow-2xl z-10 animate-modal space-y-5">
+            <div class="flex items-start gap-4">
+                <div id="dialogIconBox" class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg shrink-0">
+                    <i id="dialogIcon" class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="space-y-1.5">
+                    <h3 id="dialogTitle" class="text-base sm:text-lg font-bold text-white leading-snug">Konfirmasi</h3>
+                    <p id="dialogMessage" class="text-xs sm:text-sm text-slate-300 leading-relaxed">-</p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button id="dialogCancelBtn" type="button" onclick="resolveCustomDialog(false)"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-brand-dark hover:bg-slate-800 border border-brand-border transition">
+                    Batal
+                </button>
+                <button id="dialogConfirmBtn" type="button" onclick="resolveCustomDialog(true)"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-red hover:bg-red-600 transition shadow-lg shadow-brand-red/20">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT ENGINE -->
+    <script>
+        // =========================================================================
+        // 1. KONFIGURASI UTAMA
+        // =========================================================================
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxh1T6vLD10r1qKtXNf_Da0Bk7nCLby8OQKB7dsa9ReQ3b7h264nnl_gS22bDeLhllLxA/exec";
+
+        const CLIENT_DATA_FOLDER = "foto-client";
+        const PAGE_SETTING_FILE = "foto-client/setting-halaman-foto.txt";
+
+        // Default fallback untuk seluruh teks halaman (ditimpa oleh setting-halaman-foto.txt)
+        const PAGE_TEXT = {
+            brand_logo: 'BAGUS<span class="text-brand-red">INVISUAL</span>',
+            page_title: 'Pilih Foto Wedding — BAGUSINVISUAL',
+            page_title_prefix: 'Pilih Foto:',
+            available_tags: 'Cetak Album, Edit Retouch, Hitam Putih, Cetak Besar',
+
+            nav_contact_btn: 'Kontak Vendor',
+
+            warning_script_title: 'URL Google Apps Script Belum Diatur',
+            warning_script_desc: 'Tempel URL Web App (<code class="bg-black/40 px-1.5 py-0.5 rounded text-white">.../exec</code>) ke variabel <code class="bg-black/40 px-1.5 py-0.5 rounded text-white">APPS_SCRIPT_URL</code> di dalam file <code class="bg-black/40 px-1.5 py-0.5 rounded text-white">pilih-foto.html</code>.',
+            warning_demo_btn: 'Coba Mode Demo',
+
+            no_id_title: 'Tautan Galeri Tidak Ditemukan',
+            no_id_msg: 'Halaman ini hanya dapat diakses melalui tautan khusus yang diberikan oleh vendor. Silakan hubungi vendor untuk mendapatkan link pemilihan foto Anda.',
+            no_id_wa_btn: 'Minta Link ke Vendor',
+            no_id_wa_prefill: 'Halo {vendor}, boleh minta link khusus untuk pemilihan foto saya?',
+
+            default_client_name: 'Galeri Pemilihan Foto',
+            default_category: 'Wedding Photo Selection',
+            default_date_label: 'Client Gallery',
+            quota_badge_prefix: 'Kuota Paket:',
+            quota_unit: 'Foto',
+            default_client_desc: 'Silakan pilih foto yang Anda inginkan, berikan label penanda (seperti Cetak Album / Retouch) atau catatan khusus, lalu klik tombol <strong>Review & Submit</strong> di bagian bawah.',
+            vendor_label_prefix: 'Vendor:',
+            default_vendor_name: 'Bagusinvisual',
+            reset_all_btn: 'Reset Semua Pilihan',
+
+            filter_all_label: 'Semua',
+            filter_selected_label: 'Sudah Dipilih',
+            filter_unselected_label: 'Belum Dipilih',
+            search_placeholder: 'Cari nama file (mis. DSC01)...',
+
+            loading_title: 'Memuat daftar foto dari Google Drive...',
+            loading_subtitle: 'Mohon tunggu beberapa detik sementara server membaca isi folder.',
+            error_default_title: 'Gagal Memuat Foto',
+            error_default_msg: 'Pastikan folder foto tersedia dan izin aksesnya sudah diatur oleh vendor.',
+            error_not_found_title: 'Data Klien Tidak Ditemukan',
+            error_not_found_msg: 'Tautan galeri tidak valid atau data tidak ditemukan. Silakan periksa kembali link Anda atau hubungi vendor.',
+            error_no_drive_title: 'Folder Foto Belum Tersedia',
+            error_no_drive_msg: 'Vendor belum menautkan folder foto untuk galeri ini. Silakan hubungi vendor untuk konfirmasi.',
+            error_no_script_title: 'URL Google Apps Script Diperlukan',
+            error_no_script_msg: 'Silakan tempel URL Web App Apps Script ke dalam APPS_SCRIPT_URL di kode pilih-foto.html.',
+            error_empty_folder_title: 'Folder Kosong',
+            error_empty_folder_msg: 'Tidak ditemukan file gambar di dalam folder Google Drive tersebut.',
+            error_fetch_drive_title: 'Gagal Membaca Folder Drive',
+            grid_empty_filter_msg: 'Tidak ada foto yang cocok dengan filter saat ini.',
+
+            card_select_btn: 'Pilih Foto',
+            card_selected_btn: 'Foto Terpilih',
+            card_select_tooltip: 'Pilih foto ini',
+            card_unselect_tooltip: 'Batalkan pilihan',
+            card_note_placeholder: 'Catatan foto (opsional)...',
+            floating_label: 'Foto Terpilih',
+            floating_submit_btn: 'Review & Submit',
+
+            lb_select_btn: 'Pilih Foto Ini',
+            lb_selected_btn: 'Foto Terpilih',
+            lb_note_placeholder: 'Tambahkan catatan khusus untuk foto ini (opsional)...',
+
+            submit_modal_title: 'Daftar Foto Terpilih',
+            submit_modal_subtitle: 'Periksa kembali daftar foto sebelum dikirim ke vendor.',
+            submit_client_label: 'Nama Klien / Pasangan',
+            submit_client_placeholder: 'Nama Anda',
+            submit_note_label: 'Catatan Tambahan (Opsional)',
+            submit_note_placeholder: 'Misal: Tone warna cerah natural',
+            submit_preview_label: 'Preview Pesan / Daftar File:',
+            submit_wa_notice: 'Karena jumlah foto cukup banyak, klik tombol <strong>Kirim ke WhatsApp</strong> akan otomatis menyalin seluruh daftar ke clipboard—Anda tinggal menekan <strong>Tempel (Paste)</strong> di chat WhatsApp vendor.',
+            submit_download_btn: 'Download .TXT',
+            submit_copy_btn: 'Salin Daftar',
+            submit_copied_btn: 'Tersalin!',
+            submit_wa_btn: 'Kirim ke WhatsApp Vendor',
+
+            dialog_default_confirm: 'OK',
+            dialog_default_cancel: 'Batal',
+            dialog_default_ok: 'Mengerti',
+            dialog_quota_title: 'Kuota Paket Tercapai',
+            dialog_quota_msg: 'Kuota paket Anda adalah {max} foto. Tetap tandai foto tambahan ini?',
+            dialog_quota_confirm: 'Tetap Tandai',
+            dialog_reset_title: 'Reset Semua Pilihan?',
+            dialog_reset_msg: 'Semua foto yang sudah ditandai beserta label dan catatannya akan dihapus.',
+            dialog_reset_confirm: 'Ya, Reset',
+            dialog_empty_submit_title: 'Belum Ada Foto Dipilih',
+            dialog_empty_submit_msg: 'Silakan pilih dan tandai minimal 1 foto terlebih dahulu sebelum melakukan submit.',
+            dialog_no_wa_title: 'Daftar Foto Tersalin',
+            dialog_no_wa_msg: 'Nomor WhatsApp vendor belum diatur. Daftar pilihan foto sudah otomatis disalin ke clipboard Anda.',
+
+            export_header_prefix: '*LIST PILIHAN FOTO — {client}*',
+            export_date_label: 'Tanggal:',
+            export_total_label: 'Total Terpilih:',
+            export_drive_label: 'Folder Drive:',
+            export_note_prefix: 'Catatan:',
+            export_general_note_label: 'Catatan Tambahan:',
+            export_wa_long_intro: 'Halo {vendor}, berikut list pilihan foto untuk *{client}* (daftar lengkap sudah saya salin dan akan saya tempel di bawah ini):'
+        };
+
+        let AVAILABLE_TAGS = [];
+
+        function getAvailableTags() {
+            return PAGE_TEXT.available_tags
+                .split(',')
+                .map(t => t.trim())
+                .filter(Boolean);
+        }
+
+        async function loadPageSettings() {
+            try {
+                const response = await fetch(PAGE_SETTING_FILE);
+                if (response.ok) {
+                    const text = await response.text();
+                    const lines = text.trim().split('\n');
+
+                    lines.forEach(line => {
+                        const trimmedLine = line.trim();
+                        if (!trimmedLine || trimmedLine.startsWith('#')) return;
+
+                        const [key, ...valArray] = trimmedLine.split('|').map(s => s.trim());
+                        const val = valArray.join('|');
+                        if (key) {
+                            PAGE_TEXT[key] = val;
+                        }
+                    });
+                }
+            } catch (error) {
+                console.warn(`Gagal memuat ${PAGE_SETTING_FILE}, menggunakan teks default.`, error);
+            }
+
+            AVAILABLE_TAGS = getAvailableTags();
+            applyStaticPageTexts();
+        }
+
+        function applyStaticPageTexts() {
+            document.title = PAGE_TEXT.page_title;
+
+            Object.keys(PAGE_TEXT).forEach(key => {
+                const el = document.getElementById(`txt_${key}`);
+                if (el) el.innerHTML = PAGE_TEXT[key];
+            });
+
+            const placeholderMap = {
+                searchFileInput: PAGE_TEXT.search_placeholder,
+                lbNoteInput: PAGE_TEXT.lb_note_placeholder,
+                submitClientNameInput: PAGE_TEXT.submit_client_placeholder,
+                submitGeneralNoteInput: PAGE_TEXT.submit_note_placeholder
+            };
+
+            Object.entries(placeholderMap).forEach(([id, text]) => {
+                const inputEl = document.getElementById(id);
+                if (inputEl) inputEl.placeholder = text;
+            });
+
+            const errTitle = document.getElementById('errorTitle');
+            const errMsg = document.getElementById('errorMessage');
+            if (errTitle) errTitle.innerText = PAGE_TEXT.error_default_title;
+            if (errMsg) errMsg.innerText = PAGE_TEXT.error_default_msg;
+
+            projectMeta.name = PAGE_TEXT.default_client_name;
+            projectMeta.category = PAGE_TEXT.default_category;
+            projectMeta.vendor_name = PAGE_TEXT.default_vendor_name;
+        }
+
+        // =========================================================================
+        // 2. CUSTOM POP-UP MODAL ENGINE
+        // =========================================================================
+        let dialogResolver = null;
+
+        function openCustomDialog({
+            title,
+            message,
+            confirmText = PAGE_TEXT.dialog_default_confirm,
+            cancelText = PAGE_TEXT.dialog_default_cancel,
+            showCancel = true,
+            variant = 'warning'
+        }) {
+            return new Promise((resolve) => {
+                dialogResolver = resolve;
+
+                const modal = document.getElementById('customDialogModal');
+                const iconBox = document.getElementById('dialogIconBox');
+                const iconEl = document.getElementById('dialogIcon');
+                const titleEl = document.getElementById('dialogTitle');
+                const msgEl = document.getElementById('dialogMessage');
+                const cancelBtn = document.getElementById('dialogCancelBtn');
+                const confirmBtn = document.getElementById('dialogConfirmBtn');
+
+                titleEl.innerText = title;
+                msgEl.innerText = message;
+                confirmBtn.innerText = confirmText;
+                cancelBtn.innerText = cancelText;
+
+                if (showCancel) {
+                    cancelBtn.classList.remove('hidden');
+                } else {
+                    cancelBtn.classList.add('hidden');
+                }
+
+                if (variant === 'danger') {
+                    iconBox.className = "w-11 h-11 rounded-2xl bg-brand-red/15 border border-brand-red/30 text-brand-red flex items-center justify-center text-lg shrink-0";
+                    iconEl.className = "fa-solid fa-trash-can";
+                } else if (variant === 'info') {
+                    iconBox.className = "w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg shrink-0";
+                    iconEl.className = "fa-solid fa-circle-info";
+                } else {
+                    iconBox.className = "w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg shrink-0";
+                    iconEl.className = "fa-solid fa-triangle-exclamation";
+                }
+
+                modal.classList.remove('hidden');
+                confirmBtn.focus();
+            });
+        }
+
+        function resolveCustomDialog(result) {
+            const modal = document.getElementById('customDialogModal');
+            modal.classList.add('hidden');
+            if (dialogResolver) {
+                const fn = dialogResolver;
+                dialogResolver = null;
+                fn(result);
+            }
+        }
+
+        function showCustomConfirm(options) {
+            return openCustomDialog({ showCancel: true, ...options });
+        }
+
+        function showCustomAlert(options) {
+            return openCustomDialog({ showCancel: false, confirmText: PAGE_TEXT.dialog_default_ok, ...options });
+        }
+
+        // =========================================================================
+        // 3. STATE APLIKASI
+        // =========================================================================
+        let photos = [];
+        let selections = {};
+        let currentFilter = 'all';
+        let currentFolderId = '';
+        let currentLightboxIndex = 0;
+
+        let projectMeta = {
+            clientId: '',
+            name: PAGE_TEXT.default_client_name,
+            category: PAGE_TEXT.default_category,
+            date: '',
+            desc: '',
+            drive: '',
+            max_select: 0,
+            vendor_name: PAGE_TEXT.default_vendor_name,
+            vendor_nomor: ''
+        };
+
+        // =========================================================================
+        // 4. HELPER & PARSER
+        // =========================================================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJsStr(str) {
+            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function extractFolderId(input) {
+            if (!input) return null;
+            const trimmed = input.trim();
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(trimmed)) return trimmed;
+            const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+            if (folderMatch) return folderMatch[1];
+            const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idParamMatch) return idParamMatch[1];
+            return null;
+        }
+
+        function formatWaNumber(raw) {
+            if (!raw) return '';
+            const clean = raw.replace(/[^0-9]/g, '');
+            if (!clean) return '';
+            return clean.startsWith('0') ? '62' + clean.slice(1) : clean;
+        }
+
+        function getStorageKey() {
+            return `bagusinvisual_proofing_${projectMeta.clientId || currentFolderId || 'default'}`;
+        }
+
+        function saveSelectionsToStorage() {
+            try {
+                localStorage.setItem(getStorageKey(), JSON.stringify(selections));
+            } catch (e) {
+                console.warn("Gagal menyimpan ke localStorage", e);
+            }
+        }
+
+        function loadSelectionsFromStorage() {
+            try {
+                const raw = localStorage.getItem(getStorageKey());
+                if (raw) selections = JSON.parse(raw);
+            } catch (e) {
+                selections = {};
+            }
+        }
+
+        function parseClientTxtContent(text, defaultObj) {
+            const result = { ...defaultObj };
+            const lines = text.split('\n');
+            let currentKey = null;
+            let isMultiLine = false;
+            let multiLineValue = [];
+
+            lines.forEach(line => {
+                const trimmed = line.trim();
+
+                if (trimmed === '///') {
+                    if (isMultiLine) {
+                        if (currentKey) {
+                            result[currentKey] = multiLineValue.join('<br>').trim();
+                        }
+                        isMultiLine = false;
+                        currentKey = null;
+                        multiLineValue = [];
+                    } else {
+                        isMultiLine = true;
+                    }
+                    return;
+                }
+
+                if (isMultiLine) {
+                    multiLineValue.push(trimmed);
+                    return;
+                }
+
+                if (!trimmed || trimmed.startsWith('#') || trimmed === '---') return;
+
+                const colonIndex = trimmed.indexOf(':');
+                if (colonIndex !== -1) {
+                    const key = trimmed.slice(0, colonIndex).trim().toLowerCase();
+                    const val = trimmed.slice(colonIndex + 1).trim();
+
+                    if (key in result) {
+                        currentKey = key;
+                        result[key] = key === 'max_select' ? (parseInt(val) || 0) : val;
+                    }
+                }
+            });
+
+            return result;
+        }
+
+        // =========================================================================
+        // 5. LOAD DATA DARI ABOUTME.TXT & FOTO-CLIENT/*.TXT
+        // =========================================================================
+        async function loadDefaultVendorContact() {
+            try {
+                const res = await fetch('aboutme.txt');
+                if (!res.ok) return;
+                const text = await res.text();
+                text.split('\n').forEach(line => {
+                    if (!line.trim() || line.trim().startsWith('#')) return;
+                    const [key, val] = line.split('|').map(s => s.trim());
+                    if (key === 'hp' && !projectMeta.vendor_nomor) {
+                        projectMeta.vendor_nomor = val;
+                    }
+                });
+                updateHeaderWaLink();
+            } catch (e) {
+                console.warn("aboutme.txt tidak termuat");
+            }
+        }
+
+        function updateHeaderWaLink() {
+            const waNum = formatWaNumber(projectMeta.vendor_nomor);
+            const btn = document.getElementById('headerWaBtn');
+            if (waNum && btn) {
+                btn.href = `https://wa.me/${waNum}`;
+            }
+        }
+
+        async function initPage() {
+            await loadDefaultVendorContact();
+
+            if (!APPS_SCRIPT_URL) {
+                document.getElementById('appsScriptWarning').classList.remove('hidden');
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const clientId = params.get('id');
+
+            if (clientId && clientId.trim() !== '') {
+                projectMeta.clientId = clientId.trim();
+                await loadClientTxt(projectMeta.clientId);
+            } else {
+                showNoIdState();
+            }
+        }
+
+        function showNoIdState() {
+            showError(
+                PAGE_TEXT.no_id_title,
+                PAGE_TEXT.no_id_msg,
+                { iconClass: 'fa-solid fa-link', showWaCta: true }
+            );
+        }
+
+        async function loadClientTxt(clientId) {
+            try {
+                const res = await fetch(`${CLIENT_DATA_FOLDER}/${clientId}.txt`);
+                if (!res.ok) throw new Error("Data klien tidak ditemukan");
+
+                const text = await res.text();
+                projectMeta = parseClientTxtContent(text, projectMeta);
+
+                updateHeaderWaLink();
+                applyHeaderUI();
+
+                const folderId = extractFolderId(projectMeta.drive);
+                if (folderId) {
+                    await fetchDriveFolderPhotos(folderId);
+                } else {
+                    showError(
+                        PAGE_TEXT.error_no_drive_title,
+                        PAGE_TEXT.error_no_drive_msg,
+                        { iconClass: 'fa-solid fa-folder-open', showWaCta: true }
+                    );
+                }
+            } catch (err) {
+                showError(
+                    PAGE_TEXT.error_not_found_title,
+                    PAGE_TEXT.error_not_found_msg,
+                    { iconClass: 'fa-solid fa-circle-exclamation', showWaCta: true }
+                );
+            }
+        }
+
+        function applyHeaderUI() {
+            const brandPlain = PAGE_TEXT.brand_logo.replace(/<[^>]*>/g, '').trim() || 'BAGUSINVISUAL';
+            document.title = `${PAGE_TEXT.page_title_prefix} ${projectMeta.name} — ${brandPlain}`;
+            document.getElementById('displayClientName').innerText = projectMeta.name;
+            document.getElementById('submitClientNameInput').value = projectMeta.name;
+            document.getElementById('clientCategoryBadge').innerText = projectMeta.category || PAGE_TEXT.default_category;
+            document.getElementById('clientDateBadge').innerHTML = `<i class="fa-regular fa-calendar me-1"></i> ${escapeHtml(projectMeta.date || PAGE_TEXT.default_date_label)}`;
+            document.getElementById('displayVendorName').innerText = projectMeta.vendor_name || PAGE_TEXT.default_vendor_name;
+
+            document.getElementById('displayClientDesc').innerHTML = projectMeta.desc || PAGE_TEXT.default_client_desc;
+
+            if (projectMeta.max_select > 0) {
+                const qBadge = document.getElementById('quotaBadge');
+                qBadge.innerText = `${PAGE_TEXT.quota_badge_prefix} ${projectMeta.max_select} ${PAGE_TEXT.quota_unit}`;
+                qBadge.classList.remove('hidden');
+            }
+
+            document.getElementById('clientHeaderCard').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 6. MENGAMBIL DAFTAR FOTO VIA GOOGLE APPS SCRIPT WEB APP
+        // =========================================================================
+        async function fetchDriveFolderPhotos(folderId) {
+            currentFolderId = folderId;
+            loadSelectionsFromStorage();
+
+            document.getElementById('errorState').classList.add('hidden');
+            document.getElementById('photoGrid').innerHTML = '';
+            document.getElementById('loadingState').classList.remove('hidden');
+
+            if (!APPS_SCRIPT_URL) {
+                document.getElementById('loadingState').classList.add('hidden');
+                showError(PAGE_TEXT.error_no_script_title, PAGE_TEXT.error_no_script_msg);
+                return;
+            }
+
+            try {
+                const requestUrl = `${APPS_SCRIPT_URL}?folderId=${encodeURIComponent(folderId)}`;
+                const response = await fetch(requestUrl);
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                const allFiles = data.files || [];
+
+                photos = allFiles.map((f, idx) => ({
+                    id: f.id,
+                    name: f.name,
+                    index: idx + 1,
+                    thumbUrl: `https://lh3.googleusercontent.com/d/${f.id}=s700`,
+                    fullUrl: `https://lh3.googleusercontent.com/d/${f.id}=s1600`
+                }));
+
+                document.getElementById('loadingState').classList.add('hidden');
+
+                if (photos.length === 0) {
+                    showError(PAGE_TEXT.error_empty_folder_title, PAGE_TEXT.error_empty_folder_msg, { showWaCta: true });
+                    return;
+                }
+
+                document.getElementById('filterToolbar').classList.remove('hidden');
+                document.getElementById('floatingBar').classList.remove('hidden');
+                updateCounters();
+                renderPhotoGrid();
+
+            } catch (err) {
+                document.getElementById('loadingState').classList.add('hidden');
+                showError(PAGE_TEXT.error_fetch_drive_title, err.message, { showWaCta: true });
+            }
+        }
+
+        function loadDemoPhotos() {
+            currentFolderId = 'demo_wedding_2026';
+            if (projectMeta.max_select === 0) projectMeta.max_select = 6;
+            loadSelectionsFromStorage();
+            applyHeaderUI();
+
+            const sampleImages = [
+                "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
+                "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800",
+                "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800",
+                "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=800",
+                "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800",
+                "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=800",
+                "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800"
+            ];
+
+            photos = sampleImages.map((url, i) => ({
+                id: `demo_file_${i + 1}`,
+                name: `WEDDING_00${i + 1}.JPG`,
+                index: i + 1,
+                thumbUrl: url,
+                fullUrl: url
+            }));
+
+            document.getElementById('errorState').classList.add('hidden');
+            document.getElementById('filterToolbar').classList.remove('hidden');
+            document.getElementById('floatingBar').classList.remove('hidden');
+            updateCounters();
+            renderPhotoGrid();
+        }
+
+        function showError(title, message, options = {}) {
+            const { iconClass = 'fa-solid fa-circle-exclamation', showWaCta = false } = options;
+            const iconEl = document.getElementById('errorIcon');
+            if (iconEl) iconEl.className = iconClass;
+
+            document.getElementById('errorTitle').innerText = title;
+            document.getElementById('errorMessage').innerText = message;
+
+            const actionWrap = document.getElementById('errorActionWrap');
+            const waBtn = document.getElementById('errorWaBtn');
+            const waNum = formatWaNumber(projectMeta.vendor_nomor);
+
+            if (showWaCta && waNum && actionWrap && waBtn) {
+                const prefill = PAGE_TEXT.no_id_wa_prefill.replace('{vendor}', projectMeta.vendor_name || 'Kak');
+                waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(prefill)}`;
+                actionWrap.classList.remove('hidden');
+            } else if (actionWrap) {
+                actionWrap.classList.add('hidden');
+            }
+
+            document.getElementById('errorState').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 7. LOGIKA PEMILIHAN, PENANDAAN & RENDER GRID
+        // =========================================================================
+        function isPhotoSelected(fileId) {
+            return Boolean(selections[fileId] && selections[fileId].selected);
+        }
+
+        async function toggleSelectPhoto(fileId) {
+            if (isPhotoSelected(fileId)) {
+                selections[fileId].selected = false;
+            } else {
+                const currentSelectedCount = Object.values(selections).filter(s => s.selected).length;
+                if (projectMeta.max_select > 0 && currentSelectedCount >= projectMeta.max_select) {
+                    const proceed = await showCustomConfirm({
+                        title: PAGE_TEXT.dialog_quota_title,
+                        message: PAGE_TEXT.dialog_quota_msg.replace('{max}', projectMeta.max_select),
+                        confirmText: PAGE_TEXT.dialog_quota_confirm,
+                        cancelText: PAGE_TEXT.dialog_default_cancel,
+                        variant: 'warning'
+                    });
+                    if (!proceed) return;
+                }
+                if (!selections[fileId]) {
+                    selections[fileId] = { selected: true, tags: [], note: '' };
+                } else {
+                    selections[fileId].selected = true;
+                }
+            }
+            saveSelectionsToStorage();
+            updateCounters();
+            renderPhotoGrid();
+        }
+
+        async function togglePhotoTag(fileId, tag) {
+            if (!isPhotoSelected(fileId)) {
+                const currentSelectedCount = Object.values(selections).filter(s => s.selected).length;
+                if (projectMeta.max_select > 0 && currentSelectedCount >= projectMeta.max_select) {
+                    const proceed = await showCustomConfirm({
+                        title: PAGE_TEXT.dialog_quota_title,
+                        message: PAGE_TEXT.dialog_quota_msg.replace('{max}', projectMeta.max_select),
+                        confirmText: PAGE_TEXT.dialog_quota_confirm,
+                        cancelText: PAGE_TEXT.dialog_default_cancel,
+                        variant: 'warning'
+                    });
+                    if (!proceed) return;
+                }
+            }
+
+            if (!selections[fileId]) {
+                selections[fileId] = { selected: true, tags: [tag], note: '' };
+            } else {
+                selections[fileId].selected = true;
+                const idx = selections[fileId].tags.indexOf(tag);
+                if (idx > -1) {
+                    selections[fileId].tags.splice(idx, 1);
+                } else {
+                    selections[fileId].tags.push(tag);
+                }
+            }
+            saveSelectionsToStorage();
+            updateCounters();
+            renderPhotoGrid();
+        }
+
+        function updatePhotoNote(fileId, noteText) {
+            if (!selections[fileId]) {
+                selections[fileId] = { selected: true, tags: [], note: noteText };
+            } else {
+                selections[fileId].note = noteText;
+            }
+            saveSelectionsToStorage();
+        }
+
+        async function resetAllSelections() {
+            const ok = await showCustomConfirm({
+                title: PAGE_TEXT.dialog_reset_title,
+                message: PAGE_TEXT.dialog_reset_msg,
+                confirmText: PAGE_TEXT.dialog_reset_confirm,
+                cancelText: PAGE_TEXT.dialog_default_cancel,
+                variant: 'danger'
+            });
+            if (!ok) return;
+
+            selections = {};
+            saveSelectionsToStorage();
+            updateCounters();
+            renderPhotoGrid();
+        }
+
+        function setFilter(filterMode) {
+            currentFilter = filterMode;
+            ['all', 'selected', 'unselected'].forEach(mode => {
+                const btn = document.getElementById(`filter-${mode}`);
+                if (mode === filterMode) {
+                    btn.className = "filter-btn bg-brand-red text-white text-xs font-bold px-4 py-2 rounded-xl transition";
+                } else {
+                    btn.className = "filter-btn bg-brand-dark text-slate-300 hover:text-white border border-brand-border text-xs font-semibold px-4 py-2 rounded-xl transition";
+                }
+            });
+            renderPhotoGrid();
+        }
+
+        function updateCounters() {
+            const total = photos.length;
+            const selectedCount = photos.filter(p => isPhotoSelected(p.id)).length;
+            const unselectedCount = total - selectedCount;
+
+            document.getElementById('countAll').innerText = total;
+            document.getElementById('countSelected').innerText = selectedCount;
+            document.getElementById('countUnselected').innerText = unselectedCount;
+
+            document.getElementById('floatingSelectedCount').innerText = selectedCount;
+            document.getElementById('floatingMaxCount').innerText = projectMeta.max_select > 0
+                ? ` / ${projectMeta.max_select} ${PAGE_TEXT.quota_unit}`
+                : ` ${PAGE_TEXT.quota_unit}`;
+        }
+
+        function renderPhotoGrid() {
+            const grid = document.getElementById('photoGrid');
+            const keyword = document.getElementById('searchFileInput').value.trim().toLowerCase();
+
+            const filtered = photos.filter(p => {
+                const selected = isPhotoSelected(p.id);
+                if (currentFilter === 'selected' && !selected) return false;
+                if (currentFilter === 'unselected' && selected) return false;
+                if (keyword && !p.name.toLowerCase().includes(keyword)) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-16 text-center text-slate-500 text-sm">${escapeHtml(PAGE_TEXT.grid_empty_filter_msg)}</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(photo => {
+                const selData = selections[photo.id] || { selected: false, tags: [], note: '' };
+                const isSelected = selData.selected;
+                const safeName = escapeHtml(photo.name);
+
+                const cardBorder = isSelected
+                    ? 'border-brand-red ring-2 ring-brand-red/30 bg-brand-card'
+                    : 'border-brand-border hover:border-slate-600 bg-brand-card/85';
+
+                const tagsHtml = AVAILABLE_TAGS.map(tag => {
+                    const active = selData.tags.includes(tag);
+                    return `
+                        <button type="button" onclick="togglePhotoTag('${photo.id}', '${escapeJsStr(tag)}')"
+                                class="text-[10px] font-semibold px-2.5 py-1 rounded-lg border transition ${
+                                    active
+                                        ? 'bg-brand-red text-white border-brand-red'
+                                        : 'bg-brand-dark text-slate-400 border-brand-border hover:text-white'
+                                }">
+                            ${escapeHtml(tag)}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="rounded-2xl overflow-hidden border transition duration-200 flex flex-col justify-between ${cardBorder}">
+                        <div class="relative aspect-[4/3] bg-black/60 overflow-hidden group cursor-pointer" onclick="openLightbox('${photo.id}')">
+                            <img src="${photo.thumbUrl}"
+                                 onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=${photo.id}&sz=w800';"
+                                 alt="${safeName}"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 opacity-80"></div>
+
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-bold bg-black/70 backdrop-blur-md text-slate-200 px-2.5 py-1 rounded-lg border border-white/10">
+                                #${String(photo.index).padStart(3, '0')}
+                            </span>
+
+                            <button type="button"
+                                    onclick="event.stopPropagation(); toggleSelectPhoto('${photo.id}')"
+                                    title="${escapeHtml(isSelected ? PAGE_TEXT.card_unselect_tooltip : PAGE_TEXT.card_select_tooltip)}"
+                                    class="absolute top-2.5 right-2.5 w-8 h-8 rounded-xl flex items-center justify-center transition shadow-lg ${
+                                        isSelected
+                                            ? 'bg-brand-red text-white scale-105'
+                                            : 'bg-black/65 text-slate-300 hover:bg-brand-red hover:text-white border border-white/15'
+                                    }">
+                                <i class="fa-solid ${isSelected ? 'fa-check' : 'fa-plus'} text-xs"></i>
+                            </button>
+
+                            <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-white truncate drop-shadow">${safeName}</span>
+                                <span class="text-[10px] text-slate-300 bg-black/50 px-2 py-0.5 rounded-md shrink-0">
+                                    <i class="fa-solid fa-expand"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 space-y-2.5">
+                            <button type="button"
+                                    onclick="toggleSelectPhoto('${photo.id}')"
+                                    class="w-full py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                                        isSelected
+                                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25'
+                                            : 'bg-brand-dark text-slate-300 border border-brand-border hover:border-brand-red hover:text-white'
+                                    }">
+                                <i class="fa-solid ${isSelected ? 'fa-circle-check' : 'fa-regular fa-circle'}"></i>
+                                <span>${escapeHtml(isSelected ? PAGE_TEXT.card_selected_btn : PAGE_TEXT.card_select_btn)}</span>
+                            </button>
+
+                            ${isSelected ? `
+                                <div class="pt-1 space-y-2 border-t border-brand-border/70">
+                                    <div class="flex flex-wrap gap-1">
+                                        ${tagsHtml}
+                                    </div>
+                                    <input type="text"
+                                           value="${escapeHtml(selData.note || '')}"
+                                           oninput="updatePhotoNote('${photo.id}', this.value)"
+                                           placeholder="${escapeHtml(PAGE_TEXT.card_note_placeholder)}"
+                                           class="w-full bg-brand-dark border border-brand-border focus:border-brand-red rounded-lg px-2.5 py-1.5 text-[11px] text-white placeholder-slate-500 focus:outline-none">
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 8. LIGHTBOX PREVIEW MODAL
+        // =========================================================================
+        function openLightbox(fileId) {
+            const idx = photos.findIndex(p => p.id === fileId);
+            if (idx === -1) return;
+            currentLightboxIndex = idx;
+            renderLightboxContent();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function navigateLightbox(step) {
+            if (photos.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex + step + photos.length) % photos.length;
+            renderLightboxContent();
+        }
+
+        function renderLightboxContent() {
+            const photo = photos[currentLightboxIndex];
+            const selData = selections[photo.id] || { selected: false, tags: [], note: '' };
+
+            document.getElementById('lbIndexBadge').innerText = `#${String(photo.index).padStart(3, '0')} / ${photos.length}`;
+            document.getElementById('lbFileName').innerText = photo.name;
+            document.getElementById('lbImage').src = photo.fullUrl;
+            document.getElementById('lbNoteInput').value = selData.note || '';
+
+            const toggleBtn = document.getElementById('lbToggleSelectBtn');
+            if (selData.selected) {
+                toggleBtn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-emerald-600 text-white";
+                toggleBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${escapeHtml(PAGE_TEXT.lb_selected_btn)}</span>`;
+            } else {
+                toggleBtn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-brand-red hover:bg-red-600 text-white";
+                toggleBtn.innerHTML = `<i class="fa-solid fa-plus"></i> <span>${escapeHtml(PAGE_TEXT.lb_select_btn)}</span>`;
+            }
+
+            const tagsContainer = document.getElementById('lbTagsContainer');
+            tagsContainer.innerHTML = AVAILABLE_TAGS.map(tag => {
+                const active = selData.tags.includes(tag);
+                return `
+                    <button type="button" onclick="toggleTagFromLightbox('${escapeJsStr(tag)}')"
+                            class="text-xs font-semibold px-3 py-1.5 rounded-xl border transition ${
+                                active
+                                    ? 'bg-brand-red text-white border-brand-red'
+                                    : 'bg-brand-dark text-slate-300 border-brand-border hover:text-white'
+                            }">
+                        ${escapeHtml(tag)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        async function toggleSelectFromLightbox() {
+            const photo = photos[currentLightboxIndex];
+            await toggleSelectPhoto(photo.id);
+            renderLightboxContent();
+        }
+
+        async function toggleTagFromLightbox(tag) {
+            const photo = photos[currentLightboxIndex];
+            await togglePhotoTag(photo.id, tag);
+            renderLightboxContent();
+        }
+
+        function updateNoteFromLightbox(val) {
+            const photo = photos[currentLightboxIndex];
+            updatePhotoNote(photo.id, val);
+            renderPhotoGrid();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            const dialogOpen = !document.getElementById('customDialogModal').classList.contains('hidden');
+            if (dialogOpen) {
+                if (e.key === 'Escape') resolveCustomDialog(false);
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    resolveCustomDialog(true);
+                }
+                return;
+            }
+
+            const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+            if (lbOpen) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            } else if (e.key === 'Escape') {
+                closeSubmitModal();
+            }
+        });
+
+        // =========================================================================
+        // 9. MODAL SUBMIT & EXPORT KE VENDOR
+        // =========================================================================
+        async function openSubmitModal() {
+            const selectedPhotos = photos.filter(p => isPhotoSelected(p.id));
+            if (selectedPhotos.length === 0) {
+                await showCustomAlert({
+                    title: PAGE_TEXT.dialog_empty_submit_title,
+                    message: PAGE_TEXT.dialog_empty_submit_msg,
+                    variant: 'warning'
+                });
+                return;
+            }
+            refreshSummaryText();
+            document.getElementById('submitModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSubmitModal() {
+            document.getElementById('submitModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function generateFormattedListText() {
+            const selectedPhotos = photos.filter(p => isPhotoSelected(p.id));
+            const clientName = document.getElementById('submitClientNameInput').value.trim() || projectMeta.name;
+            const generalNote = document.getElementById('submitGeneralNoteInput').value.trim();
+
+            let lines = [];
+            lines.push(PAGE_TEXT.export_header_prefix.replace('{client}', clientName.toUpperCase()));
+            if (projectMeta.date) lines.push(`${PAGE_TEXT.export_date_label} ${projectMeta.date}`);
+            lines.push(`${PAGE_TEXT.export_total_label} ${selectedPhotos.length} ${PAGE_TEXT.quota_unit}`);
+            if (projectMeta.drive) lines.push(`${PAGE_TEXT.export_drive_label} ${projectMeta.drive}`);
+            lines.push(`----------------------------------------`);
+
+            selectedPhotos.forEach((photo, idx) => {
+                const info = selections[photo.id] || { tags: [], note: '' };
+                const tagStr = info.tags.length > 0 ? ` [${info.tags.join(', ')}]` : '';
+                const noteStr = info.note ? ` — ${PAGE_TEXT.export_note_prefix} "${info.note}"` : '';
+                lines.push(`${idx + 1}. ${photo.name}${tagStr}${noteStr}`);
+            });
+
+            if (generalNote) {
+                lines.push(`----------------------------------------`);
+                lines.push(`${PAGE_TEXT.export_general_note_label} ${generalNote}`);
+            }
+
+            return lines.join('\n');
+        }
+
+        function refreshSummaryText() {
+            const selectedPhotos = photos.filter(p => isPhotoSelected(p.id));
+            const text = generateFormattedListText();
+            document.getElementById('summaryCountBadge').innerText = `${selectedPhotos.length} ${PAGE_TEXT.quota_unit}`;
+            document.getElementById('summaryOutputBox').value = text;
+
+            const notice = document.getElementById('waLengthNotice');
+            if (encodeURIComponent(text).length > 1800) {
+                notice.classList.remove('hidden');
+            } else {
+                notice.classList.add('hidden');
+            }
+        }
+
+        async function copySummaryList() {
+            const text = document.getElementById('summaryOutputBox').value;
+            try {
+                await navigator.clipboard.writeText(text);
+                const btn = document.getElementById('copyListBtn');
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> <span>${escapeHtml(PAGE_TEXT.submit_copied_btn)}</span>`;
+                setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
+            } catch (err) {
+                document.getElementById('summaryOutputBox').select();
+                document.execCommand('copy');
+            }
+        }
+
+        function downloadListTxt() {
+            const text = document.getElementById('summaryOutputBox').value;
+            const clientName = (document.getElementById('submitClientNameInput').value.trim() || projectMeta.name)
+                .replace(/[^a-zA-Z0-9_-]/g, '_');
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Pilihan-Foto-${clientName}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function sendToVendorWhatsApp() {
+            const text = document.getElementById('summaryOutputBox').value;
+            const waNumber = formatWaNumber(projectMeta.vendor_nomor);
+
+            if (!waNumber) {
+                await copySummaryList();
+                await showCustomAlert({
+                    title: PAGE_TEXT.dialog_no_wa_title,
+                    message: PAGE_TEXT.dialog_no_wa_msg,
+                    variant: 'info'
+                });
+                return;
+            }
+
+            const encoded = encodeURIComponent(text);
+            if (encoded.length <= 1800) {
+                window.open(`https://wa.me/${waNumber}?text=${encoded}`, '_blank');
+            } else {
+                await copySummaryList();
+                const rawIntro = PAGE_TEXT.export_wa_long_intro
+                    .replace('{vendor}', projectMeta.vendor_name || 'Kak')
+                    .replace('{client}', projectMeta.name);
+                window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(rawIntro)}`, '_blank');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await loadPageSettings();
+            await initPage();
+        });
+    </script>
+</body>
+</html>

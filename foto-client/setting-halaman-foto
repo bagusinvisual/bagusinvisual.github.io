@@ -1,0 +1,109 @@
+# ==============================================================================
+# KONFIGURASI TEKS HALAMAN PEMILIHAN FOTO (pilih-foto.html)
+# Format: key | value (Gunakan tanda # di awal baris untuk komentar)
+# ==============================================================================
+
+# --- IDENTITAS & TAG PENANDA FOTO ---
+brand_logo | BAGUS<span class="text-brand-red">INVISUAL</span>
+page_title | Pilih Foto Wedding — BAGUSINVISUAL
+page_title_prefix | Pilih Foto:
+available_tags | Cetak Album, Edit Retouch, Hitam Putih, Cetak Besar
+
+# --- NAVBAR HEADER ---
+nav_contact_btn | Kontak Vendor
+
+# --- BANNER PERINGATAN APPS SCRIPT ---
+warning_script_title | URL Google Apps Script Belum Diatur
+warning_script_desc | Tempel URL Web App (<code class="bg-black/40 px-1.5 py-0.5 rounded text-white">.../exec</code>) ke variabel <code class="bg-black/40 px-1.5 py-0.5 rounded text-white">APPS_SCRIPT_URL</code> di dalam file <code class="bg-black/40 px-1.5 py-0.5 rounded text-white">pilih-foto.html</code>.
+warning_demo_btn | Coba Mode Demo
+
+# --- PESAN AKSES TANPA ID KLIEN (/pilih-foto.html) ---
+no_id_title | Tautan Galeri Tidak Ditemukan
+no_id_msg | Halaman ini hanya dapat diakses melalui tautan khusus yang diberikan oleh vendor. Silakan hubungi vendor untuk mendapatkan link pemilihan foto Anda.
+no_id_wa_btn | Minta Link ke Vendor
+no_id_wa_prefill | Halo {vendor}, boleh minta link khusus untuk pemilihan foto saya?
+
+# --- HEADER INFO KLIEN ---
+default_client_name | Galeri Pemilihan Foto
+default_category | Wedding Photo Selection
+default_date_label | Client Gallery
+quota_badge_prefix | Kuota Paket:
+quota_unit | Foto
+default_client_desc | Silakan pilih foto yang Anda inginkan, berikan label penanda (seperti Cetak Album / Retouch) atau catatan khusus, lalu klik tombol <strong>Review & Submit</strong> di bagian bawah.
+vendor_label_prefix | Vendor:
+default_vendor_name | Bagusinvisual
+reset_all_btn | Reset Semua Pilihan
+
+# --- FILTER & PENCARIAN ---
+filter_all_label | Semua
+filter_selected_label | Sudah Dipilih
+filter_unselected_label | Belum Dipilih
+search_placeholder | Cari nama file (mis. DSC01)...
+
+# --- LOADING & PESAN ERROR ---
+loading_title | Memuat daftar foto dari Google Drive...
+loading_subtitle | Mohon tunggu beberapa detik sementara server membaca isi folder.
+error_default_title | Gagal Memuat Foto
+error_default_msg | Pastikan folder foto tersedia dan izin aksesnya sudah diatur oleh vendor.
+error_not_found_title | Data Klien Tidak Ditemukan
+error_not_found_msg | Tautan galeri tidak valid atau data tidak ditemukan. Silakan periksa kembali link Anda atau hubungi vendor.
+error_no_drive_title | Folder Foto Belum Tersedia
+error_no_drive_msg | Vendor belum menautkan folder foto untuk galeri ini. Silakan hubungi vendor untuk konfirmasi.
+error_no_script_title | URL Google Apps Script Diperlukan
+error_no_script_msg | Silakan tempel URL Web App Apps Script ke dalam APPS_SCRIPT_URL di kode pilih-foto.html.
+error_empty_folder_title | Folder Kosong
+error_empty_folder_msg | Tidak ditemukan file gambar di dalam folder Google Drive tersebut.
+error_fetch_drive_title | Gagal Membaca Folder Drive
+grid_empty_filter_msg | Tidak ada foto yang cocok dengan filter saat ini.
+
+# --- KARTU FOTO & FLOATING BAR ---
+card_select_btn | Pilih Foto
+card_selected_btn | Foto Terpilih
+card_select_tooltip | Pilih foto ini
+card_unselect_tooltip | Batalkan pilihan
+card_note_placeholder | Catatan foto (opsional)...
+floating_label | Foto Terpilih
+floating_submit_btn | Review & Submit
+
+# --- LIGHTBOX PREVIEW MODAL ---
+lb_select_btn | Pilih Foto Ini
+lb_selected_btn | Foto Terpilih
+lb_note_placeholder | Tambahkan catatan khusus untuk foto ini (opsional)...
+
+# --- MODAL SUBMIT & KIRIM KE VENDOR ---
+submit_modal_title | Daftar Foto Terpilih
+submit_modal_subtitle | Periksa kembali daftar foto sebelum dikirim ke vendor.
+submit_client_label | Nama Klien / Pasangan
+submit_client_placeholder | Nama Anda
+submit_note_label | Catatan Tambahan (Opsional)
+submit_note_placeholder | Misal: Tone warna cerah natural
+submit_preview_label | Preview Pesan / Daftar File:
+submit_wa_notice | Karena jumlah foto cukup banyak, klik tombol <strong>Kirim ke WhatsApp</strong> akan otomatis menyalin seluruh daftar ke clipboard—Anda tinggal menekan <strong>Tempel (Paste)</strong> di chat WhatsApp vendor.
+submit_download_btn | Download .TXT
+submit_copy_btn | Salin Daftar
+submit_copied_btn | Tersalin!
+submit_wa_btn | Kirim ke WhatsApp Vendor
+
+# --- POP-UP DIALOG KONFIRMASI & PERINGATAN ---
+dialog_default_confirm | OK
+dialog_default_cancel | Batal
+dialog_default_ok | Mengerti
+dialog_quota_title | Kuota Paket Tercapai
+dialog_quota_msg | Kuota paket Anda adalah {max} foto. Tetap tandai foto tambahan ini?
+dialog_quota_confirm | Tetap Tandai
+dialog_reset_title | Reset Semua Pilihan?
+dialog_reset_msg | Semua foto yang sudah ditandai beserta label dan catatannya akan dihapus.
+dialog_reset_confirm | Ya, Reset
+dialog_empty_submit_title | Belum Ada Foto Dipilih
+dialog_empty_submit_msg | Silakan pilih dan tandai minimal 1 foto terlebih dahulu sebelum melakukan submit.
+dialog_no_wa_title | Daftar Foto Tersalin
+dialog_no_wa_msg | Nomor WhatsApp vendor belum diatur. Daftar pilihan foto sudah otomatis disalin ke clipboard Anda.
+
+# --- TEMPLATE FORMAT HASIL LIST / WHATSAPP ---
+export_header_prefix | *LIST PILIHAN FOTO — {client}*
+export_date_label | Tanggal:
+export_total_label | Total Terpilih:
+export_drive_label | Folder Drive:
+export_note_prefix | Catatan:
+export_general_note_label | Catatan Tambahan:
+export_wa_long_intro | Halo {vendor}, berikut list pilihan foto untuk *{client}* (daftar lengkap sudah saya salin dan akan saya tempel di bawah ini):

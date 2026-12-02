@@ -1,0 +1,12 @@
+name: Wedding Andi & Sinta
+category: Wedding Photo Selection
+date: 12 Desember 2026
+max_select: 3
+drive: https://drive.google.com/drive/u/0/folders/1MhQP-B5Hf8am-mTqzc8F6fYIuVIxOkrz
+vendor_name: Bagusinvisual
+vendor_nomor: 081234567890
+desc:
+///
+Silakan pilih maksimal 60 foto terbaik untuk dicetak ke dalam album kolase.
+Anda juga bisa menandai foto mana saja yang perlu di-retouch khusus.
+///

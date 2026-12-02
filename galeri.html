@@ -3,414 +3,731 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="txt_galeri_page_title">Portofolio - Bagus Wahyu Widodo</title>
+    <title id="pageTitle">Galeri Karya — BAGUSINVISUAL</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            red: '#FF2E4C',
-                            dark: '#0A0A0C',
-                            card: '#121216',
-                            border: '#22222A'
+                            red: '#B5835A',
+                            dark: '#FAF9F6',
+                            card: '#FFFFFF',
+                            border: '#E7E5E4'
+                        },
+                        gallery: {
+                            bg: '#FAF9F6',
+                            surface: '#FFFFFF',
+                            subtle: '#F4F2EE',
+                            line: '#E6E2DC',
+                            ink: '#1C1917',
+                            muted: '#78716C',
+                            accent: '#B5835A',
+                            accentHover: '#9E6F49',
+                            accentSoft: '#FBF7F2'
                         }
                     },
                     fontFamily: {
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
                     }
                 }
             }
         }
     </script>
     <script>
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'F12') e.preventDefault();
-        if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
-        if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
-      });
-      document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
+        });
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
     </script>
     <style>
-        .bg-pro-cinematic {
-            background-color: #0A0A0C;
-            background-image: 
-                radial-gradient(circle at 10% 10%, rgba(255, 46, 76, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(255, 46, 76, 0.05) 0%, transparent 45%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 99;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        .bg-gallery-clean {
+            background-color: #FAF9F6;
+            background-image:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(181, 131, 90, 0.07) 0%, transparent 70%);
         }
 
         @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
+            from { opacity: 0; transform: scale(0.96) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .animate-modal {
-            animation: modalFadeIn var(--gallery-anim-dur, 350ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: modalFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D6D3CD; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B5835A; }
     </style>
 </head>
-<body style="background-color: #0A0A0C; color: #f1f5f9;" class="bg-brand-dark text-slate-100 antialiased font-sans selection:bg-brand-red selection:text-white bg-pro-cinematic min-h-screen flex flex-col justify-between">
+<body style="background-color: #FAF9F6; color: #1C1917;" class="bg-gallery-bg text-gallery-ink antialiased font-sans selection:bg-gallery-accent selection:text-white bg-gallery-clean min-h-screen flex flex-col justify-between">
 
     <!-- NAVBAR HEADER -->
-    <header class="fixed top-0 w-full bg-brand-dark/80 backdrop-blur-xl z-40 border-b border-brand-border/60">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex justify-between items-center">
-            <a href="index.html" id="txt_brand_logo" class="text-xl font-extrabold tracking-wider">
+    <header class="fixed top-0 w-full bg-white/85 backdrop-blur-xl z-40 border-b border-gallery-line/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 h-18 sm:h-20 flex justify-between items-center">
+            <a href="index.html" id="txt_brand_logo" class="text-base sm:text-lg font-bold tracking-[0.18em] text-gallery-ink uppercase">
                 BAGUS<span class="text-brand-red">INVISUAL</span>
             </a>
-            <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-brand-red transition">
-                <i class="fa-solid fa-arrow-left"></i> <span id="txt_galeri_back_btn">Kembali ke Beranda</span>
-            </a>
+
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <a href="index.html" class="hidden sm:inline-flex items-center gap-2 bg-gallery-subtle hover:bg-stone-200/80 text-gallery-ink text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition duration-200">
+                    <i class="fa-solid fa-arrow-left text-xs text-gallery-muted"></i>
+                    <span id="txt_nav_home_btn">Beranda</span>
+                </a>
+                <a id="headerWaBtn" href="index.html" target="_blank" class="bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded-full transition duration-200 shadow-sm flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> <span id="txt_nav_contact_btn">Kontak Vendor</span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- CONTENT WRAPPER -->
-    <main class="pt-36 pb-20 px-6 sm:px-10 max-w-[1600px] mx-auto w-full flex-grow">
-        
-        <!-- HEADER KONTEN -->
-        <div class="max-w-3xl mb-12 space-y-4">
-            <h1 id="txt_galeri_header_title" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Semua Karya & Portofolio</h1>
-            <p id="txt_galeri_header_subtitle" class="text-slate-400 text-base sm:text-lg">Jelajahi seluruh karya visual terbaik berdasarkan kategori pilihan Anda.</p>
-        </div>
+    <!-- MAIN WRAPPER -->
+    <main class="pt-26 sm:pt-32 pb-16 px-4 sm:px-8 max-w-7xl mx-auto w-full flex-grow space-y-7">
 
-        <!-- LAYOUT SIDEBAR FILTER & GRID -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- SIDEBAR CATEGORIES FILTER -->
-            <div class="lg:col-span-3 xl:col-span-2 bg-brand-card/90 backdrop-blur-md border border-brand-border p-5 rounded-3xl sticky top-28 space-y-3 shadow-xl">
-                <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider px-2 mb-2">Kategori</h3>
-                <div id="categoryContainer" class="flex flex-col space-y-1">
+        <!-- EDITORIAL GALLERY HEADER -->
+        <section class="bg-white border border-gallery-line rounded-3xl p-6 sm:p-10 shadow-[0_4px_24px_rgba(28,25,23,0.04)]">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="txt_gallery_badge" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3.5 py-1 rounded-full">
+                            Curated Visual Portfolio
+                        </span>
+                        <span id="totalWorksBadge" class="text-xs text-gallery-muted font-medium px-2">
+                            <i class="fa-regular fa-images me-1.5 text-gallery-accent"></i> <span id="totalWorksCount">0</span> Karya
+                        </span>
+                    </div>
+
+                    <h1 id="txt_gallery_title" class="font-serif text-3xl sm:text-5xl font-semibold text-gallery-ink tracking-tight leading-tight">
+                        Galeri Karya & Dokumentasi
+                    </h1>
+
+                    <p id="txt_gallery_desc" class="text-gallery-muted text-xs sm:text-sm leading-relaxed pt-1">
+                        Kumpulan dokumentasi pernikahan, prewedding, dan film highlight terpilih. Klik pada karya untuk melihat pratinjau penuh.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap lg:flex-col items-start lg:items-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-gallery-line">
+                    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold text-gallery-ink bg-gallery-subtle hover:bg-stone-200/80 border border-gallery-line px-4 py-2 rounded-full transition">
+                        <i class="fa-solid fa-house text-[11px] text-gallery-accent"></i>
+                        <span id="txt_back_home_label">Kembali ke Halaman Utama</span>
+                    </a>
                 </div>
             </div>
+        </section>
 
-            <!-- PORTOFOLIO MASONRY GRID (4 KOLOM) -->
-            <div class="lg:col-span-9 xl:col-span-10">
-                <div id="portoContainer" class="columns-1 sm:columns-2 md:columns-3 xl:columns-4 gap-5 space-y-5">
-                </div>
+        <!-- FILTER KATEGORI & PENCARIAN -->
+        <section id="toolbarSection" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 bg-white border border-gallery-line rounded-2xl p-3 sm:p-3.5 shadow-[0_2px_12px_rgba(28,25,23,0.03)]">
+            <div id="categoryFilterBar" class="flex flex-wrap items-center gap-1.5">
+                <!-- Tombol kategori dirender otomatis dari porto.txt -->
             </div>
 
+            <div class="relative sm:w-68">
+                <i class="fa-solid fa-magnifying-glass text-gallery-muted text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input id="searchGalleryInput" type="text" oninput="renderMasonryGallery()" placeholder="Cari judul karya atau kategori..."
+                       class="w-full bg-gallery-subtle border border-transparent focus:bg-white focus:border-gallery-accent rounded-full pl-10 pr-4 py-2 text-xs text-gallery-ink placeholder-gallery-muted focus:outline-none transition">
+            </div>
+        </section>
+
+        <!-- LOADING INDICATOR -->
+        <div id="loadingState" class="hidden py-24 text-center space-y-3.5">
+            <div class="w-11 h-11 border-2 border-gallery-line border-t-gallery-accent rounded-full animate-spin mx-auto"></div>
+            <p class="font-serif text-xl sm:text-2xl font-medium text-gallery-ink">Memuat galeri karya...</p>
+            <p class="text-xs text-gallery-muted">Mohon tunggu sebentar sementara data dari porto.txt disiapkan.</p>
         </div>
+
+        <!-- MASONRY GALLERY GRID -->
+        <div id="masonryGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 sm:gap-6 space-y-5 sm:space-y-6">
+        </div>
+
     </main>
 
-    <!-- MODAL POPUP VIDEO -->
-    <div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md">
-        <div onclick="closeVideoModal()" class="absolute inset-0"></div>
+    <!-- FOOTER -->
+    <footer class="border-t border-gallery-line/80 bg-white/60 py-6 px-4 text-center">
+        <p class="text-xs text-gallery-muted">
+            &copy; <span id="footerYear">2026</span> <span class="font-semibold text-gallery-ink">BAGUSINVISUAL</span>. All rights reserved.
+        </p>
+    </footer>
 
-        <div class="relative w-full max-w-4xl bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal">
-            <div class="px-6 py-4 border-b border-brand-border flex justify-between items-center bg-brand-dark/50">
-                <h3 id="modalTitle" class="font-bold text-base sm:text-lg text-white">Video Preview</h3>
-                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-brand-red flex items-center justify-center transition">
+    <!-- LIGHTBOX MODAL (PREVIEW FOTO & VIDEO) -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-md">
+        <div onclick="closeLightbox()" class="absolute inset-0"></div>
+
+        <div class="relative w-full max-w-5xl bg-white border border-gallery-line rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal flex flex-col max-h-[92vh]">
+            <!-- Header Modal -->
+            <div class="px-5 sm:px-6 py-3.5 border-b border-gallery-line flex justify-between items-center bg-white">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="lbIndexBadge" class="text-[11px] font-semibold bg-gallery-subtle text-gallery-ink border border-gallery-line px-3 py-1 rounded-full">001 / 009</span>
+                    <span id="lbCategoryBadge" class="hidden sm:inline-block text-[11px] font-semibold text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3 py-1 rounded-full">Wedding</span>
+                    <h3 id="lbTitle" class="font-serif font-semibold text-base sm:text-lg text-gallery-ink truncate">Judul Karya</h3>
+                </div>
+                <button onclick="closeLightbox()" class="w-8 h-8 rounded-full bg-gallery-subtle text-gallery-muted hover:text-gallery-ink hover:bg-stone-200 flex items-center justify-center transition shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="relative aspect-video w-full bg-black">
-                <iframe id="modalIframe" class="w-full h-full" src="" title="Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+            <!-- Area Media Preview -->
+            <div class="relative flex-grow bg-gallery-subtle flex items-center justify-center overflow-hidden min-h-[280px] sm:min-h-[440px] p-2 sm:p-4">
+                <button onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-5 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-gallery-ink text-gallery-ink hover:text-white flex items-center justify-center transition shadow-md border border-gallery-line">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <!-- Preview Gambar -->
+                <img id="lbImage" src="" alt="Preview" class="hidden max-h-[60vh] w-auto object-contain select-none rounded-xl shadow-sm">
+
+                <!-- Preview Video (YouTube / Google Drive / MP4) -->
+                <div id="lbVideoWrapper" class="hidden w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-900 shadow-lg">
+                </div>
+
+                <button onclick="navigateLightbox(1)" class="absolute right-3 sm:right-5 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-gallery-ink text-gallery-ink hover:text-white flex items-center justify-center transition shadow-md border border-gallery-line">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Footer Info Modal -->
+            <div class="px-5 sm:px-6 py-4 bg-white border-t border-gallery-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5 min-w-0">
+                    <p id="lbDescription" class="text-xs sm:text-sm text-gallery-muted line-clamp-2">Dokumentasi oleh Bagusinvisual</p>
+                </div>
+
+                <a id="lbInquireWaBtn" href="#" target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 bg-gallery-ink hover:bg-gallery-accent text-white text-xs font-semibold px-5 py-2.5 rounded-full transition shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Tanya Paket Serupa</span>
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- FOOTER (FULL WIDTH MELEBAR KE BROWSER) -->
-<footer id="kontak" class="w-full bg-brand-card border-t border-brand-border py-12 px-6 sm:px-10 mt-auto">
-    <div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-        <div class="text-center md:text-left space-y-2">
-            <h3 id="txt_cta_title" class="text-xl font-bold text-white">Mari Kolaborasi Proyek Anda!</h3>
-            <p id="txt_cta_subtitle" class="text-slate-400 text-xs sm:text-sm">Terbuka untuk pekerjaan videografi, editing, maupun project jangka panjang.</p>
-        </div>
-        
-        <div class="flex flex-wrap justify-center gap-4">
-            <a href="https://instagram.com/bagusinvisual" target="_blank" class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a id="footerWaLink" href="#" target="_blank" class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-            <a id="footerEmailLink" href="#" class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="Email">
-                <i class="fa-solid fa-envelope"></i>
-            </a>
-        </div>
-    </div>
-
-    <div class="w-full max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-border/60 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-        <p id="txt_footer_copyright">&copy; 2026 Bagus Wahyu Widodo (Bagusinvisual). All rights reserved.</p>
-    </div>
-</footer>
-
-    <!-- SCRIPT ENGINE GALERI -->
+    <!-- SCRIPT ENGINE -->
     <script>
-        let allPortoItems = [];
-        let activeCategory = 'All Projects';
-        let galleryAnimDuration = 350;
+        // =========================================================================
+        // 1. STATE & KONFIGURASI SUMBER DATA (PORTO.TXT, SETTING.TXT, CLIENT-DATA)
+        // =========================================================================
+        const PORTO_FILE = 'porto.txt';
+        const SETTING_FILE = 'setting.txt';
+        const ABOUT_FILE = 'aboutme.txt';
+        const CLIENT_DATA_DIR = 'client-data';
+
+        let vendorPhone = '';
+        let currentCategory = 'all';
+        let currentLightboxIndex = 0;
+        let galleryItems = [];
+        let filteredItems = [];
+        let loadErrorMessage = '';
+
+        // =========================================================================
+        // 2. HELPER FUNCTIONS
+        // =========================================================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatWaNumber(raw) {
+            if (!raw) return '';
+            const clean = raw.replace(/[^0-9]/g, '');
+            if (!clean) return '';
+            return clean.startsWith('0') ? '62' + clean.slice(1) : clean;
+        }
 
         function getYoutubeId(url) {
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
+            if (!url) return null;
+            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/))([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : null;
         }
 
-        async function loadSettings() {
-            try {
-                const response = await fetch('setting.txt');
-                const text = await response.text();
-                const lines = text.trim().split('\n');
+        function getDriveFileId(url) {
+            if (!url || !url.includes('drive.google.com')) return null;
+            const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch) return fileMatch[1];
+            const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idMatch) return idMatch[1];
+            return null;
+        }
 
-                lines.forEach(line => {
-                    const trimmedLine = line.trim();
-                    if (!trimmedLine || trimmedLine.startsWith('#')) return;
+        function resolveMediaInfo(item) {
+            const rawUrl = (item.url || '').trim();
+            const rawThumb = (item.thumbnail || item.thumb || '').trim();
+            const typeLower = (item.type || '').toLowerCase();
 
-                    const [key, ...valArray] = trimmedLine.split('|').map(s => s.trim());
-                    const val = valArray.join('|');
+            // 1. Cek jika URL adalah YouTube
+            const ytId = getYoutubeId(rawUrl);
+            if (ytId) {
+                return {
+                    isVideo: true,
+                    thumbUrl: rawThumb || `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+                    fallbackThumb: `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`,
+                    embedUrl: `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`,
+                    videoSrc: '',
+                    fullImageUrl: ''
+                };
+            }
 
-                    if (key === 'animation_duration') {
-                        document.documentElement.style.setProperty('--anim-duration', val);
-                    } else if (key === 'animation_distance') {
-                        document.documentElement.style.setProperty('--anim-distance', val);
-                    } else if (key === 'gallery_anim_duration') {
-                        galleryAnimDuration = parseInt(val) || 350;
-                        document.documentElement.style.setProperty('--gallery-anim-dur', `${galleryAnimDuration}ms`);
-                    } else if (key === 'galeri_page_title') {
-                        document.title = val;
-                    } else {
-                        const el = document.getElementById(`txt_${key}`);
-                        if (el) el.innerHTML = val;
+            // 2. Cek jika URL adalah Google Drive
+            const driveId = getDriveFileId(rawUrl);
+            if (driveId) {
+                const isDriveVideo = typeLower.includes('video') || typeLower.includes('reel');
+                return {
+                    isVideo: isDriveVideo,
+                    thumbUrl: rawThumb || `https://lh3.googleusercontent.com/d/${driveId}=s900`,
+                    fallbackThumb: `https://drive.google.com/thumbnail?id=${driveId}&sz=w900`,
+                    embedUrl: isDriveVideo ? `https://drive.google.com/file/d/${driveId}/preview` : '',
+                    videoSrc: '',
+                    fullImageUrl: `https://lh3.googleusercontent.com/d/${driveId}=s1600`
+                };
+            }
+
+            // 3. Cek jika file video langsung (.mp4 / .webm / .mov)
+            const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(rawUrl) || typeLower.includes('video');
+            if (isDirectVideo) {
+                return {
+                    isVideo: true,
+                    thumbUrl: rawThumb || '',
+                    fallbackThumb: '',
+                    embedUrl: '',
+                    videoSrc: rawUrl,
+                    fullImageUrl: ''
+                };
+            }
+
+            // 4. Default: File gambar langsung / path lokal
+            return {
+                isVideo: false,
+                thumbUrl: rawThumb || rawUrl,
+                fallbackThumb: rawUrl,
+                embedUrl: '',
+                videoSrc: '',
+                fullImageUrl: rawUrl || rawThumb
+            };
+        }
+
+        // =========================================================================
+        // 3. PARSER PORTO.TXT & CLIENT-DATA/*.TXT
+        // =========================================================================
+        function parseBlocksTxt(text) {
+            const blocks = text.split(/^---$/m);
+            const items = [];
+
+            blocks.forEach((block, index) => {
+                const trimmedBlock = block.trim();
+                if (!trimmedBlock) return;
+
+                const obj = {
+                    id: `work-${index + 1}`,
+                    title: '',
+                    description: '',
+                    category: 'Umum',
+                    type: '',
+                    url: '',
+                    thumbnail: '',
+                    showInMain: 'yes'
+                };
+
+                let currentKey = null;
+                let isMultiLine = false;
+                let multiLineBuffer = [];
+
+                trimmedBlock.split('\n').forEach(line => {
+                    const trimmed = line.trim();
+
+                    if (trimmed === '///') {
+                        if (isMultiLine) {
+                            if (currentKey) {
+                                obj[currentKey] = multiLineBuffer.join(' ').trim();
+                            }
+                            isMultiLine = false;
+                            currentKey = null;
+                            multiLineBuffer = [];
+                        } else {
+                            isMultiLine = true;
+                        }
+                        return;
+                    }
+
+                    if (isMultiLine) {
+                        multiLineBuffer.push(trimmed);
+                        return;
+                    }
+
+                    if (!trimmed || trimmed.startsWith('#')) return;
+
+                    const colonIdx = trimmed.indexOf(':');
+                    if (colonIdx !== -1) {
+                        const rawKey = trimmed.slice(0, colonIdx).trim().toLowerCase();
+                        const val = trimmed.slice(colonIdx + 1).trim();
+
+                        if (rawKey === 'title' || rawKey === 'judul') {
+                            currentKey = 'title';
+                            obj.title = val;
+                        } else if (rawKey === 'description' || rawKey === 'desc' || rawKey === 'deskripsi') {
+                            currentKey = 'description';
+                            obj.description = val;
+                        } else if (rawKey === 'category' || rawKey === 'kategori') {
+                            currentKey = 'category';
+                            obj.category = val || 'Umum';
+                        } else if (rawKey === 'type' || rawKey === 'tipe') {
+                            currentKey = 'type';
+                            obj.type = val.toLowerCase();
+                        } else if (rawKey === 'url' || rawKey === 'link' || rawKey === 'video' || rawKey === 'image') {
+                            currentKey = 'url';
+                            obj.url = val;
+                        } else if (rawKey === 'thumbnail' || rawKey === 'thumb') {
+                            currentKey = 'thumbnail';
+                            obj.thumbnail = val;
+                        } else if (rawKey === 'show in main') {
+                            currentKey = 'showInMain';
+                            obj.showInMain = val.toLowerCase();
+                        }
                     }
                 });
-            } catch (error) {
-                console.error("Gagal memuat setting.txt", error);
-            }
+
+                if (obj.title || obj.url) {
+                    if (!obj.title) obj.title = `Karya #${items.length + 1}`;
+                    items.push({
+                        ...obj,
+                        media: resolveMediaInfo(obj)
+                    });
+                }
+            });
+
+            return items;
         }
 
-        async function loadAboutMe() {
+        // =========================================================================
+        // 4. LOAD PENGATURAN & DATA KARYA
+        // =========================================================================
+        async function loadSettingsAndContact() {
+            // 1. Load setting.txt
             try {
-                const response = await fetch('aboutme.txt');
-                const text = await response.text();
-                const lines = text.trim().split('\n');
-
-                lines.forEach(line => {
-                    if(!line.trim() || line.trim().startsWith('#')) return;
-                    const parts = line.split('|').map(s => s.trim());
-                    const key = parts[0];
-                    const val = parts[1];
-
-                    if (key === 'hp') {
-                        const cleanHp = val.replace(/[^0-9]/g, '');
-                        const waNumber = cleanHp.startsWith('0') ? '62' + cleanHp.slice(1) : cleanHp;
-                        const waEl = document.getElementById('footerWaLink');
-                        if (waEl) waEl.href = `https://wa.me/${waNumber}`;
-                    } else if (key === 'email') {
-                        const emailEl = document.getElementById('footerEmailLink');
-                        if (emailEl) emailEl.href = `mailto:${val}`;
-                    }
-                });
-            } catch (error) {
-                console.error("Gagal memuat aboutme.txt", error);
-            }
-        }
-
-        async function loadPorto() {
-            try {
-                const response = await fetch('porto.txt');
-                const text = await response.text();
-                
-                const rawItems = text.split(/^---$/m);
-                allPortoItems = [];
-
-                rawItems.forEach(block => {
-                    const lines = block.trim().split('\n');
-                    let itemData = {
-                        title: '',
-                        description: '',
-                        category: 'General',
-                        type: 'landscape',
-                        url: '',
-                        showInMain: 'yes'
-                    };
-
-                    lines.forEach(line => {
+                const res = await fetch(SETTING_FILE);
+                if (res.ok) {
+                    const text = await res.text();
+                    text.split('\n').forEach(line => {
                         const trimmed = line.trim();
                         if (!trimmed || trimmed.startsWith('#')) return;
+                        const [key, ...valArr] = trimmed.split('|').map(s => s.trim());
+                        const val = valArr.join('|');
+                        if (!key || !val) return;
 
-                        const colonIndex = trimmed.indexOf(':');
-                        if (colonIndex !== -1) {
-                            const key = trimmed.slice(0, colonIndex).trim().toLowerCase();
-                            const val = trimmed.slice(colonIndex + 1).trim();
-                            
-                            if (key === 'show in main') {
-                                itemData.showInMain = val.toLowerCase();
-                            } else if (key in itemData) {
-                                itemData[key] = val;
-                            }
+                        const el = document.getElementById(`txt_${key}`);
+                        if (el) el.innerHTML = val;
+
+                        if (key === 'galeri_title') {
+                            const titleEl = document.getElementById('txt_gallery_title');
+                            if (titleEl) titleEl.innerText = val;
+                        }
+                        if (key === 'galeri_desc') {
+                            const descEl = document.getElementById('txt_gallery_desc');
+                            if (descEl) descEl.innerHTML = val;
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('setting.txt tidak termuat.');
+            }
+
+            // 2. Load aboutme.txt untuk nomor WhatsApp
+            try {
+                const res = await fetch(ABOUT_FILE);
+                if (res.ok) {
+                    const text = await res.text();
+                    text.split('\n').forEach(line => {
+                        if (!line.trim() || line.trim().startsWith('#')) return;
+                        const [key, val] = line.split('|').map(s => s.trim());
+                        if (key === 'hp' && val) {
+                            vendorPhone = val;
                         }
                     });
 
-                    if (itemData.url) {
-                        itemData.categoriesArray = itemData.category
-                            .split(',')
-                            .map(c => c.trim())
-                            .filter(c => c.length > 0);
-
-                        allPortoItems.push(itemData);
+                    const waNum = formatWaNumber(vendorPhone);
+                    if (waNum) {
+                        const headerBtn = document.getElementById('headerWaBtn');
+                        if (headerBtn) headerBtn.href = `https://wa.me/${waNum}`;
                     }
-                });
-
-                renderCategories();
-                renderPortoGrid();
-
-            } catch (error) {
-                console.error("Gagal memuat porto.txt", error);
+                }
+            } catch (e) {
+                console.warn('aboutme.txt tidak termuat.');
             }
         }
 
-        function renderCategories() {
-            const container = document.getElementById('categoryContainer');
-            
-            const categoriesSet = new Set(['All Projects']);
-            allPortoItems.forEach(item => {
-                item.categoriesArray.forEach(c => categoriesSet.add(c));
-            });
+        async function loadGalleryData() {
+            const params = new URLSearchParams(window.location.search);
+            const clientId = params.get('id');
 
-            container.innerHTML = '';
+            // Jika dibuka dengan ?id=..., coba muat dari client-data/{id}.txt terlebih dahulu
+            if (clientId && clientId.trim() !== '') {
+                const cleanId = clientId.trim();
+                try {
+                    const res = await fetch(`${CLIENT_DATA_DIR}/${cleanId}.txt`);
+                    if (res.ok) {
+                        const text = await res.text();
+                        const parsedClientItems = parseBlocksTxt(text);
+                        if (parsedClientItems.length > 0) {
+                            galleryItems = parsedClientItems;
+                            document.getElementById('txt_gallery_badge').innerText = 'Private Client Gallery';
+                            document.getElementById('txt_gallery_title').innerText = `Galeri: ${cleanId.replace(/[-_]/g, ' ').toUpperCase()}`;
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    console.warn(`Gagal memuat ${CLIENT_DATA_DIR}/${cleanId}.txt, beralih ke porto.txt`);
+                }
+            }
 
-            categoriesSet.forEach(cat => {
-                const isActive = cat === activeCategory;
-                const activeClass = isActive 
-                    ? 'bg-brand-red text-white font-bold shadow-lg shadow-brand-red/20 border border-brand-red/50' 
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800/60 font-medium border border-transparent';
+            // Default: Muat seluruh karya dari porto.txt
+            try {
+                const res = await fetch(PORTO_FILE);
+                if (!res.ok) {
+                    throw new Error(`File ${PORTO_FILE} tidak ditemukan (HTTP ${res.status}).`);
+                }
+                const text = await res.text();
+                galleryItems = parseBlocksTxt(text);
+            } catch (err) {
+                console.error('Gagal membaca porto.txt:', err);
+                loadErrorMessage = err.message || 'Gagal memuat file porto.txt.';
+                galleryItems = [];
+            }
+        }
 
-                const btnHtml = `
-                    <button onclick="filterCategory('${cat.replace(/'/g, "\\'")}')" 
-                            class="w-full text-left px-4 py-2.5 rounded-2xl text-xs sm:text-sm transition-all flex items-center justify-between ${activeClass}">
-                        <span>${cat}</span>
-                        ${isActive ? '<i class="fa-solid fa-chevron-right text-xs"></i>' : ''}
+        // =========================================================================
+        // 5. RENDER FILTER KATEGORI & MASONRY GRID
+        // =========================================================================
+        function renderCategoryButtons() {
+            const bar = document.getElementById('categoryFilterBar');
+            const categories = ['all', ...new Set(galleryItems.map(item => item.category).filter(Boolean))];
+
+            bar.innerHTML = categories.map(cat => {
+                const isActive = cat === currentCategory;
+                const count = cat === 'all'
+                    ? galleryItems.length
+                    : galleryItems.filter(i => i.category === cat).length;
+                const label = cat === 'all' ? 'Semua' : cat;
+
+                return `
+                    <button type="button"
+                            onclick="setGalleryCategory('${escapeHtml(cat)}')"
+                            class="${isActive
+                                ? 'bg-gallery-ink text-white font-semibold'
+                                : 'bg-gallery-subtle text-gallery-muted hover:text-gallery-ink font-medium'
+                            } text-xs px-4 py-2 rounded-full transition">
+                        ${escapeHtml(label)} (${count})
                     </button>
                 `;
-                container.innerHTML += btnHtml;
-            });
+            }).join('');
         }
 
-        function filterCategory(catName) {
-            activeCategory = catName;
-            renderCategories();
-            renderPortoGrid();
+        function setGalleryCategory(cat) {
+            currentCategory = cat;
+            renderCategoryButtons();
+            renderMasonryGallery();
         }
 
-        function renderPortoGrid() {
-            const container = document.getElementById('portoContainer');
-            container.innerHTML = '';
+        function getAspectClass(type) {
+            if (type === 'portrait') return 'aspect-[9/16] object-cover';
+            if (type === 'square') return 'aspect-square object-cover';
+            if (type === 'landscape') return 'aspect-video object-cover';
+            return 'h-auto object-cover';
+        }
 
-            const filteredItems = allPortoItems.filter(item => {
-                if (activeCategory === 'All Projects') return true;
-                return item.categoriesArray.includes(activeCategory);
+        function renderMasonryGallery() {
+            const grid = document.getElementById('masonryGrid');
+            const keyword = document.getElementById('searchGalleryInput').value.trim().toLowerCase();
+
+            document.getElementById('totalWorksCount').innerText = galleryItems.length;
+
+            filteredItems = galleryItems.filter(item => {
+                if (currentCategory !== 'all' && item.category !== currentCategory) return false;
+                if (keyword) {
+                    const matchTitle = item.title.toLowerCase().includes(keyword);
+                    const matchCat = item.category.toLowerCase().includes(keyword);
+                    const matchDesc = (item.description || '').toLowerCase().includes(keyword);
+                    if (!matchTitle && !matchCat && !matchDesc) return false;
+                }
+                return true;
             });
 
             if (filteredItems.length === 0) {
-                container.innerHTML = `<div class="col-span-full py-16 text-center text-slate-500 animate-modal">Tidak ada portofolio untuk kategori ini.</div>`;
+                grid.className = 'w-full';
+                const emptyTitle = loadErrorMessage ? 'Data porto.txt Tidak Terbaca' : 'Karya Tidak Ditemukan';
+                const emptyDesc = loadErrorMessage
+                    ? `Pastikan file <strong>porto.txt</strong> berada di folder yang sama dengan galeri.html dan halaman dibuka melalui server/hosting (${escapeHtml(loadErrorMessage)}).`
+                    : 'Tidak ada foto atau video yang cocok dengan kategori atau kata kunci pencarian Anda.';
+
+                grid.innerHTML = `
+                    <div class="bg-white border border-gallery-line rounded-3xl py-20 px-6 text-center space-y-2 max-w-2xl mx-auto">
+                        <p class="font-serif text-2xl font-medium text-gallery-ink">${emptyTitle}</p>
+                        <p class="text-xs sm:text-sm text-gallery-muted leading-relaxed">${emptyDesc}</p>
+                    </div>
+                `;
                 return;
             }
 
-            filteredItems.forEach((itemData, index) => {
-                const videoId = getYoutubeId(itemData.url);
-                if (!videoId) return;
+            grid.className = 'columns-1 sm:columns-2 lg:columns-3 gap-5 sm:gap-6 space-y-5 sm:space-y-6';
 
-                const embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                const imgUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+            grid.innerHTML = filteredItems.map((item, idx) => {
+                const { isVideo, thumbUrl, fallbackThumb } = item.media;
+                const aspectClass = getAspectClass(item.type);
 
-                // PENGATURAN ASPECT RATIO NATIVE 16:9 
-                let aspectClass = 'aspect-video';
-                const typeLower = itemData.type.toLowerCase();
-                
-                if (typeLower === 'portrait' || typeLower === 'reels' || typeLower === 'story') {
-                    aspectClass = 'aspect-[9/16]';
-                } else if (typeLower === 'square') {
-                    aspectClass = 'aspect-square';
-                }
-
-                const categoryBadgesHtml = itemData.categoriesArray.map(cat => 
-                    `<span class="text-[9px] font-bold text-white bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full uppercase tracking-wider border border-white/10">${cat}</span>`
-                ).join(' ');
-
-                const staggerDelay = index * 40;
-
-                const cardHtml = `
-                    <div onclick="openVideoModal('${itemData.title.replace(/'/g, "\\'")}', '${embedUrl}')" 
-                         style="animation-delay: ${staggerDelay}ms"
-                         class="break-inside-avoid mb-5 group relative rounded-2xl overflow-hidden cursor-pointer border border-brand-border bg-brand-card hover:border-brand-red/50 hover:shadow-xl transition duration-300 opacity-0 animate-modal flex flex-col">
+                return `
+                    <article onclick="openLightbox(${idx})"
+                             class="break-inside-avoid group cursor-pointer bg-white border border-gallery-line hover:border-stone-300 rounded-2xl overflow-hidden shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-md transition-all duration-300">
                         
-                        <div class="relative w-full overflow-hidden ${aspectClass} bg-black/40">
-                            <img src="${imgUrl}" 
-                                 onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg';" 
-                                 alt="${itemData.title}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/20 to-transparent opacity-80 group-hover:opacity-40 transition duration-300"></div>
-                            
-                            <div class="absolute top-3 right-3 flex flex-wrap gap-1 justify-end max-w-[80%]">
-                                ${categoryBadgesHtml}
-                            </div>
+                        <div class="relative bg-gallery-subtle overflow-hidden">
+                            ${thumbUrl ? `
+                                <img src="${escapeHtml(thumbUrl)}"
+                                     onerror="if('${escapeHtml(fallbackThumb)}' && this.src !== '${escapeHtml(fallbackThumb)}'){ this.src='${escapeHtml(fallbackThumb)}'; }"
+                                     alt="${escapeHtml(item.title)}"
+                                     loading="lazy"
+                                     class="w-full ${aspectClass} group-hover:scale-105 transition duration-500 ease-out">
+                            ` : `
+                                <div class="w-full aspect-video flex items-center justify-center bg-stone-200 text-gallery-muted">
+                                    <i class="fa-solid fa-film text-2xl"></i>
+                                </div>
+                            `}
+
+                            <!-- Badge Kategori -->
+                            <span class="absolute top-3 left-3 text-[10px] font-semibold tracking-wider uppercase bg-white/85 backdrop-blur-md text-gallery-ink px-3 py-1 rounded-full shadow-sm">
+                                ${escapeHtml(item.category)}
+                            </span>
+
+                            <!-- Tombol Play jika Video -->
+                            ${isVideo ? `
+                                <div class="absolute inset-0 flex items-center justify-center bg-stone-950/15 group-hover:bg-stone-950/25 transition">
+                                    <span class="w-12 h-12 rounded-full bg-white/95 text-gallery-ink group-hover:bg-gallery-accent group-hover:text-white flex items-center justify-center shadow-lg transition duration-200">
+                                        <i class="fa-solid fa-play text-sm translate-x-0.5"></i>
+                                    </span>
+                                </div>
+                            ` : `
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/85 backdrop-blur-md text-gallery-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow-sm">
+                                    <i class="fa-solid fa-expand text-xs"></i>
+                                </span>
+                            `}
                         </div>
 
-                        <div class="p-4 space-y-1.5 relative z-10 bg-brand-card flex-grow flex flex-col justify-between">
-                            <div>
-                                <h4 class="text-sm font-bold text-white group-hover:text-brand-red transition leading-snug">${itemData.title}</h4>
-                                ${itemData.description ? `<p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed mt-1">${itemData.description}</p>` : ''}
+                        <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <h2 class="font-serif text-lg font-semibold text-gallery-ink truncate group-hover:text-gallery-accent transition">
+                                    ${escapeHtml(item.title)}
+                                </h2>
+                                <p class="text-xs text-gallery-muted truncate mt-0.5">
+                                    ${escapeHtml(item.description || 'Bagusinvisual')}
+                                </p>
                             </div>
-                            
-                            <div class="pt-2 flex items-center gap-1.5 text-[11px] text-brand-red font-semibold">
-                                <i class="fa-solid fa-circle-play text-xs"></i> <span>Putar Video</span>
-                            </div>
+
+                            <span class="shrink-0 text-[11px] font-semibold text-gallery-muted group-hover:text-gallery-ink bg-gallery-subtle px-3 py-1.5 rounded-full transition">
+                                ${isVideo ? 'Tonton' : 'Lihat'}
+                            </span>
                         </div>
-                    </div>
+                    </article>
                 `;
-                container.innerHTML += cardHtml;
-            });
+            }).join('');
         }
 
-        function openVideoModal(title, videoUrl) {
-            const modal = document.getElementById('videoModal');
-            const iframe = document.getElementById('modalIframe');
-            const modalTitle = document.getElementById('modalTitle');
-
-            modalTitle.innerText = title;
-            iframe.src = videoUrl + "?autoplay=1";
-            
-            modal.classList.remove('hidden');
+        // =========================================================================
+        // 6. LIGHTBOX PREVIEW MODAL
+        // =========================================================================
+        function openLightbox(index) {
+            if (filteredItems.length === 0) return;
+            currentLightboxIndex = index;
+            renderLightboxContent();
+            document.getElementById('lightboxModal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeVideoModal() {
-            const modal = document.getElementById('videoModal');
-            const iframe = document.getElementById('modalIframe');
-
-            iframe.src = "";
-            modal.classList.add('hidden');
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.getElementById('lbVideoWrapper').innerHTML = '';
             document.body.style.overflow = 'auto';
         }
 
+        function navigateLightbox(step) {
+            if (filteredItems.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex + step + filteredItems.length) % filteredItems.length;
+            renderLightboxContent();
+        }
+
+        function renderLightboxContent() {
+            const item = filteredItems[currentLightboxIndex];
+            const { isVideo, embedUrl, videoSrc, fullImageUrl, thumbUrl } = item.media;
+
+            document.getElementById('lbIndexBadge').innerText = `${String(currentLightboxIndex + 1).padStart(3, '0')} / ${String(filteredItems.length).padStart(3, '0')}`;
+            document.getElementById('lbCategoryBadge').innerText = item.category;
+            document.getElementById('lbTitle').innerText = item.title;
+            document.getElementById('lbDescription').innerText = item.description || 'Dokumentasi oleh Bagusinvisual';
+
+            const imgEl = document.getElementById('lbImage');
+            const videoWrap = document.getElementById('lbVideoWrapper');
+
+            if (isVideo) {
+                imgEl.classList.add('hidden');
+                videoWrap.classList.remove('hidden');
+
+                if (item.type === 'portrait') {
+                    videoWrap.className = 'w-full max-w-sm aspect-[9/16] max-h-[62vh] rounded-2xl overflow-hidden bg-stone-900 shadow-lg';
+                } else {
+                    videoWrap.className = 'w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-900 shadow-lg';
+                }
+
+                if (embedUrl) {
+                    videoWrap.innerHTML = `<iframe class="w-full h-full" src="${escapeHtml(embedUrl)}" title="${escapeHtml(item.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                } else if (videoSrc) {
+                    videoWrap.innerHTML = `<video class="w-full h-full object-contain" src="${escapeHtml(videoSrc)}" controls autoplay></video>`;
+                }
+            } else {
+                videoWrap.innerHTML = '';
+                videoWrap.classList.add('hidden');
+                imgEl.src = fullImageUrl || thumbUrl;
+                imgEl.classList.remove('hidden');
+            }
+
+            const waNum = formatWaNumber(vendorPhone);
+            const waBtn = document.getElementById('lbInquireWaBtn');
+            if (waNum) {
+                const msg = `Halo Bagusinvisual, saya tertarik dengan konsep "${item.title}" (${item.category}) di galeri Anda. Boleh info pricelist-nya?`;
+                waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+                waBtn.classList.remove('hidden');
+            } else {
+                waBtn.classList.add('hidden');
+            }
+        }
+
         document.addEventListener('keydown', function(e) {
-            if (e.key === "Escape") closeVideoModal();
+            const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+            if (!lbOpen) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
         });
 
-        document.addEventListener("DOMContentLoaded", async () => {
-            await Promise.all([
-                loadSettings(),
-                loadAboutMe(),
-                loadPorto()
-            ]);
+        // =========================================================================
+        // 7. INIT PAGE
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            const yearEl = document.getElementById('footerYear');
+            if (yearEl) yearEl.innerText = new Date().getFullYear();
+
+            document.getElementById('loadingState').classList.remove('hidden');
+            await loadSettingsAndContact();
+            await loadGalleryData();
+            document.getElementById('loadingState').classList.add('hidden');
+
+            renderCategoryButtons();
+            renderMasonryGallery();
         });
     </script>
 </body>

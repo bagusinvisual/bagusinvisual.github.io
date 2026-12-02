@@ -3,273 +3,383 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bagus Wahyu Widodo — Videographer & Editor</title>
+    <title>BAGUSINVISUAL — Wedding & Visual Production Studio</title>
+    <meta name="description" content="Dokumentasi pernikahan, prewedding, dan produksi video sinematik oleh Bagusinvisual.">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            red: '#FF2E4C',
-                            dark: '#0A0A0C',
-                            card: '#121216',
-                            border: '#22222A'
+                            red: '#B5835A',
+                            dark: '#FAF9F6',
+                            card: '#FFFFFF',
+                            border: '#E7E5E4'
+                        },
+                        gallery: {
+                            bg: '#FAF9F6',
+                            surface: '#FFFFFF',
+                            subtle: '#F4F2EE',
+                            line: '#E6E2DC',
+                            ink: '#1C1917',
+                            muted: '#78716C',
+                            accent: '#B5835A',
+                            accentHover: '#9E6F49',
+                            accentSoft: '#FBF7F2'
                         }
                     },
                     fontFamily: {
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
                     }
                 }
             }
         }
     </script>
     <script>
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'F12') e.preventDefault();
-        if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
-        if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
-      });
-      document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
+        });
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
     </script>
     <style>
-        /* PRO CINEMATIC WALLPAPER STYLING */
-        .bg-pro-cinematic {
-            background-color: #0A0A0C;
-            background-image: 
-                radial-gradient(circle at 10% 10%, rgba(255, 46, 76, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(255, 46, 76, 0.05) 0%, transparent 45%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 99;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        .bg-gallery-clean {
+            background-color: #FAF9F6;
+            background-image:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(181, 131, 90, 0.09) 0%, transparent 70%);
         }
 
         @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
+            from { opacity: 0; transform: scale(0.96) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .animate-modal {
-            animation: modalFadeIn var(--gallery-anim-dur, 350ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-        .typing-cursor {
-            animation: blink 0.7s infinite;
+            animation: modalFadeIn var(--gallery-anim-dur, 300ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .reveal-on-scroll {
             opacity: 0;
-            transform: translateY(var(--anim-distance, 40px));
-            transition: opacity var(--anim-duration, 1.2s) cubic-bezier(0.16, 1, 0.3, 1), 
-                        transform var(--anim-duration, 1.2s) cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(var(--anim-distance, 28px));
+            transition: opacity var(--anim-duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1),
+                        transform var(--anim-duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
-        
+
         .reveal-on-scroll.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D6D3CD; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B5835A; }
     </style>
 </head>
-<body style="background-color: #0A0A0C; color: #f1f5f9;" class="bg-brand-dark text-slate-100 antialiased font-sans selection:bg-brand-red selection:text-white bg-pro-cinematic min-h-screen flex flex-col justify-between">
+<body data-page="index" style="background-color: #FAF9F6; color: #1C1917;" class="bg-gallery-bg text-gallery-ink antialiased font-sans selection:bg-gallery-accent selection:text-white bg-gallery-clean min-h-screen flex flex-col justify-between">
 
     <!-- NAVBAR -->
-    <header class="fixed top-0 w-full bg-brand-dark/80 backdrop-blur-xl z-40 border-b border-brand-border/60">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex justify-between items-center">
-            <a href="#tentang" id="txt_brand_logo" class="nav-link text-xl font-extrabold tracking-wider">
+    <header class="fixed top-0 w-full bg-white/85 backdrop-blur-xl z-40 border-b border-gallery-line/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 sm:h-20 flex justify-between items-center">
+            <a href="index.html" data-txt="brand_logo" class="text-base sm:text-lg font-bold tracking-[0.18em] text-gallery-ink uppercase">
                 BAGUS<span class="text-brand-red">INVISUAL</span>
             </a>
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                <a href="#tentang" id="txt_nav_about" class="nav-link hover:text-brand-red transition-colors">Tentang</a>
-                <a href="#pengalaman" id="txt_nav_exp" class="nav-link hover:text-brand-red transition-colors">Pengalaman</a>
-                <a href="#keahlian" id="txt_nav_skills" class="nav-link hover:text-brand-red transition-colors">Keahlian</a>
-                <a href="#portofolio" id="txt_nav_porto" class="nav-link hover:text-brand-red transition-colors">Portofolio</a>
-                <a href="#kontak" id="txt_nav_contact_btn" class="nav-link bg-brand-red hover:bg-red-600 text-white font-semibold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-brand-red/20">Hubungi Saya</a>
+
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gallery-muted">
+                <a href="#layanan" data-txt="nav_layanan" class="nav-link hover:text-gallery-ink transition-colors">Layanan</a>
+                <a href="#portofolio" data-txt="nav_porto" class="nav-link hover:text-gallery-ink transition-colors">Portofolio</a>
+                <a href="galeri.html" data-txt="nav_galeri" class="hover:text-gallery-ink transition-colors">Galeri Lengkap</a>
+                <a href="pricelist.html" data-txt="nav_pricelist" class="hover:text-gallery-ink transition-colors">Pricelist</a>
+                <a href="tentang.html" data-txt="nav_tentang" class="hover:text-gallery-ink transition-colors">Tentang</a>
             </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="pilih-foto.html" class="hidden sm:inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200/80 border border-gallery-line text-gallery-ink text-xs font-semibold px-4 py-2.5 rounded-full transition">
+                    <i class="fa-regular fa-heart text-gallery-accent"></i>
+                    <span data-txt="nav_portal_btn">Portal Klien</span>
+                </a>
+                <a id="navWaBtn" href="#kontak" target="_blank" class="bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-all shadow-sm flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span data-txt="nav_booking_btn">Booking</span>
+                </a>
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line text-gallery-ink flex items-center justify-center">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenuPanel" class="hidden lg:hidden bg-white border-b border-gallery-line px-6 py-5 space-y-3 text-sm font-medium">
+            <a href="#layanan" data-txt="nav_layanan" onclick="toggleMobileMenu()" class="nav-link block py-1.5 text-gallery-ink hover:text-gallery-accent">Layanan</a>
+            <a href="#portofolio" data-txt="nav_porto" onclick="toggleMobileMenu()" class="nav-link block py-1.5 text-gallery-ink hover:text-gallery-accent">Portofolio</a>
+            <a href="galeri.html" data-txt="nav_galeri" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Galeri Lengkap</a>
+            <a href="pricelist.html" data-txt="nav_pricelist" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Pricelist</a>
+            <a href="tentang.html" data-txt="nav_tentang" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Tentang</a>
+            <div class="pt-2 border-t border-gallery-line">
+                <a href="pilih-foto.html" class="inline-flex items-center gap-2 text-xs font-semibold text-gallery-accent">
+                    <i class="fa-regular fa-heart"></i>
+                    <span data-txt="nav_mobile_portal">Portal Pilih Foto Klien</span>
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section id="tentang" class="relative pt-36 pb-20 px-6 sm:px-10 max-w-7xl mx-auto w-full min-h-screen flex flex-col justify-center">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 w-full">
-            <div class="lg:col-span-4 flex justify-center lg:justify-start">
-                <div class="relative group w-full max-w-xs sm:max-w-sm">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-red to-rose-600 rounded-3xl blur opacity-30 group-hover:opacity-70 transition duration-1000"></div>
-                    <div class="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border border-brand-border bg-brand-card">
-                        <img src="aset/foto.png" alt="Bagus Wahyu Widodo" class="w-full h-full object-cover object-top hover:scale-105 transition duration-500">
+    <!-- HERO SECTION (STUDIO EDITORIAL) -->
+    <section class="pt-32 sm:pt-40 pb-20 sm:pb-24 px-5 sm:px-10 max-w-7xl mx-auto w-full">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gallery-accent/25 bg-gallery-accentSoft text-gallery-accent text-[11px] font-semibold uppercase tracking-[0.18em]">
+                <span data-txt="hero_badge">Visual Production & Wedding Documentation</span>
+            </div>
+
+            <h1 data-txt="hero_title" class="font-serif text-4xl sm:text-6xl lg:text-[64px] font-semibold text-gallery-ink tracking-tight leading-[1.12]">
+                Merangkai Momen Berharga Menjadi Karya <span class="italic font-medium text-gallery-accent">Sinematik</span> yang Abadi.
+            </h1>
+
+            <p data-txt="hero_desc" class="text-gallery-muted text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
+                Layanan dokumentasi pernikahan, sesi prewedding, dan produksi video kreatif dengan pendekatan visual yang hangat, jujur, dan berkelas.
+            </p>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a id="heroWaBtn" href="#kontak" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-8 py-3.5 rounded-full transition duration-200 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span data-txt="hero_cta_primary">Konsultasi & Cek Tanggal</span>
+                </a>
+                <a href="#portofolio" class="nav-link w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-gallery-subtle border border-gallery-line text-gallery-ink text-xs sm:text-sm font-semibold px-8 py-3.5 rounded-full transition duration-200">
+                    <span data-txt="hero_cta_secondary">Lihat Portofolio</span>
+                    <i class="fa-solid fa-arrow-down text-xs text-gallery-accent"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Highlight Trust Metrics -->
+        <div class="mt-14 sm:mt-16 max-w-4xl mx-auto bg-white border border-gallery-line rounded-3xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(28,25,23,0.04)] grid grid-cols-1 sm:grid-cols-3 gap-6 text-center divide-y sm:divide-y-0 sm:divide-x divide-gallery-line">
+            <div class="pt-2 sm:pt-0 space-y-1">
+                <p data-txt="metric_1_title" class="font-serif text-2xl sm:text-3xl font-semibold text-gallery-ink">Sejak 2017</p>
+                <p data-txt="metric_1_desc" class="text-xs text-gallery-muted">Pengalaman Produksi & Post-Production</p>
+            </div>
+            <div class="pt-5 sm:pt-0 space-y-1">
+                <p data-txt="metric_2_title" class="font-serif text-2xl sm:text-3xl font-semibold text-gallery-ink">Editorial & Cinema</p>
+                <p data-txt="metric_2_desc" class="text-xs text-gallery-muted">Color Grading Natural & Storytelling</p>
+            </div>
+            <div class="pt-5 sm:pt-0 space-y-1">
+                <p data-txt="metric_3_title" class="font-serif text-2xl sm:text-3xl font-semibold text-gallery-ink">Online Proofing</p>
+                <p data-txt="metric_3_desc" class="text-xs text-gallery-muted">Galeri Seleksi Foto Eksklusif Klien</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN KAMI -->
+    <section id="layanan" class="py-20 sm:py-24 px-5 sm:px-10 max-w-7xl mx-auto w-full border-t border-gallery-line reveal-on-scroll">
+        <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+            <span data-txt="service_badge" class="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3.5 py-1 rounded-full">
+                Our Services
+            </span>
+            <h2 data-txt="service_title" class="font-serif text-3xl sm:text-5xl font-semibold text-gallery-ink tracking-tight">Layanan Visual</h2>
+            <p data-txt="service_subtitle" class="text-gallery-muted text-sm sm:text-base">Solusi dokumentasi foto dan video yang dirancang sesuai kebutuhan acara maupun brand Anda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-white border border-gallery-line hover:border-stone-300 rounded-3xl p-7 sm:p-8 shadow-[0_2px_12px_rgba(28,25,23,0.03)] transition flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gallery-accentSoft border border-gallery-accent/25 text-gallery-accent flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-heart"></i>
                     </div>
+                    <h3 data-txt="service_1_title" class="font-serif text-2xl font-semibold text-gallery-ink">Wedding Documentation</h3>
+                    <p data-txt="service_1_desc" class="text-gallery-muted text-xs sm:text-sm leading-relaxed">
+                        Liputan penuh prosesi akad, panggih, hingga resepsi. Tersedia paket foto liputan, teaser vertikal (Same Day Edit), dan film highlight sinematik.
+                    </p>
                 </div>
-            </div>
-
-            <div class="lg:col-span-8 space-y-6 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-red/30 bg-brand-red/10 text-brand-red text-xs font-bold uppercase tracking-widest">
-                    <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
-                    <span id="aboutRole">Loading...</span>
-                </div>
-                
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight min-h-[100px] flex items-center justify-center lg:justify-start">
-                    <span>
-                        <span id="typedText" class="bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-brand-red"></span><span class="typing-cursor text-brand-red font-light">|</span>
-                    </span>
-                </h1>
-
-                <p id="aboutBio" class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                    Loading bio...
-                </p>
-
-                <div class="pt-2 flex flex-wrap gap-3 justify-center lg:justify-start text-xs sm:text-sm text-slate-300">
-                    <span class="bg-brand-card/90 backdrop-blur-md border border-brand-border px-4 py-2.5 rounded-xl flex items-center gap-2">
-                        <i class="fa-solid fa-location-dot text-brand-red"></i> <span id="aboutAlamat">-</span>
-                    </span>
-                    <a id="aboutHpLink" href="#" target="_blank" class="bg-brand-card/90 backdrop-blur-md border border-brand-border hover:border-brand-red/50 px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
-                        <i class="fa-solid fa-phone text-brand-red"></i> <span id="aboutHpText">-</span>
-                    </a>
-                    <a id="aboutEmailLink" href="#" class="bg-brand-card/90 backdrop-blur-md border border-brand-border hover:border-brand-red/50 px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
-                        <i class="fa-solid fa-envelope text-brand-red"></i> <span id="aboutEmailText">-</span>
+                <div class="pt-4 border-t border-gallery-line flex items-center justify-between text-xs">
+                    <span data-txt="service_1_tag" class="text-gallery-muted font-medium">Foto & Cinema Film</span>
+                    <a data-link="link_porto_wedding" href="https://bit.ly/weddingportobagusinvisual" target="_blank" class="font-semibold text-gallery-accent hover:text-gallery-ink transition">
+                        <span data-txt="service_1_link_text">Sampel Karya</span> <i class="fa-solid fa-arrow-up-right-from-square ms-1 text-[10px]"></i>
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- RIWAYAT PEKERJAAN -->
-    <section id="pengalaman" class="py-28 px-6 sm:px-10 max-w-7xl mx-auto w-full border-t border-brand-border/60 reveal-on-scroll">
-        <div class="max-w-3xl mx-auto text-center mb-16">
-            <h2 id="txt_exp_title" class="text-3xl sm:text-4xl font-bold mb-4">Riwayat Pekerjaan</h2>
-            <p id="txt_exp_subtitle" class="text-slate-400">Pengalaman profesional dalam industri kreatif videografi dan editing.</p>
-        </div>
-
-        <div id="riwayatContainer" class="max-w-4xl mx-auto relative border-l-2 border-brand-border pl-8 sm:pl-10 space-y-12">
-        </div>
-    </section>
-
-    <!-- KEAHLIAN & SOFTWARE -->
-    <section id="keahlian" class="py-28 px-6 sm:px-10 max-w-7xl mx-auto w-full border-t border-brand-border/60 reveal-on-scroll">
-        <div class="max-w-3xl mx-auto text-center mb-16">
-            <h2 id="txt_skills_title" class="text-3xl sm:text-4xl font-bold mb-4">Keahlian & Tools</h2>
-            <p id="txt_skills_subtitle" class="text-slate-400">Software dan perangkat yang saya kuasai untuk menunjang hasil karya berstandar tinggi.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
-            <div class="lg:col-span-7 bg-brand-card/90 backdrop-blur-md border border-brand-border p-8 rounded-3xl space-y-6 shadow-xl">
-                <h3 class="text-xl font-bold mb-6 text-brand-red flex items-center gap-2">
-                    <i class="fa-solid fa-laptop-code"></i> <span id="txt_skills_software_header">Software Mastery</span>
-                </h3>
-                <div id="softwareContainer" class="space-y-6">
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 bg-brand-card/90 backdrop-blur-md border border-brand-border p-8 rounded-3xl flex flex-col justify-between shadow-xl">
-                <div>
-                    <h3 class="text-xl font-bold mb-6 text-brand-red flex items-center gap-2">
-                        <i class="fa-solid fa-camera"></i> <span id="txt_skills_core_header">Core Competencies</span>
-                    </h3>
-                    <div id="coreContainer" class="flex flex-wrap gap-2.5">
+            <!-- Card 2 -->
+            <div class="bg-white border border-gallery-line hover:border-stone-300 rounded-3xl p-7 sm:p-8 shadow-[0_2px_12px_rgba(28,25,23,0.03)] transition flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gallery-accentSoft border border-gallery-accent/25 text-gallery-accent flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-camera-retro"></i>
                     </div>
+                    <h3 data-txt="service_2_title" class="font-serif text-2xl font-semibold text-gallery-ink">Prewedding & Engagement</h3>
+                    <p data-txt="service_2_desc" class="text-gallery-muted text-xs sm:text-sm leading-relaxed">
+                        Sesi potret pasangan dan video konsep outdoor maupun indoor dengan arahan pose yang santai, intim, dan siap untuk kebutuhan cetak maupun undangan digital.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gallery-line flex items-center justify-between text-xs">
+                    <span data-txt="service_2_tag" class="text-gallery-muted font-medium">Outdoor & Studio</span>
+                    <a data-link="link_porto_prewedding" href="https://bit.ly/preweddingportobagusinvisual" target="_blank" class="font-semibold text-gallery-accent hover:text-gallery-ink transition">
+                        <span data-txt="service_2_link_text">Sampel Karya</span> <i class="fa-solid fa-arrow-up-right-from-square ms-1 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white border border-gallery-line hover:border-stone-300 rounded-3xl p-7 sm:p-8 shadow-[0_2px_12px_rgba(28,25,23,0.03)] transition flex flex-col justify-between space-y-6">
+                <div class="space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gallery-accentSoft border border-gallery-accent/25 text-gallery-accent flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 data-txt="service_3_title" class="font-serif text-2xl font-semibold text-gallery-ink">Commercial & Post-Production</h3>
+                    <p data-txt="service_3_desc" class="text-gallery-muted text-xs sm:text-sm leading-relaxed">
+                        Produksi video promosi brand, model showcase, konten Reels/TikTok, serta jasa remote video editing & color grading untuk vendor kreatif.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-gallery-line flex items-center justify-between text-xs">
+                    <span data-txt="service_3_tag" class="text-gallery-muted font-medium">Brand & Remote Editing</span>
+                    <a data-link="link_porto_socmed" href="https://bit.ly/49Wd8QP" target="_blank" class="font-semibold text-gallery-accent hover:text-gallery-ink transition">
+                        <span data-txt="service_3_link_text">Sampel Karya</span> <i class="fa-solid fa-arrow-up-right-from-square ms-1 text-[10px]"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- GALERI PORTOFOLIO UTAMA (MASONRY DENGAN PERATAAN TENGAH PRESISI) -->
-    <section id="portofolio" class="py-28 px-6 sm:px-10 max-w-7xl mx-auto w-full border-t border-brand-border/60 reveal-on-scroll">
-        <div class="max-w-3xl mx-auto text-center mb-16">
-            <h2 id="txt_porto_title" class="text-3xl sm:text-4xl font-bold mb-4">Galeri Portofolio</h2>
-            <p id="txt_porto_subtitle" class="text-slate-400">Beberapa sorotan karya visual terbaik pilihan.</p>
+    <!-- PORTOFOLIO PILIHAN (MASONRY DARI PORTO.TXT) -->
+    <section id="portofolio" class="py-20 sm:py-24 px-5 sm:px-10 max-w-7xl mx-auto w-full border-t border-gallery-line reveal-on-scroll">
+        <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+            <span data-txt="porto_badge" class="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3.5 py-1 rounded-full">
+                Selected Works
+            </span>
+            <h2 data-txt="porto_title" class="font-serif text-3xl sm:text-5xl font-semibold text-gallery-ink tracking-tight">Portofolio Pilihan</h2>
+            <p data-txt="porto_subtitle" class="text-gallery-muted text-sm sm:text-base">Beberapa sorotan karya visual terbaik pilihan.</p>
         </div>
 
-        <!-- WRAPPER UNTUK MEMASTIKAN MASONRY BERADA DI TENGAH LAYAR -->
         <div class="flex justify-center w-full">
-            <div id="portoContainer" class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6 max-w-5xl w-full mx-auto">
+            <div id="portoContainer" class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6 max-w-6xl w-full mx-auto">
             </div>
         </div>
 
-        <div class="mt-16 text-center space-y-6">
+        <div class="mt-14 text-center space-y-6">
             <div>
-                <a href="galeri.html" class="inline-flex items-center gap-2 bg-brand-red hover:bg-red-600 text-white text-sm font-bold px-8 py-3.5 rounded-full transition shadow-lg shadow-brand-red/20">
-                    <i class="fa-solid fa-images"></i> <span id="txt_porto_all_btn">Lihat Semua Galeri Portofolio</span>
+                <a href="galeri.html" class="inline-flex items-center gap-2.5 bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-8 py-3.5 rounded-full transition duration-200 shadow-sm">
+                    <i class="fa-solid fa-images"></i>
+                    <span data-txt="porto_all_btn">Jelajahi Semua Galeri Karya</span>
                 </a>
             </div>
 
-            <p id="txt_porto_extra_text" class="text-slate-400 text-sm mb-4">Ingin melihat koleksi portofolio lengkap berdasarkan kategori?</p>
-            <div class="flex flex-wrap justify-center gap-3">
-                <a href="https://bit.ly/weddingportobagusinvisual" target="_blank" class="bg-brand-card border border-brand-border hover:border-brand-red/50 text-xs px-4 py-2.5 rounded-xl transition font-semibold">Wedding</a>
-                <a href="https://bit.ly/preweddingportobagusinvisual" target="_blank" class="bg-brand-card border border-brand-border hover:border-brand-red/50 text-xs px-4 py-2.5 rounded-xl transition font-semibold">Prewedding</a>
-                <a href="https://bit.ly/modelportobagusinvisual" target="_blank" class="bg-brand-card border border-brand-border hover:border-brand-red/50 text-xs px-4 py-2.5 rounded-xl transition font-semibold">Model Showcase</a>
-                <a href="https://bit.ly/49Wd8QP" target="_blank" class="bg-brand-card border border-brand-border hover:border-brand-red/50 text-xs px-4 py-2.5 rounded-xl transition font-semibold">Social Media</a>
+            <div class="pt-2 space-y-3">
+                <p data-txt="porto_extra_text" class="text-gallery-muted text-xs sm:text-sm">Arsip portofolio eksternal berdasarkan kategori:</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <a data-link="link_porto_wedding" data-txt="porto_cat_1" href="https://bit.ly/weddingportobagusinvisual" target="_blank" class="bg-white border border-gallery-line hover:border-gallery-accent text-gallery-ink text-xs px-4 py-2 rounded-full transition font-medium">Wedding</a>
+                    <a data-link="link_porto_prewedding" data-txt="porto_cat_2" href="https://bit.ly/preweddingportobagusinvisual" target="_blank" class="bg-white border border-gallery-line hover:border-gallery-accent text-gallery-ink text-xs px-4 py-2 rounded-full transition font-medium">Prewedding</a>
+                    <a data-link="link_porto_model" data-txt="porto_cat_3" href="https://bit.ly/modelportobagusinvisual" target="_blank" class="bg-white border border-gallery-line hover:border-gallery-accent text-gallery-ink text-xs px-4 py-2 rounded-full transition font-medium">Model Showcase</a>
+                    <a data-link="link_porto_socmed" data-txt="porto_cat_4" href="https://bit.ly/49Wd8QP" target="_blank" class="bg-white border border-gallery-line hover:border-gallery-accent text-gallery-ink text-xs px-4 py-2 rounded-full transition font-medium">Social Media</a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- MODAL POPUP VIDEO -->
-    <div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md">
+    <div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 md:p-10 bg-stone-950/75 backdrop-blur-md">
         <div onclick="closeVideoModal()" class="absolute inset-0"></div>
 
-        <div class="relative w-full max-w-5xl bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal">
-            <div class="px-6 py-4 border-b border-brand-border flex justify-between items-center bg-brand-dark/50">
-                <h3 id="modalTitle" class="font-bold text-base sm:text-lg text-white">Video Preview</h3>
-                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-brand-red flex items-center justify-center transition">
+        <div class="relative w-full max-w-5xl bg-white border border-gallery-line rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal">
+            <div class="px-5 sm:px-6 py-4 border-b border-gallery-line flex justify-between items-center bg-white">
+                <h3 id="modalTitle" class="font-serif font-semibold text-base sm:text-lg text-gallery-ink truncate pr-4">Video Preview</h3>
+                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-gallery-subtle text-gallery-muted hover:text-gallery-ink hover:bg-stone-200 flex items-center justify-center transition shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="relative aspect-video w-full bg-black">
+            <div class="relative aspect-video w-full bg-stone-950">
                 <iframe id="modalIframe" class="w-full h-full" src="" title="Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- FOOTER (FULL WIDTH MELEBAR KE BROWSER) -->
-<footer id="kontak" class="w-full bg-brand-card border-t border-brand-border py-12 px-6 sm:px-10 mt-auto">
-    <div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-        <div class="text-center md:text-left space-y-2">
-            <h3 id="txt_cta_title" class="text-xl font-bold text-white">Mari Kolaborasi Proyek Anda!</h3>
-            <p id="txt_cta_subtitle" class="text-slate-400 text-xs sm:text-sm">Terbuka untuk pekerjaan videografi, editing, maupun project jangka panjang.</p>
-        </div>
-        
-        <div class="flex flex-wrap justify-center gap-4">
-            <a href="https://instagram.com/bagusinvisual" target="_blank" class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a id="footerWaLink" href="#" target="_blank" class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-            <a id="footerEmailLink" href="#" class="w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="Email">
-                <i class="fa-solid fa-envelope"></i>
-            </a>
-        </div>
-    </div>
+    <!-- FOOTER -->
+    <footer id="kontak" class="w-full bg-white border-t border-gallery-line py-14 px-5 sm:px-10 mt-auto">
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-gallery-line">
+            <div class="md:col-span-6 space-y-3">
+                <a href="index.html" data-txt="brand_logo" class="text-lg font-bold tracking-[0.18em] text-gallery-ink uppercase">
+                    BAGUS<span class="text-gallery-accent">INVISUAL</span>
+                </a>
+                <p data-txt="cta_subtitle" class="text-gallery-muted text-xs sm:text-sm leading-relaxed max-w-md">
+                    Studio dokumentasi pernikahan, prewedding, dan produksi visual kreatif. Siap mengabadikan momen penting Anda.
+                </p>
+                <div class="pt-1 flex flex-wrap gap-3 text-xs text-gallery-muted">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-location-dot text-gallery-accent"></i>
+                        <span id="footerAlamat">Ponorogo, Jawa Timur</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone text-gallery-accent"></i>
+                        <span id="footerHpText">-</span>
+                    </span>
+                </div>
+            </div>
 
-    <div class="w-full max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-border/60 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-        <p id="txt_footer_copyright">&copy; 2026 Bagus Wahyu Widodo (Bagusinvisual). All rights reserved.</p>
-    </div>
-</footer>
+            <div class="md:col-span-3 space-y-2.5 text-xs">
+                <p data-txt="footer_nav_header" class="font-bold uppercase tracking-wider text-gallery-ink">Navigasi</p>
+                <ul class="space-y-2 text-gallery-muted">
+                    <li><a href="index.html" data-txt="footer_nav_home" class="hover:text-gallery-ink transition">Beranda</a></li>
+                    <li><a href="galeri.html" data-txt="footer_nav_galeri" class="hover:text-gallery-ink transition">Galeri Karya</a></li>
+                    <li><a href="pricelist.html" data-txt="footer_nav_pricelist" class="hover:text-gallery-ink transition">Pricelist</a></li>
+                    <li><a href="tentang.html" data-txt="footer_nav_tentang" class="hover:text-gallery-ink transition">Tentang Founder</a></li>
+                    <li><a href="pilih-foto.html" data-txt="footer_nav_portal" class="hover:text-gallery-ink transition">Portal Pilih Foto Klien</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-3 text-xs">
+                <p data-txt="footer_contact_header" class="font-bold uppercase tracking-wider text-gallery-ink">Hubungi Kami</p>
+                <div class="flex items-center gap-2.5">
+                    <a data-link="instagram" href="https://instagram.com/bagusinvisual" target="_blank" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a id="footerWaLink" href="#" target="_blank" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a id="footerEmailLink" href="#" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gallery-muted gap-3">
+            <p data-txt="footer_copyright">&copy; 2026 BAGUSINVISUAL. All rights reserved.</p>
+            <a href="tentang.html" data-txt="footer_credit" class="hover:text-gallery-ink transition">Bagus Wahyu Widodo — Visual Artist & Editor</a>
+        </div>
+    </footer>
 
     <!-- SCRIPT ENGINE -->
     <script>
-        let textToType = "";
-        let typingSpeedMs = 90;
-        let customScrollDuration = 1000;
-        let skillAnimDuration = 1000;
-        let galleryAnimDuration = 350;
+        let customScrollDuration = 900;
+        let galleryAnimDuration = 300;
+        let vendorWaNumber = '';
+        let waBookingMessage = 'Halo Bagusinvisual, saya ingin konsultasi paket dokumentasi dan cek ketersediaan tanggal.';
+        let portoPlayLabel = 'Putar Video';
+        let portoEmptyText = 'Belum ada karya yang ditampilkan di beranda.';
         let allPortoItems = [];
-        
+
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobileMenuPanel');
+            const icon = document.getElementById('mobileMenuIcon');
+            panel.classList.toggle('hidden');
+            icon.className = panel.classList.contains('hidden') ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+        }
+
+        function updateWaLinks() {
+            if (!vendorWaNumber) return;
+            const encodedMsg = encodeURIComponent(waBookingMessage);
+            document.getElementById('footerWaLink').href = `https://wa.me/${vendorWaNumber}`;
+            document.getElementById('navWaBtn').href = `https://wa.me/${vendorWaNumber}?text=${encodedMsg}`;
+            document.getElementById('heroWaBtn').href = `https://wa.me/${vendorWaNumber}?text=${encodedMsg}`;
+        }
+
         function getYoutubeId(url) {
             const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
             const match = url.match(regExp);
@@ -279,6 +389,7 @@
         async function loadSettings() {
             try {
                 const response = await fetch('setting.txt');
+                if (!response.ok) return;
                 const text = await response.text();
                 const lines = text.trim().split('\n');
 
@@ -288,76 +399,75 @@
 
                     const [key, ...valArray] = trimmedLine.split('|').map(s => s.trim());
                     const val = valArray.join('|');
+                    if (!key) return;
 
-                    if (key === 'animation_duration') {
+                    if (key === 'page_title_index') {
+                        document.title = val;
+                    } else if (key === 'animation_duration') {
                         document.documentElement.style.setProperty('--anim-duration', val);
                     } else if (key === 'animation_distance') {
                         document.documentElement.style.setProperty('--anim-distance', val);
-                    } else if (key === 'typing_speed') {
-                        typingSpeedMs = parseInt(val) || 90;
                     } else if (key === 'scroll_duration') {
-                        customScrollDuration = parseInt(val) || 1000;
-                    } else if (key === 'skill_anim_duration') {
-                        skillAnimDuration = parseInt(val) || 1000;
+                        customScrollDuration = parseInt(val) || 900;
                     } else if (key === 'gallery_anim_duration') {
-                        galleryAnimDuration = parseInt(val) || 350;
+                        galleryAnimDuration = parseInt(val) || 300;
                         document.documentElement.style.setProperty('--gallery-anim-dur', `${galleryAnimDuration}ms`);
+                    } else if (key === 'wa_booking_message') {
+                        waBookingMessage = val;
+                        updateWaLinks();
+                    } else if (key === 'social_instagram_url') {
+                        document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = val);
+                    } else if (key.startsWith('link_porto_')) {
+                        document.querySelectorAll(`[data-link="${key}"]`).forEach(el => el.href = val);
                     } else {
+                        if (key === 'porto_play_label') portoPlayLabel = val;
+                        if (key === 'porto_empty_text') portoEmptyText = val;
+
                         const el = document.getElementById(`txt_${key}`);
                         if (el) el.innerHTML = val;
+                        document.querySelectorAll(`[data-txt="${key}"]`).forEach(item => {
+                            item.innerHTML = val;
+                        });
                     }
                 });
             } catch (error) {
-                console.error("Gagal memuat setting.txt", error);
+                console.warn("setting.txt tidak termuat");
             }
         }
 
-        async function loadAboutMe() {
+        async function loadStudioContact() {
             try {
                 const response = await fetch('aboutme.txt');
+                if (!response.ok) return;
                 const text = await response.text();
                 const lines = text.trim().split('\n');
 
                 lines.forEach(line => {
-                    if(!line.trim() || line.trim().startsWith('#')) return;
-                    const parts = line.split('|').map(s => s.trim());
-                    const key = parts[0];
-                    const val = parts[1];
+                    if (!line.trim() || line.trim().startsWith('#')) return;
+                    const [key, val] = line.split('|').map(s => s.trim());
 
-                    if (key === 'role') {
-                        document.getElementById('aboutRole').innerText = val;
-                    } else if (key === 'tagline') {
-                        textToType = val;
-                    } else if (key === 'bio') {
-                        document.getElementById('aboutBio').innerText = val;
-                    } else if (key === 'alamat') {
-                        document.getElementById('aboutAlamat').innerText = val;
-                    } else if (key === 'hp') {
+                    if (key === 'alamat' && val) {
+                        document.getElementById('footerAlamat').innerText = val;
+                    } else if (key === 'hp' && val) {
                         const cleanHp = val.replace(/[^0-9]/g, '');
-                        const waNumber = cleanHp.startsWith('0') ? '62' + cleanHp.slice(1) : cleanHp;
-                        
-                        document.getElementById('aboutHpText').innerText = val;
-                        document.getElementById('aboutHpLink').href = `https://wa.me/${waNumber}`;
-                        document.getElementById('footerWaLink').href = `https://wa.me/${waNumber}`;
-                    } else if (key === 'email') {
-                        document.getElementById('aboutEmailText').innerText = val;
-                        document.getElementById('aboutEmailLink').href = `mailto:${val}`;
+                        vendorWaNumber = cleanHp.startsWith('0') ? '62' + cleanHp.slice(1) : cleanHp;
+                        document.getElementById('footerHpText').innerText = val;
+                        updateWaLinks();
+                    } else if (key === 'email' && val) {
                         document.getElementById('footerEmailLink').href = `mailto:${val}`;
                     }
                 });
-
-                if (textToType) typeEffect();
-
             } catch (error) {
-                console.error("Gagal memuat aboutme.txt", error);
+                console.warn("aboutme.txt tidak termuat");
             }
         }
 
         async function loadPorto() {
             try {
                 const response = await fetch('porto.txt');
+                if (!response.ok) return;
                 const text = await response.text();
-                
+
                 const rawItems = text.split(/^---$/m);
                 allPortoItems = [];
 
@@ -380,7 +490,7 @@
                         if (colonIndex !== -1) {
                             const key = trimmed.slice(0, colonIndex).trim().toLowerCase();
                             const val = trimmed.slice(colonIndex + 1).trim();
-                            
+
                             if (key === 'show in main') {
                                 itemData.showInMain = val.toLowerCase();
                             } else if (key in itemData) {
@@ -400,7 +510,6 @@
                 });
 
                 renderPortoGrid();
-
             } catch (error) {
                 console.error("Gagal memuat porto.txt", error);
             }
@@ -411,7 +520,8 @@
             container.innerHTML = '';
 
             if (allPortoItems.length === 0) {
-                container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 animate-modal">Tidak ada karya yang dipajang di beranda.</div>`;
+                container.className = 'w-full';
+                container.innerHTML = `<div data-txt="porto_empty_text" class="py-12 text-center text-gallery-muted">${portoEmptyText}</div>`;
                 return;
             }
 
@@ -430,184 +540,48 @@
                     aspectClass = 'aspect-square';
                 }
 
-                const categoryBadgesHtml = itemData.categoriesArray.map(cat => 
-                    `<span class="text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider border border-white/10">${cat}</span>`
+                const categoryBadgesHtml = itemData.categoriesArray.map(cat =>
+                    `<span class="text-[10px] font-semibold text-gallery-ink bg-white/85 backdrop-blur-md px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">${cat}</span>`
                 ).join(' ');
 
                 const staggerDelay = index * 50;
 
                 const cardHtml = `
-                    <div onclick="openVideoModal('${itemData.title.replace(/'/g, "\\'")}', '${embedUrl}')" 
+                    <div onclick="openVideoModal('${itemData.title.replace(/'/g, "\\'")}', '${embedUrl}')"
                          style="animation-delay: ${staggerDelay}ms"
-                         class="break-inside-avoid group relative rounded-3xl overflow-hidden cursor-pointer border border-brand-border bg-brand-card/90 hover:border-brand-red/50 hover:shadow-2xl hover:shadow-brand-red/10 transition duration-300 opacity-0 animate-modal flex flex-col mb-6">
+                         class="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer border border-gallery-line bg-white hover:border-stone-300 shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-md transition-all duration-300 opacity-0 animate-modal flex flex-col mb-6">
                         
-                        <div class="relative w-full overflow-hidden ${aspectClass} bg-black/40">
-                            <img src="${imgUrl}" 
-                                 onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg';" 
-                                 alt="${itemData.title}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/20 to-transparent opacity-80 group-hover:opacity-40 transition duration-300"></div>
+                        <div class="relative w-full overflow-hidden ${aspectClass} bg-gallery-subtle">
+                            <img src="${imgUrl}"
+                                 onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg';"
+                                 alt="${itemData.title}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out">
+                            
+                            <div class="absolute inset-0 flex items-center justify-center bg-stone-950/15 group-hover:bg-stone-950/25 transition">
+                                <span class="w-11 h-11 rounded-full bg-white/95 text-gallery-ink group-hover:bg-gallery-accent group-hover:text-white flex items-center justify-center shadow-lg transition duration-200">
+                                    <i class="fa-solid fa-play text-xs translate-x-0.5"></i>
+                                </span>
+                            </div>
                             
                             <div class="absolute top-3 right-3 flex flex-wrap gap-1 justify-end max-w-[85%]">
                                 ${categoryBadgesHtml}
                             </div>
                         </div>
 
-                        <div class="p-5 space-y-2 relative z-10 bg-brand-card flex-grow flex flex-col justify-between">
+                        <div class="p-4 sm:p-5 space-y-2 relative z-10 bg-white flex-grow flex flex-col justify-between">
                             <div>
-                                <h4 class="text-sm font-bold text-white group-hover:text-brand-red transition leading-snug">${itemData.title}</h4>
-                                ${itemData.description ? `<p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mt-1">${itemData.description}</p>` : ''}
+                                <h4 class="font-serif text-base font-semibold text-gallery-ink group-hover:text-gallery-accent transition leading-snug">${itemData.title}</h4>
+                                ${itemData.description ? `<p class="text-xs text-gallery-muted line-clamp-2 leading-relaxed mt-1">${itemData.description}</p>` : ''}
                             </div>
                             
-                            <div class="pt-2 flex items-center gap-2 text-xs text-brand-red font-semibold">
-                                <i class="fa-solid fa-circle-play text-sm"></i> <span>Putar Video</span>
+                            <div class="pt-2 flex items-center gap-1.5 text-xs text-gallery-accent font-semibold">
+                                <i class="fa-solid fa-circle-play text-sm"></i> <span data-txt="porto_play_label">${portoPlayLabel}</span>
                             </div>
                         </div>
                     </div>
                 `;
                 container.innerHTML += cardHtml;
             });
-        }
-
-        async function loadRiwayat() {
-            try {
-                const response = await fetch('riwayat.txt');
-                const text = await response.text();
-                const lines = text.trim().split('\n');
-                const container = document.getElementById('riwayatContainer');
-                container.innerHTML = '';
-
-                lines.forEach((line, index) => {
-                    if(!line.trim() || line.trim().startsWith('#')) return;
-                    const [year, title, company, desc] = line.split('|').map(s => s.trim());
-                    const isFirst = index === 0;
-
-                    const item = `
-                        <div class="relative group reveal-on-scroll">
-                            <div class="absolute -left-[41px] sm:-left-[49px] top-1.5 w-5 h-5 rounded-full ${isFirst ? 'bg-brand-red' : 'bg-slate-700 group-hover:bg-brand-red'} ring-8 ring-brand-dark transition"></div>
-                            <div class="bg-brand-card/90 backdrop-blur-md border border-brand-border p-6 sm:p-8 rounded-2xl hover:border-brand-red/40 transition">
-                                <span class="text-xs font-extrabold ${isFirst ? 'text-brand-red' : 'text-slate-400 group-hover:text-brand-red'} uppercase tracking-wider transition">${year}</span>
-                                <h3 class="text-xl font-bold text-white mt-1">${title}</h3>
-                                <p class="text-slate-400 text-sm font-medium mb-4">${company}</p>
-                                <p class="text-slate-300 text-sm leading-relaxed">${desc}</p>
-                            </div>
-                        </div>
-                    `;
-                    container.innerHTML += item;
-                });
-            } catch (error) {
-                console.error("Gagal memuat riwayat.txt", error);
-            }
-        }
-
-        async function loadSkill() {
-            try {
-                const response = await fetch('skill.txt');
-                const text = await response.text();
-                const lines = text.trim().split('\n');
-                const softwareContainer = document.getElementById('softwareContainer');
-                const coreContainer = document.getElementById('coreContainer');
-                
-                softwareContainer.innerHTML = '';
-                coreContainer.innerHTML = '';
-
-                lines.forEach(line => {
-                    if(!line.trim() || line.trim().startsWith('#')) return;
-                    const parts = line.split('|').map(s => s.trim());
-                    
-                    if (parts[0] === 'software') {
-                        const [_, name, percent] = parts;
-                        const numericPercent = parseInt(percent) || 0;
-
-                        const item = `
-                            <div class="space-y-2 skill-bar-item">
-                                <div class="flex justify-between text-sm font-semibold">
-                                    <span>${name}</span>
-                                    <span class="text-brand-red skill-percent-text" data-target="${numericPercent}">0%</span>
-                                </div>
-                                <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
-                                    <div class="bg-gradient-to-r from-brand-red to-rose-500 h-full skill-progress-fill transition-all ease-out" 
-                                         style="width: 0%; transition-duration: ${skillAnimDuration}ms;" 
-                                         data-target="${numericPercent}%"></div>
-                                </div>
-                            </div>
-                        `;
-                        softwareContainer.innerHTML += item;
-                    } else if (parts[0] === 'core') {
-                        const [_, name] = parts;
-                        const item = `<span class="bg-slate-800/80 border border-slate-700 text-slate-200 text-xs font-semibold px-4 py-2 rounded-xl">${name}</span>`;
-                        coreContainer.innerHTML += item;
-                    }
-                });
-
-                initSkillAnimationObserver();
-
-            } catch (error) {
-                console.error("Gagal memuat skill.txt", error);
-            }
-        }
-
-        function initSkillAnimationObserver() {
-            const section = document.getElementById('keahlian');
-            if (!section) return;
-
-            let animated = false;
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !animated) {
-                        animated = true;
-                        
-                        const fills = section.querySelectorAll('.skill-progress-fill');
-                        fills.forEach(fill => {
-                            const targetWidth = fill.getAttribute('data-target');
-                            setTimeout(() => {
-                                fill.style.width = targetWidth;
-                            }, 50);
-                        });
-
-                        const percentTexts = section.querySelectorAll('.skill-percent-text');
-                        percentTexts.forEach(textEl => {
-                            const target = parseInt(textEl.getAttribute('data-target')) || 0;
-                            let current = 0;
-                            const stepTime = Math.max(Math.floor(skillAnimDuration / target), 12);
-
-                            const timer = setInterval(() => {
-                                current += 1;
-                                textEl.innerText = `${current}%`;
-                                if (current >= target) {
-                                    textEl.innerText = `${target}%`;
-                                    clearInterval(timer);
-                                }
-                            }, stepTime);
-                        });
-
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.2 });
-
-            observer.observe(section);
-        }
-
-        const typedTextElement = document.getElementById("typedText");
-        let index = 0;
-        let isDeleting = false;
-
-        function typeEffect() {
-            const currentText = textToType.substring(0, index);
-            typedTextElement.innerText = currentText;
-
-            if (!isDeleting && index < textToType.length) {
-                index++;
-                setTimeout(typeEffect, typingSpeedMs);
-            } else if (isDeleting && index > 0) {
-                index--;
-                setTimeout(typeEffect, 40);
-            } else {
-                isDeleting = !isDeleting;
-                setTimeout(typeEffect, isDeleting ? 2000 : 500);
-            }
         }
 
         function openVideoModal(title, videoUrl) {
@@ -617,7 +591,7 @@
 
             modalTitle.innerText = title;
             iframe.src = videoUrl + "?autoplay=1";
-            
+
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
@@ -636,36 +610,26 @@
         });
 
         function initScrollObserver() {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px 0px -50px 0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
+            const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
+                        obs.unobserve(entry.target);
                     }
                 });
-            }, observerOptions);
+            }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
 
-            const elementsToAnimate = document.querySelectorAll('.reveal-on-scroll');
-            elementsToAnimate.forEach(el => observer.observe(el));
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
         }
 
         function initSmoothNavigation() {
-            const navLinks = document.querySelectorAll('a.nav-link[href^="#"]');
-            
-            navLinks.forEach(link => {
+            document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
                 link.addEventListener('click', function(e) {
-                    e.preventDefault();
                     const targetId = this.getAttribute('href');
                     const targetElement = document.querySelector(targetId);
-                    
                     if (!targetElement) return;
 
+                    e.preventDefault();
                     const navbarHeight = 80;
                     const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
                     const startPosition = window.pageYOffset;
@@ -695,10 +659,8 @@
         document.addEventListener("DOMContentLoaded", async () => {
             await Promise.all([
                 loadSettings(),
-                loadAboutMe(),
-                loadPorto(),
-                loadRiwayat(),
-                loadSkill()
+                loadStudioContact(),
+                loadPorto()
             ]);
 
             initScrollObserver();

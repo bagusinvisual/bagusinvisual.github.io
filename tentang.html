@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Bagus Wahyu Widodo — BAGUSINVISUAL</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#B5835A',
+                            dark: '#FAF9F6',
+                            card: '#FFFFFF',
+                            border: '#E7E5E4'
+                        },
+                        gallery: {
+                            bg: '#FAF9F6',
+                            surface: '#FFFFFF',
+                            subtle: '#F4F2EE',
+                            line: '#E6E2DC',
+                            ink: '#1C1917',
+                            muted: '#78716C',
+                            accent: '#B5835A',
+                            accentHover: '#9E6F49',
+                            accentSoft: '#FBF7F2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
+        });
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    </script>
+    <style>
+        .bg-gallery-clean {
+            background-color: #FAF9F6;
+            background-image:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(181, 131, 90, 0.08) 0%, transparent 70%);
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .typing-cursor {
+            animation: blink 0.7s infinite;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(var(--anim-distance, 28px));
+            transition: opacity var(--anim-duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1),
+                        transform var(--anim-duration, 0.9s) cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D6D3CD; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B5835A; }
+    </style>
+</head>
+<body data-page="tentang" style="background-color: #FAF9F6; color: #1C1917;" class="bg-gallery-bg text-gallery-ink antialiased font-sans selection:bg-gallery-accent selection:text-white bg-gallery-clean min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 w-full bg-white/85 backdrop-blur-xl z-40 border-b border-gallery-line/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 h-18 sm:h-20 flex justify-between items-center">
+            <a href="index.html" data-txt="brand_logo" class="text-base sm:text-lg font-bold tracking-[0.18em] text-gallery-ink uppercase">
+                BAGUS<span class="text-brand-red">INVISUAL</span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gallery-muted">
+                <a href="index.html" data-txt="nav_home" class="hover:text-gallery-ink transition-colors">Beranda</a>
+                <a href="galeri.html" data-txt="nav_galeri" class="hover:text-gallery-ink transition-colors">Galeri Karya</a>
+                <a href="#pengalaman" data-txt="nav_exp" class="nav-link hover:text-gallery-ink transition-colors">Pengalaman</a>
+                <a href="#keahlian" data-txt="nav_skills" class="nav-link hover:text-gallery-ink transition-colors">Keahlian</a>
+                <a href="pilih-foto.html" data-txt="nav_portal_btn" class="hover:text-gallery-ink transition-colors">Portal Klien</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="index.html" data-txt="nav_home" class="md:hidden bg-gallery-subtle border border-gallery-line text-gallery-ink text-xs font-semibold px-3.5 py-2 rounded-full transition">
+                    Beranda
+                </a>
+                <a id="headerWaBtn" href="#kontak" target="_blank" class="bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-all shadow-sm flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span data-txt="nav_contact_btn">Hubungi Saya</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO PROFIL FOUNDER -->
+    <section id="tentang" class="relative pt-32 sm:pt-36 pb-20 px-5 sm:px-10 max-w-7xl mx-auto w-full flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10 w-full">
+            <!-- Foto Profil -->
+            <div class="lg:col-span-4 flex justify-center lg:justify-start">
+                <div class="relative group w-full max-w-xs sm:max-w-sm">
+                    <div class="w-full aspect-[4/5] rounded-3xl overflow-hidden border border-gallery-line bg-white p-2 shadow-[0_12px_40px_rgba(28,25,23,0.06)]">
+                        <div class="w-full h-full rounded-2xl overflow-hidden bg-gallery-subtle">
+                            <img id="profilePhotoImg" src="aset/foto.png" alt="Bagus Wahyu Widodo" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700 ease-out">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio & Kontak -->
+            <div class="lg:col-span-8 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gallery-accent/25 bg-gallery-accentSoft text-gallery-accent text-xs font-semibold uppercase tracking-[0.16em]">
+                    <span class="w-2 h-2 rounded-full bg-gallery-accent animate-pulse"></span>
+                    <span id="aboutRole">Founder & Lead Visual Artist</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.15] min-h-[96px] sm:min-h-[120px] flex items-center justify-center lg:justify-start text-gallery-ink">
+                    <span>
+                        <span id="typedText"></span><span class="typing-cursor text-gallery-accent font-light">|</span>
+                    </span>
+                </h1>
+
+                <p id="aboutBio" class="text-gallery-muted text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    Loading bio...
+                </p>
+
+                <div class="pt-2 flex flex-wrap gap-2.5 justify-center lg:justify-start text-xs sm:text-sm text-gallery-ink">
+                    <span class="bg-white border border-gallery-line px-4 py-2.5 rounded-full flex items-center gap-2 shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
+                        <i class="fa-solid fa-location-dot text-gallery-accent"></i> <span id="aboutAlamat">-</span>
+                    </span>
+                    <a id="aboutHpLink" href="#" target="_blank" class="bg-white border border-gallery-line hover:border-gallery-accent px-4 py-2.5 rounded-full flex items-center gap-2 transition shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
+                        <i class="fa-solid fa-phone text-gallery-accent"></i> <span id="aboutHpText">-</span>
+                    </a>
+                    <a id="aboutEmailLink" href="#" class="bg-white border border-gallery-line hover:border-gallery-accent px-4 py-2.5 rounded-full flex items-center gap-2 transition shadow-[0_2px_10px_rgba(28,25,23,0.03)]">
+                        <i class="fa-solid fa-envelope text-gallery-accent"></i> <span id="aboutEmailText">-</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RIWAYAT PEKERJAAN -->
+    <section id="pengalaman" class="py-20 sm:py-24 px-5 sm:px-10 max-w-7xl mx-auto w-full border-t border-gallery-line reveal-on-scroll">
+        <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+            <span data-txt="exp_badge" class="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3.5 py-1 rounded-full">
+                Career Journey
+            </span>
+            <h2 data-txt="exp_title" class="font-serif text-3xl sm:text-5xl font-semibold text-gallery-ink tracking-tight">Riwayat Pekerjaan</h2>
+            <p data-txt="exp_subtitle" class="text-gallery-muted text-sm sm:text-base">Pengalaman profesional dalam industri kreatif videografi dan editing.</p>
+        </div>
+
+        <div id="riwayatContainer" class="max-w-4xl mx-auto relative border-l-2 border-gallery-line pl-7 sm:pl-10 space-y-8 sm:space-y-10">
+        </div>
+    </section>
+
+    <!-- KEAHLIAN & SOFTWARE -->
+    <section id="keahlian" class="py-20 sm:py-24 px-5 sm:px-10 max-w-7xl mx-auto w-full border-t border-gallery-line reveal-on-scroll">
+        <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+            <span data-txt="skills_badge" class="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3.5 py-1 rounded-full">
+                Capabilities
+            </span>
+            <h2 data-txt="skills_title" class="font-serif text-3xl sm:text-5xl font-semibold text-gallery-ink tracking-tight">Keahlian & Tools</h2>
+            <p data-txt="skills_subtitle" class="text-gallery-muted text-sm sm:text-base">Software dan perangkat yang saya kuasai untuk menunjang hasil karya berstandar tinggi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 w-full">
+            <div class="lg:col-span-7 bg-white border border-gallery-line p-7 sm:p-9 rounded-3xl space-y-6 shadow-[0_4px_24px_rgba(28,25,23,0.04)]">
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gallery-ink flex items-center gap-2.5">
+                    <i class="fa-solid fa-laptop-code text-base text-gallery-accent"></i>
+                    <span data-txt="skills_software_header">Software Mastery</span>
+                </h3>
+                <div id="softwareContainer" class="space-y-5">
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white border border-gallery-line p-7 sm:p-9 rounded-3xl flex flex-col justify-between shadow-[0_4px_24px_rgba(28,25,23,0.04)]">
+                <div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gallery-ink mb-6 flex items-center gap-2.5">
+                        <i class="fa-solid fa-camera text-base text-gallery-accent"></i>
+                        <span data-txt="skills_core_header">Core Competencies</span>
+                    </h3>
+                    <div id="coreContainer" class="flex flex-wrap gap-2">
+                    </div>
+                </div>
+
+                <div class="pt-8 mt-8 border-t border-gallery-line">
+                    <a href="galeri.html" class="w-full inline-flex items-center justify-center gap-2 bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition">
+                        <i class="fa-solid fa-images"></i>
+                        <span data-txt="skills_gallery_btn">Lihat Hasil Karya di Galeri</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="kontak" class="w-full bg-white border-t border-gallery-line py-12 px-5 sm:px-10 mt-auto">
+        <div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left space-y-1.5">
+                <h3 data-txt="cta_title" class="font-serif text-2xl sm:text-3xl font-semibold text-gallery-ink">Mari Kolaborasi Proyek Anda!</h3>
+                <p data-txt="cta_subtitle_tentang" class="text-gallery-muted text-xs sm:text-sm">Terbuka untuk pekerjaan videografi, editing, maupun project jangka panjang.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+                <a data-link="instagram" href="https://instagram.com/bagusinvisual" target="_blank" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a id="footerWaLink" href="#" target="_blank" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a id="footerEmailLink" href="#" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="w-full max-w-7xl mx-auto mt-8 pt-6 border-t border-gallery-line/80 flex flex-col sm:flex-row justify-between items-center text-xs text-gallery-muted gap-4">
+            <p data-txt="footer_copyright">&copy; 2026 BAGUSINVISUAL. All rights reserved.</p>
+            <a href="index.html" data-txt="footer_back_home" class="font-semibold text-gallery-ink hover:text-gallery-accent transition">
+                &larr; Kembali ke Beranda Studio
+            </a>
+        </div>
+    </footer>
+
+    <!-- SCRIPT ENGINE -->
+    <script>
+        let textToType = "";
+        let typingSpeedMs = 90;
+        let customScrollDuration = 900;
+        let skillAnimDuration = 1000;
+
+        async function loadSettings() {
+            try {
+                const response = await fetch('setting.txt');
+                if (!response.ok) return;
+                const text = await response.text();
+                const lines = text.trim().split('\n');
+
+                lines.forEach(line => {
+                    const trimmedLine = line.trim();
+                    if (!trimmedLine || trimmedLine.startsWith('#')) return;
+
+                    const [key, ...valArray] = trimmedLine.split('|').map(s => s.trim());
+                    const val = valArray.join('|');
+                    if (!key) return;
+
+                    if (key === 'page_title_tentang') {
+                        document.title = val;
+                    } else if (key === 'animation_duration') {
+                        document.documentElement.style.setProperty('--anim-duration', val);
+                    } else if (key === 'animation_distance') {
+                        document.documentElement.style.setProperty('--anim-distance', val);
+                    } else if (key === 'typing_speed') {
+                        typingSpeedMs = parseInt(val) || 90;
+                    } else if (key === 'scroll_duration') {
+                        customScrollDuration = parseInt(val) || 900;
+                    } else if (key === 'skill_anim_duration') {
+                        skillAnimDuration = parseInt(val) || 1000;
+                    } else if (key === 'social_instagram_url') {
+                        document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = val);
+                    } else if (key === 'profile_photo_path') {
+                        const img = document.getElementById('profilePhotoImg');
+                        if (img) img.src = val;
+                    } else {
+                        const el = document.getElementById(`txt_${key}`);
+                        if (el) el.innerHTML = val;
+                        document.querySelectorAll(`[data-txt="${key}"]`).forEach(item => {
+                            item.innerHTML = val;
+                        });
+                    }
+                });
+            } catch (error) {
+                console.warn("setting.txt tidak termuat");
+            }
+        }
+
+        async function loadAboutMe() {
+            try {
+                const response = await fetch('aboutme.txt');
+                if (!response.ok) return;
+                const text = await response.text();
+                const lines = text.trim().split('\n');
+
+                lines.forEach(line => {
+                    if (!line.trim() || line.trim().startsWith('#')) return;
+                    const parts = line.split('|').map(s => s.trim());
+                    const key = parts[0];
+                    const val = parts[1];
+
+                    if (key === 'role' && val) {
+                        document.getElementById('aboutRole').innerText = val;
+                    } else if (key === 'tagline' && val) {
+                        textToType = val;
+                    } else if (key === 'bio' && val) {
+                        document.getElementById('aboutBio').innerText = val;
+                    } else if (key === 'alamat' && val) {
+                        document.getElementById('aboutAlamat').innerText = val;
+                    } else if (key === 'hp' && val) {
+                        const cleanHp = val.replace(/[^0-9]/g, '');
+                        const waNumber = cleanHp.startsWith('0') ? '62' + cleanHp.slice(1) : cleanHp;
+
+                        document.getElementById('aboutHpText').innerText = val;
+                        document.getElementById('aboutHpLink').href = `https://wa.me/${waNumber}`;
+                        document.getElementById('footerWaLink').href = `https://wa.me/${waNumber}`;
+                        document.getElementById('headerWaBtn').href = `https://wa.me/${waNumber}`;
+                    } else if (key === 'email' && val) {
+                        document.getElementById('aboutEmailText').innerText = val;
+                        document.getElementById('aboutEmailLink').href = `mailto:${val}`;
+                        document.getElementById('footerEmailLink').href = `mailto:${val}`;
+                    }
+                });
+
+                if (textToType) typeEffect();
+            } catch (error) {
+                console.warn("aboutme.txt tidak termuat");
+            }
+        }
+
+        async function loadRiwayat() {
+            try {
+                const response = await fetch('riwayat.txt');
+                if (!response.ok) return;
+                const text = await response.text();
+                const lines = text.trim().split('\n');
+                const container = document.getElementById('riwayatContainer');
+                container.innerHTML = '';
+
+                lines.forEach((line, index) => {
+                    if (!line.trim() || line.trim().startsWith('#')) return;
+                    const [year, title, company, desc] = line.split('|').map(s => s.trim());
+                    const isFirst = index === 0;
+
+                    const item = `
+                        <div class="relative group reveal-on-scroll">
+                            <div class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full ${isFirst ? 'bg-gallery-accent' : 'bg-stone-300 group-hover:bg-gallery-accent'} ring-8 ring-gallery-bg transition"></div>
+                            <div class="bg-white border border-gallery-line p-6 sm:p-8 rounded-3xl hover:border-stone-300 shadow-[0_2px_12px_rgba(28,25,23,0.03)] transition">
+                                <span class="text-xs font-semibold ${isFirst ? 'text-gallery-accent' : 'text-gallery-muted group-hover:text-gallery-accent'} uppercase tracking-[0.14em] transition">${year}</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gallery-ink mt-1">${title}</h3>
+                                <p class="text-gallery-muted text-sm font-medium mb-3">${company}</p>
+                                <p class="text-gallery-muted text-sm leading-relaxed">${desc}</p>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += item;
+                });
+            } catch (error) {
+                console.warn("riwayat.txt tidak termuat");
+            }
+        }
+
+        async function loadSkill() {
+            try {
+                const response = await fetch('skill.txt');
+                if (!response.ok) return;
+                const text = await response.text();
+                const lines = text.trim().split('\n');
+                const softwareContainer = document.getElementById('softwareContainer');
+                const coreContainer = document.getElementById('coreContainer');
+
+                softwareContainer.innerHTML = '';
+                coreContainer.innerHTML = '';
+
+                lines.forEach(line => {
+                    if (!line.trim() || line.trim().startsWith('#')) return;
+                    const parts = line.split('|').map(s => s.trim());
+
+                    if (parts[0] === 'software') {
+                        const [_, name, percent] = parts;
+                        const numericPercent = parseInt(percent) || 0;
+
+                        const item = `
+                            <div class="space-y-2 skill-bar-item">
+                                <div class="flex justify-between text-sm font-semibold text-gallery-ink">
+                                    <span>${name}</span>
+                                    <span class="text-gallery-accent skill-percent-text" data-target="${numericPercent}">0%</span>
+                                </div>
+                                <div class="w-full bg-gallery-subtle h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gallery-accent h-full rounded-full skill-progress-fill transition-all ease-out"
+                                         style="width: 0%; transition-duration: ${skillAnimDuration}ms;"
+                                         data-target="${numericPercent}%"></div>
+                                </div>
+                            </div>
+                        `;
+                        softwareContainer.innerHTML += item;
+                    } else if (parts[0] === 'core') {
+                        const [_, name] = parts;
+                        const item = `<span class="bg-gallery-subtle border border-gallery-line text-gallery-ink text-xs font-medium px-4 py-2 rounded-full">${name}</span>`;
+                        coreContainer.innerHTML += item;
+                    }
+                });
+
+                initSkillAnimationObserver();
+            } catch (error) {
+                console.warn("skill.txt tidak termuat");
+            }
+        }
+
+        function initSkillAnimationObserver() {
+            const section = document.getElementById('keahlian');
+            if (!section) return;
+
+            let animated = false;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        animated = true;
+
+                        section.querySelectorAll('.skill-progress-fill').forEach(fill => {
+                            const targetWidth = fill.getAttribute('data-target');
+                            setTimeout(() => { fill.style.width = targetWidth; }, 50);
+                        });
+
+                        section.querySelectorAll('.skill-percent-text').forEach(textEl => {
+                            const target = parseInt(textEl.getAttribute('data-target')) || 0;
+                            let current = 0;
+                            const stepTime = Math.max(Math.floor(skillAnimDuration / target), 12);
+
+                            const timer = setInterval(() => {
+                                current += 1;
+                                textEl.innerText = `${current}%`;
+                                if (current >= target) {
+                                    textEl.innerText = `${target}%`;
+                                    clearInterval(timer);
+                                }
+                            }, stepTime);
+                        });
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            observer.observe(section);
+        }
+
+        const typedTextElement = document.getElementById("typedText");
+        let index = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentText = textToType.substring(0, index);
+            typedTextElement.innerText = currentText;
+
+            if (!isDeleting && index < textToType.length) {
+                index++;
+                setTimeout(typeEffect, typingSpeedMs);
+            } else if (isDeleting && index > 0) {
+                index--;
+                setTimeout(typeEffect, 40);
+            } else {
+                isDeleting = !isDeleting;
+                setTimeout(typeEffect, isDeleting ? 2000 : 500);
+            }
+        }
+
+        function initScrollObserver() {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        }
+
+        function initSmoothNavigation() {
+            document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (!targetElement) return;
+
+                    e.preventDefault();
+                    const navbarHeight = 80;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    const startPosition = window.pageYOffset;
+                    const distance = targetPosition - startPosition;
+                    let startTime = null;
+
+                    function easeInOutCubic(t, b, c, d) {
+                        t /= d / 2;
+                        if (t < 1) return c / 2 * t * t * t + b;
+                        t -= 2;
+                        return c / 2 * (t * t * t + 2) + b;
+                    }
+
+                    function animation(currentTime) {
+                        if (startTime === null) startTime = currentTime;
+                        const timeElapsed = currentTime - startTime;
+                        const run = easeInOutCubic(timeElapsed, startPosition, distance, customScrollDuration);
+                        window.scrollTo(0, run);
+                        if (timeElapsed < customScrollDuration) requestAnimationFrame(animation);
+                    }
+
+                    requestAnimationFrame(animation);
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await Promise.all([
+                loadSettings(),
+                loadAboutMe(),
+                loadRiwayat(),
+                loadSkill()
+            ]);
+
+            initScrollObserver();
+            initSmoothNavigation();
+        });
+    </script>
+</body>
+</html>

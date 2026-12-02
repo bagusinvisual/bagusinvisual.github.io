@@ -1,40 +1,143 @@
-# --- PENGATURAN ANIMASI ---
-# Durasi fade-in saat di-scroll (dalam detik, misal: 1.5s, 2s, 0.8s)
-animation_duration | 1.5s
-
-# Jarak pergeseran dari bawah ke atas saat fade-in (dalam pixel, misal: 40px, 80px)
-animation_distance | 50px
-
-# Kecepatan efek ketik teks tagline (dalam milidetik, semakin besar semakin lambat, misal: 120)
-typing_speed | 100
-
-# Durasi animasi gulir/scroll antar-tab saat menu diklik (dalam milidetik, misal: 1000 = 1 detik)
-scroll_duration | 1000
-
-# Duration Settings (dalam milidetik / ms)
-gallery_anim_duration | 3500
-skill_anim_duration | 6000
-
-# --- TEKS STATIS WEBSITE ---
+# ==============================================================================
+# BAGIAN 1: JUDUL HALAMAN, BRAND & NAVIGASI (ATAS)
+# ==============================================================================
+page_title_index | BAGUSINVISUAL — Wedding & Visual Production Studio
+page_title_tentang | Tentang Bagus Wahyu Widodo — BAGUSINVISUAL
 brand_logo | BAGUS<span class="text-brand-red">INVISUAL</span>
-nav_about | Tentang
+
+# Menu Navigasi Utama
+nav_home | Beranda
+nav_layanan | Layanan
+nav_porto | Portofolio
+nav_galeri | Galeri Lengkap
+nav_pricelist | Pricelist
+nav_tentang | Tentang
 nav_exp | Pengalaman
 nav_skills | Keahlian
-nav_porto | Portofolio
+nav_portal_btn | Portal Klien
+nav_booking_btn | Booking
 nav_contact_btn | Hubungi Saya
+nav_mobile_portal | Portal Pilih Foto Klien
 
+
+# ==============================================================================
+# BAGIAN 2: HALAMAN BERANDA (INDEX.HTML)
+# ==============================================================================
+# Hero Section
+hero_badge | Visual Production & Wedding Documentation
+hero_title | Merangkai Momen Berharga Menjadi Karya <span class="italic font-medium text-gallery-accent">Sinematik</span> yang Abadi.
+hero_desc | Layanan dokumentasi pernikahan, sesi prewedding, dan produksi video kreatif dengan pendekatan visual yang hangat, jujur, dan berkelas.
+hero_cta_primary | Konsultasi & Cek Tanggal
+hero_cta_secondary | Lihat Portofolio
+
+# Keunggulan Utama (Trust Metrics)
+metric_1_title | Sejak 2017
+metric_1_desc | Pengalaman Produksi & Post-Production
+metric_2_title | Editorial & Cinema
+metric_2_desc | Color Grading Natural & Storytelling
+metric_3_title | Online Proofing
+metric_3_desc | Galeri Seleksi Foto Eksklusif Klien
+
+# Layanan Studio
+service_badge | Our Services
+service_title | Layanan Visual
+service_subtitle | Solusi dokumentasi foto dan video yang dirancang sesuai kebutuhan acara maupun brand Anda.
+
+service_1_title | Wedding Documentation
+service_1_desc | Liputan penuh prosesi akad, panggih, hingga resepsi. Tersedia paket foto liputan, teaser vertikal (Same Day Edit), dan film highlight sinematik.
+service_1_tag | Foto & Cinema Film
+service_1_link_text | Sampel Karya
+
+service_2_title | Prewedding & Engagement
+service_2_desc | Sesi potret pasangan dan video konsep outdoor maupun indoor dengan arahan pose yang santai, intim, dan siap untuk kebutuhan cetak maupun undangan digital.
+service_2_tag | Outdoor & Studio
+service_2_link_text | Sampel Karya
+
+service_3_title | Commercial & Post-Production
+service_3_desc | Produksi video promosi brand, model showcase, konten Reels/TikTok, serta jasa remote video editing & color grading untuk vendor kreatif.
+service_3_tag | Brand & Remote Editing
+service_3_link_text | Sampel Karya
+
+# Portofolio Pilihan (Beranda)
+porto_badge | Selected Works
+porto_title | Portofolio Pilihan
+porto_subtitle | Beberapa sorotan karya visual terbaik pilihan.
+porto_play_label | Putar Video
+porto_empty_text | Belum ada karya yang ditampilkan di beranda.
+porto_all_btn | Jelajahi Semua Galeri Karya
+porto_extra_text | Arsip portofolio eksternal berdasarkan kategori:
+porto_cat_1 | Wedding
+porto_cat_2 | Prewedding
+porto_cat_3 | Model Showcase
+porto_cat_4 | Social Media
+
+
+# ==============================================================================
+# BAGIAN 3: HALAMAN TENTANG FOUNDER (TENTANG.HTML)
+# ==============================================================================
+# Riwayat Pekerjaan
+exp_badge | Career Journey
 exp_title | Riwayat Pekerjaan
 exp_subtitle | Pengalaman profesional dalam industri kreatif videografi dan editing.
 
+# Keahlian & Tools
+skills_badge | Capabilities
 skills_title | Keahlian & Tools
 skills_subtitle | Software dan perangkat yang saya kuasai untuk menunjang hasil karya berstandar tinggi.
 skills_software_header | Software Mastery
 skills_core_header | Core Competencies
+skills_gallery_btn | Lihat Hasil Karya di Galeri
 
-porto_title | Galeri Portofolio
-porto_subtitle | Klik salah satu karya untuk memutar preview video.
-porto_extra_text | Ingin melihat koleksi portofolio lengkap berdasarkan kategori?
 
+# ==============================================================================
+# BAGIAN 4: HALAMAN GALERI (GALERI.HTML)
+# ==============================================================================
+galeri_badge | Curated Visual Portfolio
+galeri_title | Galeri Karya & Dokumentasi
+galeri_desc | Kumpulan dokumentasi pernikahan, prewedding, dan film highlight terpilih. Klik pada karya untuk melihat pratinjau penuh.
+back_home_label | Kembali ke Halaman Utama
+
+
+# ==============================================================================
+# BAGIAN 5: FOOTER & KONTAK (BAWAH)
+# ==============================================================================
 cta_title | Mari Kolaborasi Proyek Anda!
-cta_subtitle | Terbuka untuk pekerjaan videografi, editing, maupun project jangka panjang.
-footer_copyright | &copy; 2026 Bagus Wahyu Widodo (Bagusinvisual). All rights reserved.
+cta_subtitle | Studio dokumentasi pernikahan, prewedding, dan produksi visual kreatif. Siap mengabadikan momen penting Anda.
+cta_subtitle_tentang | Terbuka untuk pekerjaan videografi, editing, maupun project jangka panjang.
+
+footer_nav_header | Navigasi
+footer_nav_home | Beranda
+footer_nav_galeri | Galeri Karya
+footer_nav_pricelist | Pricelist
+footer_nav_tentang | Tentang Founder
+footer_nav_portal | Portal Pilih Foto Klien
+footer_contact_header | Hubungi Kami
+
+footer_copyright | &copy; 2026 BAGUSINVISUAL. All rights reserved.
+footer_credit | Bagus Wahyu Widodo — Visual Artist & Editor
+footer_back_home | &larr; Kembali ke Beranda Studio
+
+
+# ==============================================================================
+# BAGIAN 6: SETTING EFEK & ANIMASI
+# ==============================================================================
+animation_duration | 0.9s
+animation_distance | 28px
+typing_speed | 90
+scroll_duration | 900
+skill_anim_duration | 1000
+gallery_anim_duration | 300
+
+
+# ==============================================================================
+# BAGIAN 7: PENGATURAN LAIN-LAIN (TAUTAN, PESAN WA & ASET)
+# ==============================================================================
+wa_booking_message | Halo Bagusinvisual, saya ingin konsultasi paket dokumentasi dan cek ketersediaan tanggal.
+social_instagram_url | https://instagram.com/bagusinvisual
+profile_photo_path | aset/foto.png
+
+# Tautan Arsip Portofolio Eksternal
+link_porto_wedding | https://bit.ly/weddingportobagusinvisual
+link_porto_prewedding | https://bit.ly/preweddingportobagusinvisual
+link_porto_model | https://bit.ly/modelportobagusinvisual
+link_porto_socmed | https://bit.ly/49Wd8QP

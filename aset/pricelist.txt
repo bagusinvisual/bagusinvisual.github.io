@@ -1,0 +1,65 @@
+# ==============================================================================
+# DAFTAR HARGA & PAKET LAYANAN — BAGUSINVISUAL
+# ==============================================================================
+# Panduan pengisian:
+# - Pisahkan setiap paket dengan tanda ---
+# - Untuk menambah paket baru, cukup salin salah satu blok di bawah ini.
+# - category  : Kategori paket (contoh: Wedding, Prewedding, Engagement).
+#               Jika ada lebih dari 1 kategori, tombol filter muncul otomatis.
+# - badge     : (Opsional) Label unggulan, misal: Paling Diminati / Best Value
+# - old_price : (Opsional) Harga coret sebelum promo
+# - features  : Rincian fasilitas, pisahkan dengan tanda | (garis tegak)
+# - type      : package (kartu utama) atau addon (layanan tambahan di bawah)
+# ==============================================================================
+
+category: Wedding
+title: Silver Package
+subtitle: Dokumentasi Intimate & Akad Nikah
+price: Rp 2.500.000
+features: 1 Photographer & 1 Videographer | Durasi liputan hingga 5 jam kerja | 100+ file foto edited resolusi tinggi | 1 Video Highlight Cinematic (2–3 menit) | Seluruh file original via Google Drive | Galeri seleksi foto online eksklusif
+note: Cocok untuk acara akad nikah atau lamaran intimate.
+---
+
+category: Wedding
+badge: Paling Diminati
+title: Gold Signature
+subtitle: Full Day Akad & Resepsi Pernikahan
+price: Rp 4.200.000
+old_price: Rp 4.800.000
+features: 2 Photographer & 1 Videographer | Durasi liputan Full Day (maksimal 8 jam) | Unlimited shoot & 250+ file foto edited | 1 Video Highlight Cinematic (3–5 menit) | 1 Teaser Vertikal Reels / TikTok (Same Day) | Cetak Album Magazine eksklusif + Box | Seluruh file original via Google Drive / Flashdisk
+note: Paket favorit untuk rangkaian acara akad hingga resepsi.
+---
+
+category: Wedding
+title: Platinum Cinema
+subtitle: Produksi Lengkap Foto, Film & Prewedding
+price: Rp 6.500.000
+features: 2 Photographer & 2 Videographer (Multi-Angle) | Durasi liputan Full Day tanpa batas sesi acara | Sesi Foto Prewedding Outdoor (1 Lokasi) | 1 Full Documentary Film + Highlight Cinematic | 1 Teaser Vertikal (Same Day Edit) | 1 Album Magazine Besar + 2 Cetak Bingkai 16R | Seluruh file master dalam Flashdisk eksklusif
+note: Termasuk konsultasi konsep & timeline acara.
+---
+
+
+
+
+
+# ==============================================================================
+# CONTOH LAYANAN TAMBAHAN / ADD-ON (OPSIONAL — BISA DIHAPUS ATAU DITAMBAH)
+# ==============================================================================
+sembunyikan tambahan: yes
+
+type: addon
+title: Same Day Edit (SDE) Teaser
+price: Rp 750.000
+features: Video teaser 1 menit siap tayang saat acara resepsi berlangsung
+---
+
+type: addon
+title: Tambahan Jam Liputan (Overtime)
+price: Rp 350.000 / jam
+features: Penambahan durasi kerja tim foto & video di luar batas jam paket
+---
+
+type: addon
+title: Cetak Album Kolase Eksklusif
+price: Rp 850.000
+features: Ukuran 20x30 cm (20 halaman) lengkap dengan boks penyimpanan
