@@ -1,42 +1,19 @@
-title: Wedding Teaser
-description: 
-category: Wedding Teaser
-type: landscape
-url: https://www.youtube.com/watch?v=mGKvqxxaPuI
+apps_script_url: https://script.google.com/macros/s/AKfycbymRcJn460rlL3Tu-hCGOx8RhXI3tbbEGGOWbfkhxRVHE5_Ms80jKft2PedizzmIC1M/exec
+
+drive_folder: https://drive.google.com/drive/folders/1gaUgscq9hKVFz-1FqfoL-KPAjv12tYYD
+category: Wedding
+description: Dokumentasi Akad & Resepsi Pernikahan
 show in main: yes
 ---
-title: Wedding Teaser
-description: 
-category: Wedding Teaser
-type: square
-url: https://www.youtube.com/watch?v=Yn9y-KvIEvY
-show in main: yes
----
-title: Wedding Reels/Story
-description: 
-category: Reels/Story
-type: Portrait
-url: https://www.youtube.com/watch?v=AyTCtuDusSs
-show in main: yes
----
-title: Prewedding
-description: 
-category: Prewedding
-type: Landscape
-url: https://youtu.be/tApXfH44IPg
-show in main: yes
----
-title: Wedding Teaser
-description: 
-category: Wedding Teaser
-type: Landscape
-url: https://youtu.be/d9MGINA4yiQ
+
+drive_folder: https://drive.google.com/drive/u/0/folders/1ARR78wEppW2LEMsc-in-tpbxatRPU_CY
+category: Wedding
+description: Dokumentasi Akad & Resepsi Pernikahan
 show in main: no
 ---
-title: Wedding Teaser
-description: 
-category: Wedding Teaser
-type: Landscape
-url: https://www.youtube.com/watch?v=I-EQ-LQf_TI
-show in main: yes
+
+drive_folder: https://drive.google.com/drive/u/0/folders/1te3Svq7xGl62WbgPEpdtyYE1zwDAghRL
+category: Wedding
+description: Dokumentasi Akad & Resepsi Pernikahan
+show in main: no
 ---

@@ -1,0 +1,19 @@
+-----HEADLINE-----
+name: Retno & Yusuf
+category: Wedding Video
+date: 2 Agustus 2026
+drive: https://drive.google.com/drive/folders/1llosjXpcXhJXX2qAMTkO_eCcbudXF8us
+vendor_name: Amreesha Photography
+vendor_ig: https://instagram.com/amreeshaphotography
+desc:
+///
+A Work for Amreesha Photography
+///
+
+-----MEDIA ISI DISINI-----
+---
+
+drive_folder: https://drive.google.com/drive/folders/1llosjXpcXhJXX2qAMTkO_eCcbudXF8us
+category: Dokumentasi Akad & Resepsi
+desc: Galeri foto & video dokumentasi lengkap
+---

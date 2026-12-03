@@ -110,7 +110,7 @@
                     </div>
 
                     <h1 id="txt_gallery_title" class="font-serif text-3xl sm:text-5xl font-semibold text-gallery-ink tracking-tight leading-tight">
-                        Galeri Karya & Dokumentasi
+                        Galeri Karya &amp; Dokumentasi
                     </h1>
 
                     <p id="txt_gallery_desc" class="text-gallery-muted text-xs sm:text-sm leading-relaxed pt-1">
@@ -130,7 +130,6 @@
         <!-- FILTER KATEGORI & PENCARIAN -->
         <section id="toolbarSection" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 bg-white border border-gallery-line rounded-2xl p-3 sm:p-3.5 shadow-[0_2px_12px_rgba(28,25,23,0.03)]">
             <div id="categoryFilterBar" class="flex flex-wrap items-center gap-1.5">
-                <!-- Tombol kategori dirender otomatis dari porto.txt -->
             </div>
 
             <div class="relative sm:w-68">
@@ -144,7 +143,7 @@
         <div id="loadingState" class="hidden py-24 text-center space-y-3.5">
             <div class="w-11 h-11 border-2 border-gallery-line border-t-gallery-accent rounded-full animate-spin mx-auto"></div>
             <p class="font-serif text-xl sm:text-2xl font-medium text-gallery-ink">Memuat galeri karya...</p>
-            <p class="text-xs text-gallery-muted">Mohon tunggu sebentar sementara data dari porto.txt disiapkan.</p>
+            <p class="text-xs text-gallery-muted">Mengambil daftar foto dan video dari Google Drive...</p>
         </div>
 
         <!-- MASONRY GALLERY GRID -->
@@ -160,7 +159,7 @@
         </p>
     </footer>
 
-    <!-- LIGHTBOX MODAL (PREVIEW FOTO & VIDEO) -->
+    <!-- LIGHTBOX MODAL (PREVIEW FOTO & VIDEO GOOGLE DRIVE) -->
     <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-md">
         <div onclick="closeLightbox()" class="absolute inset-0"></div>
 
@@ -183,10 +182,10 @@
                     <i class="fa-solid fa-chevron-left text-xs"></i>
                 </button>
 
-                <!-- Preview Gambar -->
+                <!-- Preview Gambar Drive -->
                 <img id="lbImage" src="" alt="Preview" class="hidden max-h-[60vh] w-auto object-contain select-none rounded-xl shadow-sm">
 
-                <!-- Preview Video (YouTube / Google Drive / MP4) -->
+                <!-- Preview Video Drive -->
                 <div id="lbVideoWrapper" class="hidden w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-900 shadow-lg">
                 </div>
 
@@ -209,15 +208,14 @@
         </div>
     </div>
 
-    <!-- SCRIPT ENGINE -->
+    <!-- SCRIPT ENGINE (GOOGLE APPS SCRIPT JSONP + DRIVE FOLDER) -->
     <script>
-        // =========================================================================
-        // 1. STATE & KONFIGURASI SUMBER DATA (PORTO.TXT, SETTING.TXT, CLIENT-DATA)
-        // =========================================================================
         const PORTO_FILE = 'porto.txt';
         const SETTING_FILE = 'setting.txt';
         const ABOUT_FILE = 'aboutme.txt';
         const CLIENT_DATA_DIR = 'client-data';
+
+        let appsScriptUrl = 'https://script.google.com/macros/s/AKfycbymRcJn460rlL3Tu-hCGOx8RhXI3tbbEGGOWbfkhxRVHE5_Ms80jKft2PedizzmIC1M/exec';
 
         let vendorPhone = '';
         let currentCategory = 'all';
@@ -226,9 +224,6 @@
         let filteredItems = [];
         let loadErrorMessage = '';
 
-        // =========================================================================
-        // 2. HELPER FUNCTIONS
-        // =========================================================================
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -238,6 +233,14 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function escapeJsAttr(str) {
+            return escapeHtml(
+                String(str || '')
+                    .replace(/\\/g, '\\\\')
+                    .replace(/'/g, "\\'")
+            );
+        }
+
         function formatWaNumber(raw) {
             if (!raw) return '';
             const clean = raw.replace(/[^0-9]/g, '');
@@ -245,97 +248,169 @@
             return clean.startsWith('0') ? '62' + clean.slice(1) : clean;
         }
 
-        function getYoutubeId(url) {
-            if (!url) return null;
-            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/))([a-zA-Z0-9_-]{11})/);
-            return match ? match[1] : null;
+        function isAppsScriptConfigured() {
+            const url = String(appsScriptUrl || '').trim();
+            return url.startsWith('https://script.google.com/') && !url.includes('GANTI_DENGAN_URL');
         }
 
-        function getDriveFileId(url) {
-            if (!url || !url.includes('drive.google.com')) return null;
-            const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        function extractDriveFileId(rawValue) {
+            const val = String(rawValue || '').trim();
+            if (!val || val.includes('/folders/')) return null;
+
+            const fileMatch = val.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
             if (fileMatch) return fileMatch[1];
-            const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+            const idMatch = val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
             if (idMatch) return idMatch[1];
+
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(val)) return val;
             return null;
         }
 
-        function resolveMediaInfo(item) {
-            const rawUrl = (item.url || '').trim();
+        function resolveSingleDriveFile(item) {
+            const driveId = extractDriveFileId(item.drive_id || item.url);
+            if (!driveId) return null;
+
             const rawThumb = (item.thumbnail || item.thumb || '').trim();
             const typeLower = (item.type || '').toLowerCase();
+            const isVideo = typeLower.includes('video') || typeLower.includes('reel') || typeLower.includes('film');
 
-            // 1. Cek jika URL adalah YouTube
-            const ytId = getYoutubeId(rawUrl);
-            if (ytId) {
-                return {
-                    isVideo: true,
-                    thumbUrl: rawThumb || `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
-                    fallbackThumb: `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`,
-                    embedUrl: `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`,
-                    videoSrc: '',
-                    fullImageUrl: ''
-                };
-            }
-
-            // 2. Cek jika URL adalah Google Drive
-            const driveId = getDriveFileId(rawUrl);
-            if (driveId) {
-                const isDriveVideo = typeLower.includes('video') || typeLower.includes('reel');
-                return {
-                    isVideo: isDriveVideo,
-                    thumbUrl: rawThumb || `https://lh3.googleusercontent.com/d/${driveId}=s900`,
-                    fallbackThumb: `https://drive.google.com/thumbnail?id=${driveId}&sz=w900`,
-                    embedUrl: isDriveVideo ? `https://drive.google.com/file/d/${driveId}/preview` : '',
-                    videoSrc: '',
-                    fullImageUrl: `https://lh3.googleusercontent.com/d/${driveId}=s1600`
-                };
-            }
-
-            // 3. Cek jika file video langsung (.mp4 / .webm / .mov)
-            const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(rawUrl) || typeLower.includes('video');
-            if (isDirectVideo) {
-                return {
-                    isVideo: true,
-                    thumbUrl: rawThumb || '',
-                    fallbackThumb: '',
-                    embedUrl: '',
-                    videoSrc: rawUrl,
-                    fullImageUrl: ''
-                };
-            }
-
-            // 4. Default: File gambar langsung / path lokal
             return {
-                isVideo: false,
-                thumbUrl: rawThumb || rawUrl,
-                fallbackThumb: rawUrl,
-                embedUrl: '',
-                videoSrc: '',
-                fullImageUrl: rawUrl || rawThumb
+                driveId,
+                isVideo,
+                thumbUrl: rawThumb || `https://lh3.googleusercontent.com/d/${driveId}=s900`,
+                fallbackThumb: `https://drive.google.com/thumbnail?id=${driveId}&sz=w900`,
+                previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+                fullImageUrl: `https://lh3.googleusercontent.com/d/${driveId}=s1600`
             };
         }
 
+        function detectAutoOrientation(fileName, explicitType, isVideo) {
+            if (explicitType) return explicitType.toLowerCase();
+            if (!isVideo) return 'photo';
+            const lowerName = String(fileName || '').toLowerCase();
+            if (/(portrait|vertical|reels|reel|story|stories|9x16|tiktok|shorts)/i.test(lowerName)) {
+                return 'portrait';
+            }
+            return 'landscape';
+        }
+
+        function requestAppsScriptJsonp(url, timeoutMs = 15000) {
+            return new Promise((resolve, reject) => {
+                const callbackName = '__gasGalleryCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                let settled = false;
+
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+                };
+
+                const timer = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error('Koneksi ke Google Apps Script timeout (15 detik). Pastikan Web App di-deploy dengan akses "Anyone" (Siapa saja).'));
+                }, timeoutMs);
+
+                window[callbackName] = (payload) => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    resolve(payload);
+                };
+
+                script.onerror = () => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    reject(new Error('Gagal terhubung ke Google Apps Script. Periksa URL /exec dan pastikan deployment diatur ke "Anyone".'));
+                };
+
+                const sep = url.includes('?') ? '&' : '?';
+                script.src = `${url}${sep}callback=${encodeURIComponent(callbackName)}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchDriveFolderItems(folderBlock) {
+            if (!isAppsScriptConfigured()) {
+                throw new Error('URL Google Apps Script belum diisi di porto.txt.');
+            }
+
+            const endpoint = `${appsScriptUrl.trim()}?folder=${encodeURIComponent(folderBlock.drive_folder)}`;
+            const data = await requestAppsScriptJsonp(endpoint);
+
+            if (!data || !data.ok) {
+                throw new Error((data && data.error) ? data.error : 'Apps Script gagal membaca folder Google Drive.');
+            }
+
+            const rawFiles = Array.isArray(data.items) ? data.items : [];
+            const limitedFiles = folderBlock.limit > 0 ? rawFiles.slice(0, folderBlock.limit) : rawFiles;
+            const resolvedCategory = folderBlock.category || data.folderName || 'Google Drive';
+
+            return limitedFiles.map((fileItem, idx) => {
+                const isVideo = fileItem.type === 'video';
+                const orientation = detectAutoOrientation(fileItem.fileName || fileItem.title, folderBlock.type, isVideo);
+                const fileId = fileItem.driveId || fileItem.id;
+
+                return {
+                    id: `${folderBlock.id}-${fileId || idx + 1}`,
+                    title: fileItem.title || `Karya #${idx + 1}`,
+                    description: folderBlock.description || data.folderName || 'Dokumentasi oleh Bagusinvisual',
+                    category: resolvedCategory,
+                    type: orientation,
+                    showInMain: folderBlock.showInMain || 'yes',
+                    media: {
+                        driveId: fileId,
+                        isVideo: isVideo,
+                        thumbUrl: fileItem.thumbUrl || `https://lh3.googleusercontent.com/d/${fileId}=s900`,
+                        fallbackThumb: fileItem.fallbackThumb || `https://drive.google.com/thumbnail?id=${fileId}&sz=w900`,
+                        previewUrl: fileItem.previewUrl || `https://drive.google.com/file/d/${fileId}/preview`,
+                        fullImageUrl: fileItem.fullImageUrl || `https://lh3.googleusercontent.com/d/${fileId}=s1600`
+                    }
+                };
+            });
+        }
+
         // =========================================================================
-        // 3. PARSER PORTO.TXT & CLIENT-DATA/*.TXT
+        // PARSER 2-PASS: PASS 1 AMBIL CONFIG URL, PASS 2 MUAT SEMUA FOLDER & MEDIA
         // =========================================================================
-        function parseBlocksTxt(text) {
+        async function parseAndLoadBlocks(text) {
+            text.split('\n').forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed || trimmed.startsWith('#')) return;
+                const colonIdx = trimmed.indexOf(':');
+                if (colonIdx !== -1) {
+                    const rawKey = trimmed.slice(0, colonIdx).trim().toLowerCase();
+                    const val = trimmed.slice(colonIdx + 1).trim();
+                    if ((rawKey === 'apps_script_url' || rawKey === 'script_url' || rawKey === 'gas_url') && val) {
+                        appsScriptUrl = val;
+                    }
+                }
+            });
+
             const blocks = text.split(/^---$/m);
-            const items = [];
+            const tasks = [];
 
             blocks.forEach((block, index) => {
                 const trimmedBlock = block.trim();
                 if (!trimmedBlock) return;
 
                 const obj = {
-                    id: `work-${index + 1}`,
+                    id: `block-${index + 1}`,
                     title: '',
                     description: '',
-                    category: 'Umum',
+                    category: '',
                     type: '',
+                    drive_folder: '',
+                    drive_id: '',
                     url: '',
                     thumbnail: '',
-                    showInMain: 'yes'
+                    showInMain: 'yes',
+                    limit: 0
                 };
 
                 let currentKey = null;
@@ -371,7 +446,10 @@
                         const rawKey = trimmed.slice(0, colonIdx).trim().toLowerCase();
                         const val = trimmed.slice(colonIdx + 1).trim();
 
-                        if (rawKey === 'title' || rawKey === 'judul') {
+                        if (rawKey === 'drive_folder' || rawKey === 'folder' || rawKey === 'folder_drive' || rawKey === 'folder_id') {
+                            currentKey = 'drive_folder';
+                            obj.drive_folder = val;
+                        } else if (rawKey === 'title' || rawKey === 'judul') {
                             currentKey = 'title';
                             obj.title = val;
                         } else if (rawKey === 'description' || rawKey === 'desc' || rawKey === 'deskripsi') {
@@ -379,40 +457,70 @@
                             obj.description = val;
                         } else if (rawKey === 'category' || rawKey === 'kategori') {
                             currentKey = 'category';
-                            obj.category = val || 'Umum';
+                            obj.category = val;
                         } else if (rawKey === 'type' || rawKey === 'tipe') {
                             currentKey = 'type';
                             obj.type = val.toLowerCase();
-                        } else if (rawKey === 'url' || rawKey === 'link' || rawKey === 'video' || rawKey === 'image') {
+                        } else if (rawKey === 'drive_id' || rawKey === 'id') {
+                            currentKey = 'drive_id';
+                            obj.drive_id = val;
+                        } else if (rawKey === 'url' || rawKey === 'link') {
                             currentKey = 'url';
                             obj.url = val;
                         } else if (rawKey === 'thumbnail' || rawKey === 'thumb') {
                             currentKey = 'thumbnail';
                             obj.thumbnail = val;
-                        } else if (rawKey === 'show in main') {
+                        } else if (rawKey === 'show in main' || rawKey === 'show_in_main') {
                             currentKey = 'showInMain';
                             obj.showInMain = val.toLowerCase();
+                        } else if (rawKey === 'limit' || rawKey === 'maksimal') {
+                            obj.limit = parseInt(val, 10) || 0;
                         }
                     }
                 });
 
-                if (obj.title || obj.url) {
-                    if (!obj.title) obj.title = `Karya #${items.length + 1}`;
-                    items.push({
-                        ...obj,
-                        media: resolveMediaInfo(obj)
-                    });
+                if (!obj.drive_folder && obj.url && obj.url.includes('/folders/')) {
+                    obj.drive_folder = obj.url;
+                }
+
+                if (obj.drive_folder) {
+                    tasks.push(fetchDriveFolderItems(obj));
+                } else {
+                    const singleMedia = resolveSingleDriveFile(obj);
+                    if (singleMedia) {
+                        tasks.push(Promise.resolve([{
+                            id: obj.id,
+                            title: obj.title || `Karya #${index + 1}`,
+                            description: obj.description || 'Dokumentasi oleh Bagusinvisual',
+                            category: obj.category || 'Umum',
+                            type: obj.type || (singleMedia.isVideo ? 'landscape' : 'photo'),
+                            showInMain: obj.showInMain || 'yes',
+                            media: singleMedia
+                        }]));
+                    }
                 }
             });
 
-            return items;
+            const settled = await Promise.allSettled(tasks);
+            const collectedItems = [];
+            const errors = [];
+
+            settled.forEach(result => {
+                if (result.status === 'fulfilled') {
+                    collectedItems.push(...result.value);
+                } else {
+                    errors.push(result.reason?.message || 'Gagal memuat folder Drive.');
+                }
+            });
+
+            if (collectedItems.length === 0 && errors.length > 0) {
+                loadErrorMessage = errors[0];
+            }
+
+            return collectedItems;
         }
 
-        // =========================================================================
-        // 4. LOAD PENGATURAN & DATA KARYA
-        // =========================================================================
         async function loadSettingsAndContact() {
-            // 1. Load setting.txt
             try {
                 const res = await fetch(SETTING_FILE);
                 if (res.ok) {
@@ -423,6 +531,11 @@
                         const [key, ...valArr] = trimmed.split('|').map(s => s.trim());
                         const val = valArr.join('|');
                         if (!key || !val) return;
+
+                        if (key === 'apps_script_url' || key === 'galeri_apps_script_url') {
+                            appsScriptUrl = val;
+                            return;
+                        }
 
                         const el = document.getElementById(`txt_${key}`);
                         if (el) el.innerHTML = val;
@@ -441,7 +554,6 @@
                 console.warn('setting.txt tidak termuat.');
             }
 
-            // 2. Load aboutme.txt untuk nomor WhatsApp
             try {
                 const res = await fetch(ABOUT_FILE);
                 if (res.ok) {
@@ -469,14 +581,13 @@
             const params = new URLSearchParams(window.location.search);
             const clientId = params.get('id');
 
-            // Jika dibuka dengan ?id=..., coba muat dari client-data/{id}.txt terlebih dahulu
             if (clientId && clientId.trim() !== '') {
                 const cleanId = clientId.trim();
                 try {
                     const res = await fetch(`${CLIENT_DATA_DIR}/${cleanId}.txt`);
                     if (res.ok) {
                         const text = await res.text();
-                        const parsedClientItems = parseBlocksTxt(text);
+                        const parsedClientItems = await parseAndLoadBlocks(text);
                         if (parsedClientItems.length > 0) {
                             galleryItems = parsedClientItems;
                             document.getElementById('txt_gallery_badge').innerText = 'Private Client Gallery';
@@ -489,24 +600,20 @@
                 }
             }
 
-            // Default: Muat seluruh karya dari porto.txt
             try {
                 const res = await fetch(PORTO_FILE);
                 if (!res.ok) {
                     throw new Error(`File ${PORTO_FILE} tidak ditemukan (HTTP ${res.status}).`);
                 }
                 const text = await res.text();
-                galleryItems = parseBlocksTxt(text);
+                galleryItems = await parseAndLoadBlocks(text);
             } catch (err) {
                 console.error('Gagal membaca porto.txt:', err);
-                loadErrorMessage = err.message || 'Gagal memuat file porto.txt.';
+                loadErrorMessage = err.message || 'Gagal memuat file porto.txt (pastikan dibuka lewat Live Server / hosting, bukan file://).';
                 galleryItems = [];
             }
         }
 
-        // =========================================================================
-        // 5. RENDER FILTER KATEGORI & MASONRY GRID
-        // =========================================================================
         function renderCategoryButtons() {
             const bar = document.getElementById('categoryFilterBar');
             const categories = ['all', ...new Set(galleryItems.map(item => item.category).filter(Boolean))];
@@ -520,7 +627,7 @@
 
                 return `
                     <button type="button"
-                            onclick="setGalleryCategory('${escapeHtml(cat)}')"
+                            onclick="setGalleryCategory('${escapeJsAttr(cat)}')"
                             class="${isActive
                                 ? 'bg-gallery-ink text-white font-semibold'
                                 : 'bg-gallery-subtle text-gallery-muted hover:text-gallery-ink font-medium'
@@ -538,7 +645,7 @@
         }
 
         function getAspectClass(type) {
-            if (type === 'portrait') return 'aspect-[9/16] object-cover';
+            if (type === 'portrait' || type === 'reels') return 'aspect-[9/16] object-cover';
             if (type === 'square') return 'aspect-square object-cover';
             if (type === 'landscape') return 'aspect-video object-cover';
             return 'h-auto object-cover';
@@ -563,10 +670,10 @@
 
             if (filteredItems.length === 0) {
                 grid.className = 'w-full';
-                const emptyTitle = loadErrorMessage ? 'Data porto.txt Tidak Terbaca' : 'Karya Tidak Ditemukan';
+                const emptyTitle = loadErrorMessage ? 'Galeri Drive Belum Terhubung' : 'Karya Tidak Ditemukan';
                 const emptyDesc = loadErrorMessage
-                    ? `Pastikan file <strong>porto.txt</strong> berada di folder yang sama dengan galeri.html dan halaman dibuka melalui server/hosting (${escapeHtml(loadErrorMessage)}).`
-                    : 'Tidak ada foto atau video yang cocok dengan kategori atau kata kunci pencarian Anda.';
+                    ? escapeHtml(loadErrorMessage)
+                    : 'Tidak ada foto atau video dari folder Google Drive yang cocok dengan kategori atau kata kunci pencarian Anda.';
 
                 grid.innerHTML = `
                     <div class="bg-white border border-gallery-line rounded-3xl py-20 px-6 text-center space-y-2 max-w-2xl mx-auto">
@@ -586,19 +693,13 @@
                 return `
                     <article onclick="openLightbox(${idx})"
                              class="break-inside-avoid group cursor-pointer bg-white border border-gallery-line hover:border-stone-300 rounded-2xl overflow-hidden shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-md transition-all duration-300">
-                        
+
                         <div class="relative bg-gallery-subtle overflow-hidden">
-                            ${thumbUrl ? `
-                                <img src="${escapeHtml(thumbUrl)}"
-                                     onerror="if('${escapeHtml(fallbackThumb)}' && this.src !== '${escapeHtml(fallbackThumb)}'){ this.src='${escapeHtml(fallbackThumb)}'; }"
-                                     alt="${escapeHtml(item.title)}"
-                                     loading="lazy"
-                                     class="w-full ${aspectClass} group-hover:scale-105 transition duration-500 ease-out">
-                            ` : `
-                                <div class="w-full aspect-video flex items-center justify-center bg-stone-200 text-gallery-muted">
-                                    <i class="fa-solid fa-film text-2xl"></i>
-                                </div>
-                            `}
+                            <img src="${escapeHtml(thumbUrl)}"
+                                 onerror="if('${escapeJsAttr(fallbackThumb)}' && this.src !== '${escapeJsAttr(fallbackThumb)}'){ this.src='${escapeJsAttr(fallbackThumb)}'; }"
+                                 alt="${escapeHtml(item.title)}"
+                                 loading="lazy"
+                                 class="w-full ${aspectClass} group-hover:scale-105 transition duration-500 ease-out">
 
                             <!-- Badge Kategori -->
                             <span class="absolute top-3 left-3 text-[10px] font-semibold tracking-wider uppercase bg-white/85 backdrop-blur-md text-gallery-ink px-3 py-1 rounded-full shadow-sm">
@@ -638,9 +739,6 @@
             }).join('');
         }
 
-        // =========================================================================
-        // 6. LIGHTBOX PREVIEW MODAL
-        // =========================================================================
         function openLightbox(index) {
             if (filteredItems.length === 0) return;
             currentLightboxIndex = index;
@@ -663,7 +761,7 @@
 
         function renderLightboxContent() {
             const item = filteredItems[currentLightboxIndex];
-            const { isVideo, embedUrl, videoSrc, fullImageUrl, thumbUrl } = item.media;
+            const { isVideo, previewUrl, fullImageUrl, thumbUrl } = item.media;
 
             document.getElementById('lbIndexBadge').innerText = `${String(currentLightboxIndex + 1).padStart(3, '0')} / ${String(filteredItems.length).padStart(3, '0')}`;
             document.getElementById('lbCategoryBadge').innerText = item.category;
@@ -677,17 +775,13 @@
                 imgEl.classList.add('hidden');
                 videoWrap.classList.remove('hidden');
 
-                if (item.type === 'portrait') {
+                if (item.type === 'portrait' || item.type === 'reels') {
                     videoWrap.className = 'w-full max-w-sm aspect-[9/16] max-h-[62vh] rounded-2xl overflow-hidden bg-stone-900 shadow-lg';
                 } else {
                     videoWrap.className = 'w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-900 shadow-lg';
                 }
 
-                if (embedUrl) {
-                    videoWrap.innerHTML = `<iframe class="w-full h-full" src="${escapeHtml(embedUrl)}" title="${escapeHtml(item.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-                } else if (videoSrc) {
-                    videoWrap.innerHTML = `<video class="w-full h-full object-contain" src="${escapeHtml(videoSrc)}" controls autoplay></video>`;
-                }
+                videoWrap.innerHTML = `<iframe class="w-full h-full" src="${escapeHtml(previewUrl)}" title="${escapeHtml(item.title)}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
             } else {
                 videoWrap.innerHTML = '';
                 videoWrap.classList.add('hidden');
@@ -714,9 +808,6 @@
             if (e.key === 'ArrowLeft') navigateLightbox(-1);
         });
 
-        // =========================================================================
-        // 7. INIT PAGE
-        // =========================================================================
         document.addEventListener('DOMContentLoaded', async () => {
             const yearEl = document.getElementById('footerYear');
             if (yearEl) yearEl.innerText = new Date().getFullYear();

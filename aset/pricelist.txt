@@ -12,6 +12,11 @@
 # - type      : package (kartu utama) atau addon (layanan tambahan di bawah)
 # ==============================================================================
 
+
+
+# ==============================================================================
+# SEETING UNTUK YG BESAR
+# ==============================================================================
 category: Wedding
 title: Silver Package
 subtitle: Dokumentasi Intimate & Akad Nikah
@@ -43,9 +48,9 @@ note: Termasuk konsultasi konsep & timeline acara.
 
 
 # ==============================================================================
-# CONTOH LAYANAN TAMBAHAN / ADD-ON (OPSIONAL — BISA DIHAPUS ATAU DITAMBAH)
+# SETTING UNTUK ADDON ATAU TAMBAHAN
 # ==============================================================================
-sembunyikan tambahan: yes
+tampilkan tambahan: no
 
 type: addon
 title: Same Day Edit (SDE) Teaser
@@ -63,3 +68,12 @@ type: addon
 title: Cetak Album Kolase Eksklusif
 price: Rp 850.000
 features: Ukuran 20x30 cm (20 halaman) lengkap dengan boks penyimpanan
+
+---
+
+
+
+# ==============================================================================
+# SETTING UNTUK CUSTOM ARRANGEMENT
+# =============================================================================
+tampilkan custom: no

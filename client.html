@@ -8,8 +8,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- YouTube IFrame API -->
     <script src="https://www.youtube.com/iframe_api"></script>
     <script>
@@ -18,36 +20,44 @@
                 extend: {
                     colors: {
                         brand: {
-                            red: '#FF2E4C',
-                            dark: '#0A0A0C',
-                            card: '#121216',
-                            border: '#22222A'
+                            red: '#B5835A',
+                            dark: '#FAF9F6',
+                            card: '#FFFFFF',
+                            border: '#E6E2DC'
+                        },
+                        gallery: {
+                            bg: '#FAF9F6',
+                            surface: '#FFFFFF',
+                            subtle: '#F4F2EE',
+                            line: '#E6E2DC',
+                            ink: '#1C1917',
+                            muted: '#78716C',
+                            accent: '#B5835A',
+                            accentHover: '#9E6F49',
+                            accentSoft: '#FBF7F2'
                         }
                     },
                     fontFamily: {
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
                     }
                 }
             }
         }
     </script>
     <script>
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'F12') e.preventDefault();
-        if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
-        if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
-      });
-      document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
+        });
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
     </script>
     <style>
-        .bg-pro-cinematic {
-            background-color: #0A0A0C;
-            background-image: 
-                radial-gradient(circle at 10% 10%, rgba(255, 46, 76, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(255, 46, 76, 0.05) 0%, transparent 45%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        .bg-gallery-clean {
+            background-color: #FAF9F6;
+            background-image:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(181, 131, 90, 0.08) 0%, transparent 70%);
         }
 
         .video-background-wrapper {
@@ -62,87 +72,99 @@
         }
 
         @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .animate-modal {
-            animation: modalFadeIn 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: modalFadeIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D6D3CD; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B5835A; }
     </style>
 </head>
-<body style="background-color: #0A0A0C; color: #f1f5f9;" class="bg-brand-dark text-slate-100 antialiased font-sans selection:bg-brand-red selection:text-white bg-pro-cinematic min-h-screen flex flex-col justify-between overflow-x-hidden">
+<body data-page="client" style="background-color: #FAF9F6; color: #1C1917;" class="bg-gallery-bg text-gallery-ink antialiased font-sans selection:bg-gallery-accent selection:text-white bg-gallery-clean min-h-screen flex flex-col justify-between overflow-x-hidden">
 
     <!-- NAVBAR HEADER -->
-    <header class="fixed top-0 w-full bg-brand-dark/80 backdrop-blur-xl z-40 border-b border-brand-border/60">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex justify-between items-center">
-            <a href="#" class="text-xl font-extrabold tracking-wider">
+    <header class="fixed top-0 w-full bg-white/85 backdrop-blur-xl z-40 border-b border-gallery-line/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 sm:h-20 flex justify-between items-center">
+            <a href="index.html" data-txt="brand_logo" class="text-base sm:text-lg font-bold tracking-[0.18em] text-gallery-ink uppercase">
                 BAGUS<span class="text-brand-red">INVISUAL</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
-                <a id="headerWaBtn" href="#" target="_blank" class="bg-brand-red hover:bg-red-600 text-white px-5 py-2.5 rounded-full transition shadow-lg shadow-brand-red/20 flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp"></i> Kontak Kami
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gallery-muted">
+                <a href="index.html" data-txt="nav_home" class="hover:text-gallery-ink transition-colors">Beranda</a>
+                <a href="galeri.html" data-txt="nav_galeri" class="hover:text-gallery-ink transition-colors">Galeri Karya</a>
+                <a href="pricelist.html" data-txt="nav_pricelist" class="hover:text-gallery-ink transition-colors">Pricelist</a>
+                <a id="headerWaBtn" href="#" target="_blank" class="bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition shadow-sm flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> <span data-txt="nav_contact_btn">Hubungi Kami</span>
                 </a>
             </nav>
 
-            <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white text-xl focus:outline-none">
-                <i class="fa-solid fa-bars"></i>
+            <button id="mobileMenuBtn" type="button" aria-label="Menu" class="md:hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line text-gallery-ink hover:bg-stone-200/80 flex items-center justify-center transition focus:outline-none">
+                <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm"></i>
             </button>
         </div>
 
-        <div id="mobileMenu" class="hidden md:hidden bg-brand-card/95 border-b border-brand-border px-6 py-4">
-            <a id="mobileWaBtn" href="#" target="_blank" class="inline-flex items-center gap-2 w-full justify-center bg-brand-red text-white py-2.5 rounded-full font-semibold">
-                <i class="fa-brands fa-whatsapp"></i> Kontak Kami
-            </a>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gallery-line px-6 py-5 space-y-3 text-sm font-medium">
+            <a href="index.html" data-txt="nav_home" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Beranda</a>
+            <a href="galeri.html" data-txt="nav_galeri" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Galeri Karya</a>
+            <a href="pricelist.html" data-txt="nav_pricelist" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Pricelist</a>
+            <div class="pt-2 border-t border-gallery-line">
+                <a id="mobileWaBtn" href="#" target="_blank" class="inline-flex items-center gap-2 w-full justify-center bg-gallery-ink hover:bg-gallery-accent text-white text-xs font-semibold py-2.5 rounded-full transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> <span data-txt="nav_contact_btn">Hubungi Kami</span>
+                </a>
+            </div>
         </div>
     </header>
 
     <!-- FULL-BLEED REAL 100VW HERO BANNER -->
-    <div id="heroSection" class="relative w-screen left-1/2 right-1/2 -mx-[50vw] pt-20 hidden border-b border-brand-border/80 overflow-hidden">
-        <div id="bannerCard" class="relative w-full min-h-[420px] sm:min-h-[480px] flex items-center justify-center overflow-hidden bg-brand-dark py-12">
-            
-            <div class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden opacity-60 z-0">
+    <div id="heroSection" class="relative w-screen left-1/2 right-1/2 -mx-[50vw] pt-16 sm:pt-20 hidden border-b border-gallery-line overflow-hidden">
+        <div id="bannerCard" class="relative w-full min-h-[420px] sm:min-h-[480px] flex items-center justify-center overflow-hidden bg-stone-900 py-12">
+
+            <div class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden opacity-55 z-0">
                 <div id="bannerVideoContainer" class="video-background-wrapper">
                     <div id="bannerBg" class="w-full h-full bg-cover bg-center bg-no-repeat transition-all duration-700"></div>
                 </div>
             </div>
-            
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-brand-dark/50 z-0 pointer-events-none"></div>
-            <div class="absolute inset-0 bg-black/20 z-0 pointer-events-none"></div>
 
-            <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10">
-                <div class="bg-brand-card/85 backdrop-blur-xl border border-brand-border/80 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row md:items-center gap-6 sm:gap-8">
-                    
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/45 to-stone-950/55 z-0 pointer-events-none"></div>
+
+            <div class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10">
+                <div class="bg-white/95 backdrop-blur-xl border border-white/70 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row md:items-center gap-6 sm:gap-8 text-gallery-ink">
+
                     <div class="flex-shrink-0">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-brand-dark/90 border-2 border-brand-red/60 flex items-center justify-center text-brand-red text-3xl sm:text-4xl shadow-2xl">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gallery-accentSoft border border-gallery-accent/30 flex items-center justify-center text-gallery-accent text-3xl sm:text-4xl shadow-sm">
                             <i class="fa-solid fa-clapperboard"></i>
                         </div>
                     </div>
 
                     <div class="space-y-3 flex-grow">
                         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                            <span id="clientCategory" class="text-[11px] font-bold uppercase tracking-wider text-brand-red bg-brand-red/20 backdrop-blur-md border border-brand-red/40 px-3 py-1 rounded-full">Project Gallery</span>
-                            <span class="text-slate-500">•</span>
-                            <span id="clientDate" class="text-xs text-slate-300 font-medium"><i class="fa-regular fa-calendar me-1"></i> -</span>
-                            <span class="text-slate-500">•</span>
-                            <span class="text-xs text-emerald-400 bg-emerald-950/60 backdrop-blur-md border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
+                            <span id="clientCategory" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3.5 py-1 rounded-full">Project Gallery</span>
+                            <span class="text-stone-300">•</span>
+                            <span id="clientDate" class="text-xs text-gallery-muted font-medium"><i class="fa-regular fa-calendar me-1 text-gallery-accent"></i> -</span>
+                            <span class="text-stone-300">•</span>
+                            <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full font-semibold flex items-center gap-1">
                                 <i class="fa-solid fa-circle-check text-[10px]"></i> Client Verified
                             </span>
                         </div>
 
-                        <h1 id="clientName" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">-</h1>
-                        
-                        <div id="clientDesc" class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-light drop-shadow">-</div>
+                        <h1 id="clientName" class="font-serif text-2xl sm:text-4xl font-semibold text-gallery-ink tracking-tight leading-tight">-</h1>
+
+                        <div id="clientDesc" class="text-gallery-muted text-sm sm:text-base max-w-2xl leading-relaxed">-</div>
 
                         <div class="pt-2 flex flex-wrap items-center gap-3">
-                            <a id="vendorTag" href="#" target="_blank" class="hidden inline-flex items-center gap-2 bg-brand-dark/90 hover:bg-slate-800 backdrop-blur-md border border-slate-700/80 hover:border-slate-500 text-slate-200 text-xs px-3.5 py-2 rounded-xl transition">
-                                <i class="fa-brands fa-instagram text-brand-red"></i> Vendor: <span id="vendorNameText" class="font-semibold text-white"></span>
+                            <a id="vendorTag" href="#" target="_blank" class="hidden inline-flex items-center gap-2 bg-gallery-subtle hover:bg-stone-200/80 border border-gallery-line text-gallery-ink text-xs px-4 py-2 rounded-full transition">
+                                <i class="fa-brands fa-instagram text-gallery-accent"></i> Vendor: <span id="vendorNameText" class="font-semibold"></span>
                             </a>
-                            <a id="clientIgTag" href="#" target="_blank" class="hidden inline-flex items-center gap-2 bg-brand-dark/90 hover:bg-slate-800 backdrop-blur-md border border-slate-700/80 hover:border-slate-500 text-slate-200 text-xs px-3.5 py-2 rounded-xl transition">
-                                <i class="fa-brands fa-instagram text-brand-red"></i> Profile Client
+                            <a id="clientIgTag" href="#" target="_blank" class="hidden inline-flex items-center gap-2 bg-gallery-subtle hover:bg-stone-200/80 border border-gallery-line text-gallery-ink text-xs px-4 py-2 rounded-full transition">
+                                <i class="fa-brands fa-instagram text-gallery-accent"></i> Profile Client
                             </a>
                             <div id="driveContainer" class="hidden">
-                                <a id="driveBtn" href="#" target="_blank" class="inline-flex items-center gap-2 bg-brand-red hover:bg-red-600 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition shadow-lg shadow-brand-red/20">
+                                <a id="driveBtn" href="#" target="_blank" class="inline-flex items-center gap-2 bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition shadow-sm">
                                     <i class="fa-solid fa-cloud-arrow-down"></i> Download Master (Google Drive)
                                 </a>
                             </div>
@@ -155,83 +177,141 @@
     </div>
 
     <!-- MAIN CONTENT (GALLERY GRID) -->
-    <main class="py-12 px-6 sm:px-10 max-w-6xl mx-auto w-full flex-grow">
-        
-        <div id="errorContainer" class="hidden text-center py-20 space-y-4">
-            <i class="fa-solid fa-folder-open text-5xl text-brand-red"></i>
-            <h2 class="text-2xl font-bold text-white">Galeri Tidak Ditemukan</h2>
-            <p class="text-slate-400">Silakan periksa kembali link yang Anda akses atau hubungi Bagusinvisual.</p>
-            <a href="index.html" class="inline-block mt-4 bg-brand-red hover:bg-red-600 text-white font-semibold px-6 py-2.5 rounded-full transition">
+    <main class="py-12 sm:py-16 px-5 sm:px-10 max-w-6xl mx-auto w-full flex-grow">
+
+        <!-- LOADING INDICATOR -->
+        <div id="loadingContainer" class="py-24 text-center space-y-3.5">
+            <div class="w-11 h-11 border-2 border-gallery-line border-t-gallery-accent rounded-full animate-spin mx-auto"></div>
+            <p class="font-serif text-xl sm:text-2xl font-medium text-gallery-ink">Memuat galeri klien...</p>
+            <p class="text-xs text-gallery-muted">Mengambil daftar foto dan video dari Google Drive...</p>
+        </div>
+
+        <!-- ERROR CONTAINER -->
+        <div id="errorContainer" class="hidden text-center py-20 space-y-4 bg-white border border-gallery-line rounded-3xl px-6 shadow-[0_4px_24px_rgba(28,25,23,0.04)]">
+            <div class="w-14 h-14 rounded-2xl bg-gallery-accentSoft border border-gallery-accent/25 text-gallery-accent flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h2 id="errorTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-gallery-ink">Galeri Tidak Ditemukan</h2>
+            <p id="errorDesc" class="text-gallery-muted text-sm max-w-md mx-auto">Silakan periksa kembali link yang Anda akses atau hubungi Bagusinvisual.</p>
+            <a href="index.html" class="inline-block mt-2 bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-7 py-3 rounded-full transition shadow-sm">
                 Kembali ke Beranda
             </a>
         </div>
 
-        <div id="mainContent" class="space-y-8 hidden">
-            <div class="space-y-6">
-                <div class="flex items-center justify-between border-b border-brand-border/60 pb-4">
-                    <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
-                        <i class="fa-solid fa-photo-film text-brand-red"></i> Koleksi Media
-                    </h3>
-                    <span id="mediaCounter" class="text-xs font-semibold text-slate-400 bg-brand-card border border-brand-border px-3 py-1 rounded-full">
-                        0 Media
-                    </span>
+        <!-- CLIENT MEDIA CONTENT -->
+        <div id="mainContent" class="space-y-6 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gallery-line pb-4">
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-gallery-ink flex items-center gap-2.5">
+                    <i class="fa-solid fa-photo-film text-gallery-accent text-lg"></i> Koleksi Media
+                </h2>
+                <span id="mediaCounter" class="self-start sm:self-auto text-xs font-semibold text-gallery-muted bg-white border border-gallery-line px-3.5 py-1 rounded-full">
+                    0 Media
+                </span>
+            </div>
+
+            <!-- FILTER & SEARCH BAR -->
+            <div id="filterToolbar" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white border border-gallery-line rounded-2xl p-3 shadow-[0_2px_12px_rgba(28,25,23,0.03)]">
+                <div id="filterButtonsBar" class="flex flex-wrap items-center gap-1.5">
                 </div>
-                
-                <div id="portoContainer" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+
+                <div class="relative sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass text-gallery-muted text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input id="searchClientInput" type="text" oninput="renderMediaGrid()" placeholder="Cari judul media..."
+                           class="w-full bg-gallery-subtle border border-transparent focus:bg-white focus:border-gallery-accent rounded-full pl-10 pr-4 py-2 text-xs text-gallery-ink placeholder-gallery-muted focus:outline-none transition">
                 </div>
             </div>
 
+            <!-- MASONRY GALLERY -->
+            <div id="portoContainer" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            </div>
         </div>
     </main>
 
-    <!-- MODAL POPUP -->
-    <div id="mediaModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/80 backdrop-blur-md">
+    <!-- LIGHTBOX MODAL (YOUTUBE + GOOGLE DRIVE PHOTO & VIDEO) -->
+    <div id="mediaModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-md">
         <div onclick="closeMediaModal()" class="absolute inset-0"></div>
 
-        <div class="relative w-full max-w-5xl bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal">
-            <div class="px-6 py-4 border-b border-brand-border flex justify-between items-center bg-brand-dark/50">
-                <h3 id="modalTitle" class="font-bold text-base sm:text-lg text-white">Media Preview</h3>
-                <button onclick="closeMediaModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-brand-red flex items-center justify-center transition">
+        <div class="relative w-full max-w-5xl bg-white border border-gallery-line rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal flex flex-col max-h-[92vh]">
+            <!-- Header Modal -->
+            <div class="px-5 sm:px-6 py-3.5 border-b border-gallery-line flex justify-between items-center bg-white">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="modalIndexBadge" class="text-[11px] font-semibold bg-gallery-subtle text-gallery-ink border border-gallery-line px-3 py-1 rounded-full">001 / 009</span>
+                    <span id="modalCategoryBadge" class="hidden sm:inline-block text-[11px] font-semibold text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3 py-1 rounded-full">Media</span>
+                    <h3 id="modalTitle" class="font-serif font-semibold text-base sm:text-lg text-gallery-ink truncate pr-2">Media Preview</h3>
+                </div>
+                <button onclick="closeMediaModal()" class="w-8 h-8 rounded-full bg-gallery-subtle text-gallery-muted hover:text-gallery-ink hover:bg-stone-200 flex items-center justify-center transition shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            
-            <div id="modalBody" class="relative w-full bg-black min-h-[300px] flex items-center justify-center">
+
+            <!-- Area Media Preview -->
+            <div class="relative flex-grow bg-gallery-subtle flex items-center justify-center overflow-hidden min-h-[280px] sm:min-h-[440px] p-2 sm:p-4">
+                <button onclick="navigateMediaModal(-1)" class="absolute left-3 sm:left-5 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-gallery-ink text-gallery-ink hover:text-white flex items-center justify-center transition shadow-md border border-gallery-line">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <!-- Preview Foto -->
+                <img id="modalImage" src="" alt="Preview" class="hidden max-h-[62vh] w-auto object-contain select-none rounded-xl shadow-sm">
+
+                <!-- Preview Video (YouTube / Google Drive) -->
+                <div id="modalVideoWrapper" class="hidden w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-950 shadow-lg">
+                </div>
+
+                <button onclick="navigateMediaModal(1)" class="absolute right-3 sm:right-5 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-gallery-ink text-gallery-ink hover:text-white flex items-center justify-center transition shadow-md border border-gallery-line">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Footer Info Modal -->
+            <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-gallery-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p id="modalDesc" class="text-xs sm:text-sm text-gallery-muted line-clamp-2">Dokumentasi oleh Bagusinvisual</p>
+                <span id="modalSourceTag" class="text-[11px] font-medium text-gallery-muted shrink-0"></span>
             </div>
         </div>
     </div>
 
     <!-- FOOTER -->
-    <footer class="w-full bg-brand-card border-t border-brand-border py-12 px-6 sm:px-10 mt-auto">
+    <footer class="w-full bg-white border-t border-gallery-line py-12 px-5 sm:px-10 mt-auto">
         <div class="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="text-center md:text-left space-y-2">
-                <h3 id="footerVendorTitle" class="text-xl font-bold text-white">Dokumentasi & Visual oleh Bagusinvisual</h3>
-                <p class="text-slate-400 text-xs sm:text-sm">Terima kasih telah memercayakan momen berharga Anda bersama kami.</p>
+            <div class="text-center md:text-left space-y-1.5">
+                <h3 id="footerVendorTitle" class="font-serif text-xl sm:text-2xl font-semibold text-gallery-ink">Dokumentasi &amp; Visual oleh Bagusinvisual</h3>
+                <p class="text-gallery-muted text-xs sm:text-sm">Terima kasih telah memercayakan momen berharga Anda bersama kami.</p>
             </div>
-            
-            <div id="footerVendorContacts" class="flex flex-wrap justify-center gap-4">
-                <a id="footerVendorIg" href="#" target="_blank" class="hidden w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="Instagram Vendor">
+
+            <div id="footerVendorContacts" class="flex flex-wrap justify-center gap-3">
+                <a id="footerVendorIg" href="#" target="_blank" class="hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Instagram Vendor">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
-                <a id="footerVendorWa" href="#" target="_blank" class="hidden w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="WhatsApp Vendor">
+                <a id="footerVendorWa" href="#" target="_blank" class="hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="WhatsApp Vendor">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
-                <a id="footerVendorEmail" href="#" class="hidden w-10 h-10 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:bg-brand-red hover:text-white hover:border-brand-red transition" title="Email Vendor">
+                <a id="footerVendorEmail" href="#" class="hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Email Vendor">
                     <i class="fa-solid fa-envelope"></i>
                 </a>
             </div>
         </div>
 
-        <div class="w-full max-w-7xl mx-auto mt-8 pt-6 border-t border-brand-border/60 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-            <p>&copy; 2026 Bagus Wahyu Widodo (Bagusinvisual). All rights reserved.</p>
+        <div class="w-full max-w-7xl mx-auto mt-8 pt-6 border-t border-gallery-line/80 flex flex-col sm:flex-row justify-between items-center text-xs text-gallery-muted gap-4">
+            <p data-txt="footer_copyright">&copy; 2026 BAGUSINVISUAL. All rights reserved.</p>
+            <a href="index.html" data-txt="footer_back_home" class="font-semibold text-gallery-ink hover:text-gallery-accent transition">
+                &larr; Kembali ke Beranda Studio
+            </a>
         </div>
     </footer>
 
     <!-- SCRIPT ENGINE -->
     <script>
+        let appsScriptUrl = 'https://script.google.com/macros/s/AKfycbymRcJn460rlL3Tu-hCGOx8RhXI3tbbEGGOWbfkhxRVHE5_Ms80jKft2PedizzmIC1M/exec';
+
         let bgPlayer = null;
         let isYtApiReady = false;
         let pendingBgVideoId = null;
+
+        let allClientMedia = [];
+        let filteredClientMedia = [];
+        let currentFilter = 'all';
+        let currentModalIndex = 0;
+        let folderWarningMessage = '';
 
         function onYouTubeIframeAPIReady() {
             isYtApiReady = true;
@@ -272,16 +352,42 @@
 
             const iframe = document.getElementById('ytBgIframe');
             if (iframe) {
-                iframe.className = "w-full h-full pointer-events-none";
+                iframe.className = 'w-full h-full pointer-events-none';
             }
         }
 
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
         if (mobileMenuBtn && mobileMenu) {
             mobileMenuBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
+                if (mobileMenuIcon) {
+                    mobileMenuIcon.className = mobileMenu.classList.contains('hidden') ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+                }
             });
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJsAttr(str) {
+            return escapeHtml(
+                String(str || '')
+                    .replace(/\\/g, '\\\\')
+                    .replace(/'/g, "\\'")
+            );
+        }
+
+        function isAppsScriptConfigured() {
+            const url = String(appsScriptUrl || '').trim();
+            return url.startsWith('https://script.google.com/') && !url.includes('GANTI_DENGAN_URL');
         }
 
         function getYoutubeId(url) {
@@ -292,29 +398,209 @@
         }
 
         function getDriveFileId(urlOrId) {
-            if (!urlOrId) return null;
-            if (urlOrId.length > 20 && !urlOrId.includes('/') && !urlOrId.includes('.')) return urlOrId;
-            const match = urlOrId.match(/\/d\/([a-zA-Z0-9_-]+)/);
-            return match ? match[1] : null;
+            const val = String(urlOrId || '').trim();
+            if (!val || val.includes('/folders/')) return null;
+
+            const fileMatch = val.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch) return fileMatch[1];
+
+            const openMatch = val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (openMatch) return openMatch[1];
+
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(val) && !val.includes('.') && !val.includes('/')) {
+                return val;
+            }
+            return null;
+        }
+
+        function detectAutoOrientation(fileName, explicitType, isVideo) {
+            if (explicitType) return explicitType.toLowerCase();
+            if (!isVideo) return 'photo';
+            const lowerName = String(fileName || '').toLowerCase();
+            if (/(portrait|vertical|reels|reel|story|stories|9x16|tiktok|shorts)/i.test(lowerName)) {
+                return 'portrait';
+            }
+            return 'landscape';
+        }
+
+        // Request JSONP ke Google Apps Script (anti-CORS redirect)
+        function requestAppsScriptJsonp(url, timeoutMs = 15000) {
+            return new Promise((resolve, reject) => {
+                const cbName = '__gasClientCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                let settled = false;
+
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                };
+
+                const timer = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error('Koneksi ke Google Apps Script timeout (15 detik).'));
+                }, timeoutMs);
+
+                window[cbName] = (payload) => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    resolve(payload);
+                };
+
+                script.onerror = () => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    cleanup();
+                    reject(new Error('Gagal terhubung ke Google Apps Script. Pastikan deployment diatur ke "Anyone".'));
+                };
+
+                const sep = url.includes('?') ? '&' : '?';
+                script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchDriveFolderItems(folderBlock) {
+            if (!isAppsScriptConfigured()) {
+                throw new Error('URL Google Apps Script belum diatur.');
+            }
+
+            const endpoint = `${appsScriptUrl.trim()}?folder=${encodeURIComponent(folderBlock.drive_folder)}`;
+            const data = await requestAppsScriptJsonp(endpoint);
+
+            if (!data || !data.ok) {
+                throw new Error((data && data.error) ? data.error : 'Apps Script gagal membaca folder Google Drive.');
+            }
+
+            const rawFiles = Array.isArray(data.items) ? data.items : [];
+            const limitedFiles = folderBlock.limit > 0 ? rawFiles.slice(0, folderBlock.limit) : rawFiles;
+
+            return limitedFiles.map((fileItem, idx) => {
+                const isVideo = fileItem.type === 'video';
+                const orientation = detectAutoOrientation(fileItem.fileName || fileItem.title, folderBlock.type, isVideo);
+                const fileId = fileItem.driveId || fileItem.id;
+
+                return {
+                    id: `${folderBlock.id}-${fileId || idx + 1}`,
+                    title: fileItem.title || `Media #${idx + 1}`,
+                    desc: folderBlock.desc || '',
+                    category: folderBlock.category || (isVideo ? 'Video' : 'Foto'),
+                    type: orientation,
+                    isVideo: isVideo,
+                    source: 'drive',
+                    youtubeId: null,
+                    driveId: fileId,
+                    thumbUrl: fileItem.thumbUrl || `https://lh3.googleusercontent.com/d/${fileId}=s900`,
+                    fallbackThumb: fileItem.fallbackThumb || `https://drive.google.com/thumbnail?id=${fileId}&sz=w900`,
+                    previewUrl: fileItem.previewUrl || `https://drive.google.com/file/d/${fileId}/preview`,
+                    fullImageUrl: fileItem.fullImageUrl || `https://lh3.googleusercontent.com/d/${fileId}=s1600`
+                };
+            });
+        }
+
+        function resolveSingleMediaItem(itemData, index) {
+            const typeLower = (itemData.type || '').toLowerCase();
+
+            // 1. Cek YouTube terlebih dahulu
+            const ytId = getYoutubeId(itemData.url);
+            if (ytId) {
+                return {
+                    id: `single-yt-${index + 1}`,
+                    title: itemData.title || 'Video Highlight',
+                    desc: itemData.desc || '',
+                    category: itemData.category || 'Video',
+                    type: typeLower || 'landscape',
+                    isVideo: true,
+                    source: 'youtube',
+                    youtubeId: ytId,
+                    driveId: null,
+                    thumbUrl: `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`,
+                    fallbackThumb: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+                    previewUrl: `https://www.youtube.com/embed/${ytId}`,
+                    fullImageUrl: `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`
+                };
+            }
+
+            // 2. Cek File Satuan Google Drive (Foto maupun Video)
+            const driveId = getDriveFileId(itemData.drive_id || itemData.url);
+            if (driveId) {
+                const isExplicitPhoto = typeLower === 'photo' || typeLower === 'foto';
+                const isExplicitVideo = ['video', 'landscape', 'portrait', 'reels', 'story', 'square'].includes(typeLower) && !isExplicitPhoto;
+                const isVideo = isExplicitVideo;
+
+                return {
+                    id: `single-drive-${index + 1}`,
+                    title: itemData.title || (isVideo ? 'Video Gallery' : 'Foto Gallery'),
+                    desc: itemData.desc || '',
+                    category: itemData.category || (isVideo ? 'Video' : 'Foto'),
+                    type: typeLower || (isVideo ? 'landscape' : 'photo'),
+                    isVideo: isVideo,
+                    source: 'drive',
+                    youtubeId: null,
+                    driveId: driveId,
+                    thumbUrl: `https://lh3.googleusercontent.com/d/${driveId}=s900`,
+                    fallbackThumb: `https://drive.google.com/thumbnail?id=${driveId}&sz=w900`,
+                    previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+                    fullImageUrl: `https://lh3.googleusercontent.com/d/${driveId}=s1600`
+                };
+            }
+
+            return null;
+        }
+
+        async function loadSettings() {
+            try {
+                const response = await fetch('setting.txt');
+                if (!response.ok) return;
+                const text = await response.text();
+
+                text.trim().split('\n').forEach(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.startsWith('#')) return;
+
+                    const [key, ...valArr] = trimmed.split('|').map(s => s.trim());
+                    const val = valArr.join('|');
+                    if (!key) return;
+
+                    if (key === 'apps_script_url' || key === 'galeri_apps_script_url') {
+                        appsScriptUrl = val;
+                    } else if (key === 'page_title_client') {
+                        document.title = val;
+                    } else if (key === 'social_instagram_url') {
+                        document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = val);
+                    } else {
+                        document.querySelectorAll(`[data-txt="${key}"]`).forEach(el => {
+                            el.innerHTML = val;
+                        });
+                    }
+                });
+            } catch (e) {
+                console.warn('setting.txt tidak termuat.');
+            }
         }
 
         async function loadAboutMe() {
             try {
                 const response = await fetch('aboutme.txt');
+                if (!response.ok) return;
                 const text = await response.text();
                 const lines = text.trim().split('\n');
 
                 lines.forEach(line => {
-                    if(!line.trim() || line.trim().startsWith('#')) return;
+                    if (!line.trim() || line.trim().startsWith('#')) return;
                     const parts = line.split('|').map(s => s.trim());
                     const key = parts[0];
                     const val = parts[1];
 
-                    if (key === 'hp') {
+                    if (key === 'hp' && val) {
                         const cleanHp = val.replace(/[^0-9]/g, '');
                         const waNumber = cleanHp.startsWith('0') ? '62' + cleanHp.slice(1) : cleanHp;
                         const waUrl = `https://wa.me/${waNumber}`;
-                        
+
                         const headerWa = document.getElementById('headerWaBtn');
                         const mobileWa = document.getElementById('mobileWaBtn');
 
@@ -323,7 +609,7 @@
                     }
                 });
             } catch (error) {
-                console.error("Gagal memuat aboutme.txt", error);
+                console.warn('aboutme.txt tidak termuat.');
             }
         }
 
@@ -336,7 +622,7 @@
 
             lines.forEach(line => {
                 const trimmed = line.trim();
-                
+
                 if (trimmed === '///') {
                     if (isMultiLine) {
                         if (currentKey) {
@@ -360,8 +646,18 @@
 
                 const colonIndex = trimmed.indexOf(':');
                 if (colonIndex !== -1) {
-                    const key = trimmed.slice(0, colonIndex).trim().toLowerCase();
+                    const rawKey = trimmed.slice(0, colonIndex).trim().toLowerCase();
                     const val = trimmed.slice(colonIndex + 1).trim();
+
+                    // Normalisasi alias key
+                    let key = rawKey;
+                    if (rawKey === 'folder' || rawKey === 'folder_drive' || rawKey === 'folder_id') key = 'drive_folder';
+                    else if (rawKey === 'description' || rawKey === 'deskripsi') key = 'desc';
+                    else if (rawKey === 'judul') key = 'title';
+                    else if (rawKey === 'kategori') key = 'category';
+                    else if (rawKey === 'tipe') key = 'type';
+                    else if (rawKey === 'link') key = 'url';
+                    else if (rawKey === 'maksimal') key = 'limit';
 
                     if (key in result) {
                         currentKey = key;
@@ -377,26 +673,41 @@
             const urlParams = new URLSearchParams(window.location.search);
             const clientId = urlParams.get('id');
 
-            if (!clientId) {
-                showError();
+            if (!clientId || !clientId.trim()) {
+                showError('ID Klien Belum Dimasukkan', 'Akses halaman ini menggunakan format URL client.html?id=nama-klien atau hubungi Bagusinvisual.');
                 return;
             }
 
             try {
-                const response = await fetch(`client-data/${clientId}.txt`);
+                const response = await fetch(`client-data/${clientId.trim()}.txt`);
                 if (!response.ok) {
-                    showError();
+                    showError('Galeri Tidak Ditemukan', 'Silakan periksa kembali link yang Anda akses atau hubungi Bagusinvisual.');
                     return;
                 }
 
                 const text = await response.text();
+
+                // Pass 1: Cek jika ada apps_script_url khusus di dalam file klien
+                text.split('\n').forEach(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.startsWith('#')) return;
+                    const idx = trimmed.indexOf(':');
+                    if (idx !== -1) {
+                        const k = trimmed.slice(0, idx).trim().toLowerCase();
+                        const v = trimmed.slice(idx + 1).trim();
+                        if ((k === 'apps_script_url' || k === 'script_url' || k === 'gas_url') && v) {
+                            appsScriptUrl = v;
+                        }
+                    }
+                });
+
                 const rawBlocks = text.split(/^---$/m);
 
-                let clientMeta = { 
-                    name: 'Client Project', 
-                    category: 'General Project', 
-                    date: '', 
-                    desc: '', 
+                let clientMeta = {
+                    name: 'Client Project',
+                    category: 'General Project',
+                    date: '',
+                    desc: '',
                     drive: '',
                     vendor_name: '',
                     vendor_ig: '',
@@ -404,29 +715,89 @@
                     vendor_nomor: '',
                     vendor_email: ''
                 };
-                let mediaItems = [];
 
-                rawBlocks.forEach((block) => {
+                const mediaTasks = [];
+
+                rawBlocks.forEach((block, index) => {
                     const trimmedBlock = block.trim();
                     if (!trimmedBlock) return;
 
-                    if (trimmedBlock.toLowerCase().includes('name:') || trimmedBlock.toLowerCase().includes('category:') || trimmedBlock.toLowerCase().includes('vendor_nomor:')) {
+                    const lowerBlock = trimmedBlock.toLowerCase();
+                    const hasMediaField =
+                        lowerBlock.includes('url:') ||
+                        lowerBlock.includes('drive_id:') ||
+                        lowerBlock.includes('drive_folder:') ||
+                        lowerBlock.includes('folder:') ||
+                        lowerBlock.includes('folder_drive:');
+
+                    const hasMetaField =
+                        lowerBlock.includes('name:') ||
+                        lowerBlock.includes('date:') ||
+                        lowerBlock.includes('drive:') ||
+                        lowerBlock.includes('vendor_nomor:') ||
+                        lowerBlock.includes('vendor_name:') ||
+                        lowerBlock.includes('client_ig:');
+
+                    if (hasMetaField && !hasMediaField) {
                         clientMeta = parseBlockText(trimmedBlock, clientMeta);
-                    } else if (trimmedBlock.toLowerCase().includes('url:') || trimmedBlock.toLowerCase().includes('drive_id:')) {
-                        const itemData = parseBlockText(trimmedBlock, { title: '', desc: '', type: 'landscape', url: '', drive_id: '' });
-                        if (itemData.url || itemData.drive_id) mediaItems.push(itemData);
+                    } else if (hasMediaField) {
+                        const itemData = parseBlockText(trimmedBlock, {
+                            id: `client-block-${index + 1}`,
+                            title: '',
+                            desc: '',
+                            category: '',
+                            type: '',
+                            url: '',
+                            drive_id: '',
+                            drive_folder: '',
+                            limit: 0
+                        });
+
+                        itemData.limit = parseInt(itemData.limit, 10) || 0;
+
+                        if (!itemData.drive_folder && itemData.url && itemData.url.includes('/folders/')) {
+                            itemData.drive_folder = itemData.url;
+                        }
+
+                        if (itemData.drive_folder) {
+                            mediaTasks.push(fetchDriveFolderItems(itemData));
+                        } else {
+                            const singleItem = resolveSingleMediaItem(itemData, index);
+                            if (singleItem) {
+                                mediaTasks.push(Promise.resolve([singleItem]));
+                            }
+                        }
                     }
                 });
 
-                renderClientInfo(clientMeta, mediaItems);
-                renderMediaGrid(mediaItems);
+                const settled = await Promise.allSettled(mediaTasks);
+                const collectedMedia = [];
+                const folderErrors = [];
+
+                settled.forEach(res => {
+                    if (res.status === 'fulfilled') {
+                        collectedMedia.push(...res.value);
+                    } else {
+                        folderErrors.push(res.reason?.message || 'Gagal membaca folder Google Drive.');
+                    }
+                });
+
+                if (folderErrors.length > 0) {
+                    folderWarningMessage = folderErrors[0];
+                }
+
+                allClientMedia = collectedMedia;
+
+                renderClientInfo(clientMeta, allClientMedia);
+                renderFilterButtons();
+                renderMediaGrid();
 
                 document.getElementById('heroSection').classList.remove('hidden');
                 document.getElementById('mainContent').classList.remove('hidden');
 
             } catch (error) {
-                console.error("Gagal memuat data client:", error);
-                showError();
+                console.error('Gagal memuat data client:', error);
+                showError('Galeri Tidak Ditemukan', 'Terjadi kesalahan saat membaca data galeri klien.');
             }
         }
 
@@ -434,27 +805,28 @@
             document.title = `${meta.name} — Client Galeri`;
             document.getElementById('clientName').innerText = meta.name;
             document.getElementById('clientCategory').innerText = meta.category;
-            document.getElementById('clientDate').innerHTML = `<i class="fa-regular fa-calendar me-1"></i> ${meta.date || '-'}`;
+            document.getElementById('clientDate').innerHTML = `<i class="fa-regular fa-calendar me-1 text-gallery-accent"></i> ${meta.date || '-'}`;
             document.getElementById('clientDesc').innerHTML = meta.desc;
 
             let bannerSet = false;
 
+            // 1. Prioritas video YouTube untuk background hero bergerak
             for (const item of mediaItems) {
-                const videoId = getYoutubeId(item.url);
-                if (videoId) {
-                    initBgPlayer(videoId);
+                if (item.youtubeId) {
+                    initBgPlayer(item.youtubeId);
                     bannerSet = true;
                     break;
                 }
             }
 
+            // 2. Fallback foto atau thumbnail video Google Drive
             if (!bannerSet) {
                 for (const item of mediaItems) {
-                    const driveId = getDriveFileId(item.drive_id || item.url);
-                    if (driveId) {
+                    if (item.driveId) {
                         const bannerBg = document.getElementById('bannerBg');
                         if (bannerBg) {
-                            bannerBg.style.backgroundImage = `url('https://lh3.googleusercontent.com/d/${driveId}=s1600')`;
+                            const bgUrl = item.isVideo ? item.thumbUrl : (item.fullImageUrl || item.thumbUrl);
+                            bannerBg.style.backgroundImage = `url('${bgUrl}')`;
                         }
                         bannerSet = true;
                         break;
@@ -508,150 +880,227 @@
             }
         }
 
-        function renderMediaGrid(items) {
+        function renderFilterButtons() {
+            const bar = document.getElementById('filterButtonsBar');
+            const photoCount = allClientMedia.filter(i => !i.isVideo).length;
+            const videoCount = allClientMedia.filter(i => i.isVideo).length;
+
+            const customCategories = [...new Set(
+                allClientMedia
+                    .map(i => i.category)
+                    .filter(c => c && !['Foto', 'Video'].includes(c))
+            )];
+
+            const tabs = [
+                { key: 'all', label: `Semua (${allClientMedia.length})` }
+            ];
+
+            if (photoCount > 0) tabs.push({ key: '__photo__', label: `Foto (${photoCount})` });
+            if (videoCount > 0) tabs.push({ key: '__video__', label: `Video (${videoCount})` });
+
+            customCategories.forEach(cat => {
+                const count = allClientMedia.filter(i => i.category === cat).length;
+                tabs.push({ key: cat, label: `${cat} (${count})` });
+            });
+
+            bar.innerHTML = tabs.map(tab => {
+                const isActive = tab.key === currentFilter;
+                return `
+                    <button type="button"
+                            onclick="setClientFilter('${escapeJsAttr(tab.key)}')"
+                            class="${isActive
+                                ? 'bg-gallery-ink text-white font-semibold'
+                                : 'bg-gallery-subtle text-gallery-muted hover:text-gallery-ink font-medium'
+                            } text-xs px-4 py-2 rounded-full transition">
+                        ${escapeHtml(tab.label)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setClientFilter(filterKey) {
+            currentFilter = filterKey;
+            renderFilterButtons();
+            renderMediaGrid();
+        }
+
+        function getAspectClass(type, isVideo) {
+            const t = (type || '').toLowerCase();
+            if (t === 'portrait' || t === 'reels' || t === 'story') return 'aspect-[9/16] object-cover';
+            if (t === 'square') return 'aspect-square object-cover';
+            if (t === 'landscape' || isVideo) return 'aspect-video object-cover';
+            return 'h-auto object-cover';
+        }
+
+        function renderMediaGrid() {
             const container = document.getElementById('portoContainer');
             const counterEl = document.getElementById('mediaCounter');
-            container.innerHTML = '';
+            const keyword = document.getElementById('searchClientInput').value.trim().toLowerCase();
+
+            filteredClientMedia = allClientMedia.filter(item => {
+                if (currentFilter === '__photo__' && item.isVideo) return false;
+                if (currentFilter === '__video__' && !item.isVideo) return false;
+                if (!['all', '__photo__', '__video__'].includes(currentFilter) && item.category !== currentFilter) return false;
+
+                if (keyword) {
+                    const matchTitle = (item.title || '').toLowerCase().includes(keyword);
+                    const matchDesc = (item.desc || '').toLowerCase().includes(keyword);
+                    const matchCat = (item.category || '').toLowerCase().includes(keyword);
+                    if (!matchTitle && !matchDesc && !matchCat) return false;
+                }
+                return true;
+            });
 
             if (counterEl) {
-                counterEl.innerText = `${items.length} Media Item`;
+                counterEl.innerText = `${allClientMedia.length} Media Item`;
             }
 
-            if (items.length === 0) {
-                container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500">Belum ada media yang diunggah di galeri ini.</div>`;
+            if (filteredClientMedia.length === 0) {
+                container.className = 'w-full';
+                const emptyTitle = folderWarningMessage ? 'Folder Google Drive Belum Terhubung' : 'Belum Ada Media Ditemukan';
+                const emptyDesc = folderWarningMessage
+                    ? escapeHtml(folderWarningMessage)
+                    : 'Tidak ada foto atau video yang cocok dengan filter atau kata kunci pencarian saat ini.';
+
+                container.innerHTML = `
+                    <div class="bg-white border border-gallery-line rounded-3xl py-16 px-6 text-center space-y-2">
+                        <p class="font-serif text-xl font-medium text-gallery-ink">${emptyTitle}</p>
+                        <p class="text-xs sm:text-sm text-gallery-muted max-w-lg mx-auto leading-relaxed">${emptyDesc}</p>
+                    </div>
+                `;
                 return;
             }
 
-            items.forEach((item) => {
-                const typeLower = (item.type || '').toLowerCase();
+            container.className = 'columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6';
 
-                if (typeLower === 'photo' || typeLower === 'foto' || item.drive_id) {
-                    const driveId = getDriveFileId(item.drive_id || item.url);
-                    if (!driveId) return;
+            container.innerHTML = filteredClientMedia.map((item, idx) => {
+                const aspectClass = getAspectClass(item.type, item.isVideo);
 
-                    const photoUrl = `https://lh3.googleusercontent.com/d/${driveId}=s1600`;
+                return `
+                    <article onclick="openMediaModal(${idx})"
+                             class="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer border border-gallery-line bg-white hover:border-stone-300 shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-md transition duration-300 animate-modal flex flex-col mb-6">
 
-                    const cardHtml = `
-                        <div onclick="openPhotoModal('${item.title.replace(/'/g, "\\'")}', '${photoUrl}')" 
-                             class="break-inside-avoid group relative rounded-3xl overflow-hidden cursor-pointer border border-brand-border bg-brand-card/90 hover:border-brand-red/50 hover:shadow-2xl hover:shadow-brand-red/10 transition duration-300 animate-modal flex flex-col mb-6">
-                            
-                            <div class="relative w-full overflow-hidden bg-black/40">
-                                <img src="${photoUrl}" 
-                                     alt="${item.title}" 
-                                     loading="lazy"
-                                     class="w-full h-auto object-cover group-hover:scale-105 transition duration-500">
-                                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/20 to-transparent opacity-80 group-hover:opacity-40 transition duration-300"></div>
+                        <div class="relative w-full overflow-hidden bg-gallery-subtle">
+                            <img src="${escapeHtml(item.thumbUrl)}"
+                                 onerror="if('${escapeJsAttr(item.fallbackThumb)}' && this.src !== '${escapeJsAttr(item.fallbackThumb)}'){ this.src='${escapeJsAttr(item.fallbackThumb)}'; }"
+                                 alt="${escapeHtml(item.title)}"
+                                 loading="lazy"
+                                 class="w-full ${aspectClass} group-hover:scale-105 transition duration-500">
+
+                            ${item.category ? `
+                                <span class="absolute top-3 left-3 text-[10px] font-semibold tracking-wider uppercase bg-white/85 backdrop-blur-md text-gallery-ink px-3 py-1 rounded-full shadow-sm">
+                                    ${escapeHtml(item.category)}
+                                </span>
+                            ` : ''}
+
+                            ${item.isVideo ? `
+                                <div class="absolute inset-0 flex items-center justify-center bg-stone-950/15 group-hover:bg-stone-950/25 transition">
+                                    <span class="w-11 h-11 rounded-full bg-white/95 text-gallery-ink group-hover:bg-gallery-accent group-hover:text-white flex items-center justify-center shadow-lg transition duration-200">
+                                        <i class="fa-solid fa-play text-xs translate-x-0.5"></i>
+                                    </span>
+                                </div>
+                            ` : `
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/85 backdrop-blur-md text-gallery-ink flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow-sm">
+                                    <i class="fa-solid fa-expand text-xs"></i>
+                                </span>
+                            `}
+                        </div>
+
+                        <div class="p-4 sm:p-5 space-y-2 relative z-10 bg-white flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif text-base font-semibold text-gallery-ink group-hover:text-gallery-accent transition leading-snug">
+                                    ${escapeHtml(item.title)}
+                                </h3>
+                                ${item.desc ? `<div class="text-xs text-gallery-muted leading-relaxed mt-1">${item.desc}</div>` : ''}
                             </div>
 
-                            <div class="p-5 space-y-2 relative z-10 bg-brand-card flex-grow flex flex-col justify-between">
-                                <div>
-                                    <h4 class="text-sm font-bold text-white group-hover:text-brand-red transition leading-snug">${item.title || 'Foto Gallery'}</h4>
-                                    ${item.desc ? `<div class="text-xs text-slate-400 leading-relaxed mt-1">${item.desc}</div>` : ''}
-                                </div>
-                                
-                                <div class="pt-3 flex items-center gap-2 text-xs text-brand-red font-semibold">
-                                    <i class="fa-solid fa-expand text-sm"></i> <span>Lihat Foto</span>
-                                </div>
+                            <div class="pt-2 flex items-center gap-1.5 text-xs text-gallery-accent font-semibold">
+                                ${item.isVideo
+                                    ? '<i class="fa-solid fa-circle-play text-sm"></i> <span>Putar Video</span>'
+                                    : '<i class="fa-solid fa-expand text-sm"></i> <span>Lihat Foto</span>'
+                                }
                             </div>
                         </div>
-                    `;
-                    container.innerHTML += cardHtml;
-
-                } else {
-                    const videoId = getYoutubeId(item.url);
-                    if (!videoId) return;
-
-                    const embedUrl = `https://www.youtube.com/embed/${videoId}`;
-                    const imgUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
-
-                    let aspectClass = 'aspect-video';
-                    if (typeLower === 'portrait' || typeLower === 'reels' || typeLower === 'story') {
-                        aspectClass = 'aspect-[9/16]';
-                    } else if (typeLower === 'square') {
-                        aspectClass = 'aspect-square';
-                    }
-
-                    const cardHtml = `
-                        <div onclick="openVideoModal('${item.title.replace(/'/g, "\\'")}', '${embedUrl}')" 
-                             class="break-inside-avoid group relative rounded-3xl overflow-hidden cursor-pointer border border-brand-border bg-brand-card/90 hover:border-brand-red/50 hover:shadow-2xl hover:shadow-brand-red/10 transition duration-300 animate-modal flex flex-col mb-6">
-                            
-                            <div class="relative w-full overflow-hidden ${aspectClass} bg-black/40">
-                                <img src="${imgUrl}" 
-                                     onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg';" 
-                                     alt="${item.title}" 
-                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-black/20 to-transparent opacity-80 group-hover:opacity-40 transition duration-300"></div>
-                            </div>
-
-                            <div class="p-5 space-y-2 relative z-10 bg-brand-card flex-grow flex flex-col justify-between">
-                                <div>
-                                    <h4 class="text-sm font-bold text-white group-hover:text-brand-red transition leading-snug">${item.title}</h4>
-                                    ${item.desc ? `<div class="text-xs text-slate-400 leading-relaxed mt-1">${item.desc}</div>` : ''}
-                                </div>
-                                
-                                <div class="pt-3 flex items-center gap-2 text-xs text-brand-red font-semibold">
-                                    <i class="fa-solid fa-circle-play text-sm"></i> <span>Putar Video</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                    container.innerHTML += cardHtml;
-                }
-            });
+                    </article>
+                `;
+            }).join('');
         }
 
-        function showError() {
+        function showError(titleText, descText) {
+            if (titleText) document.getElementById('errorTitle').innerText = titleText;
+            if (descText) document.getElementById('errorDesc').innerText = descText;
             document.getElementById('errorContainer').classList.remove('hidden');
         }
 
-        function openVideoModal(title, videoUrl) {
-            if (bgPlayer && typeof bgPlayer.pauseVideo === 'function') {
-                bgPlayer.pauseVideo();
-            }
-
-            const modal = document.getElementById('mediaModal');
-            const modalBody = document.getElementById('modalBody');
-            const modalTitle = document.getElementById('modalTitle');
-
-            modalTitle.innerText = title;
-            
-            // cc_load_policy=0 untuk menonaktifkan subtitle/caption secara otomatis
-            const cleanEmbedUrl = `${videoUrl}?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&cc_load_policy=0`;
-
-            // Layer penutup div h-16 dihapus total
-            modalBody.innerHTML = `
-                <div class="relative aspect-video w-full overflow-hidden bg-black rounded-b-2xl">
-                    <iframe class="w-full h-full relative z-10" 
-                            src="${cleanEmbedUrl}" 
-                            title="${title}" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                    </iframe>
-                </div>
-            `;
-            
-            modal.classList.remove('hidden');
+        function openMediaModal(index) {
+            if (filteredClientMedia.length === 0) return;
+            currentModalIndex = index;
+            renderModalContent();
+            document.getElementById('mediaModal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
-        function openPhotoModal(title, photoUrl) {
-            const modal = document.getElementById('mediaModal');
-            const modalBody = document.getElementById('modalBody');
-            const modalTitle = document.getElementById('modalTitle');
+        function navigateMediaModal(step) {
+            if (filteredClientMedia.length === 0) return;
+            currentModalIndex = (currentModalIndex + step + filteredClientMedia.length) % filteredClientMedia.length;
+            renderModalContent();
+        }
 
-            modalTitle.innerText = title;
-            modalBody.innerHTML = `<div class="p-4 flex items-center justify-center max-h-[80vh] overflow-hidden"><img src="${photoUrl}" alt="${title}" class="max-h-[75vh] w-auto object-contain rounded-xl shadow-2xl"></div>`;
-            
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+        function renderModalContent() {
+            const item = filteredClientMedia[currentModalIndex];
+
+            document.getElementById('modalIndexBadge').innerText = `${String(currentModalIndex + 1).padStart(3, '0')} / ${String(filteredClientMedia.length).padStart(3, '0')}`;
+            document.getElementById('modalCategoryBadge').innerText = item.category || (item.isVideo ? 'Video' : 'Foto');
+            document.getElementById('modalTitle').innerText = item.title || 'Media Preview';
+            document.getElementById('modalDesc').innerHTML = item.desc || 'Dokumentasi oleh Bagusinvisual';
+            document.getElementById('modalSourceTag').innerText = item.source === 'youtube' ? 'YouTube Player' : 'Google Drive Preview';
+
+            const imgEl = document.getElementById('modalImage');
+            const videoWrap = document.getElementById('modalVideoWrapper');
+
+            if (item.isVideo) {
+                if (bgPlayer && typeof bgPlayer.pauseVideo === 'function') {
+                    bgPlayer.pauseVideo();
+                }
+
+                imgEl.classList.add('hidden');
+                videoWrap.classList.remove('hidden');
+
+                const t = (item.type || '').toLowerCase();
+                if (t === 'portrait' || t === 'reels' || t === 'story') {
+                    videoWrap.className = 'w-full max-w-sm aspect-[9/16] max-h-[62vh] rounded-2xl overflow-hidden bg-stone-950 shadow-lg';
+                } else if (t === 'square') {
+                    videoWrap.className = 'w-full max-w-xl aspect-square max-h-[62vh] rounded-2xl overflow-hidden bg-stone-950 shadow-lg';
+                } else {
+                    videoWrap.className = 'w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-950 shadow-lg';
+                }
+
+                const embedSrc = item.source === 'youtube'
+                    ? `${item.previewUrl}?autoplay=1&modestbranding=1&rel=0&iv_load_policy=3`
+                    : item.previewUrl;
+
+                videoWrap.innerHTML = `
+                    <iframe class="w-full h-full"
+                            src="${escapeHtml(embedSrc)}"
+                            title="${escapeHtml(item.title)}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                    </iframe>
+                `;
+            } else {
+                videoWrap.innerHTML = '';
+                videoWrap.classList.add('hidden');
+                imgEl.src = item.fullImageUrl || item.thumbUrl;
+                imgEl.classList.remove('hidden');
+            }
         }
 
         function closeMediaModal() {
             const modal = document.getElementById('mediaModal');
-            const modalBody = document.getElementById('modalBody');
+            const videoWrap = document.getElementById('modalVideoWrapper');
 
-            modalBody.innerHTML = "";
+            videoWrap.innerHTML = '';
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
 
@@ -661,14 +1110,20 @@
         }
 
         document.addEventListener('keydown', function(e) {
-            if (e.key === "Escape") closeMediaModal();
+            const modalOpen = !document.getElementById('mediaModal').classList.contains('hidden');
+            if (!modalOpen) return;
+            if (e.key === 'Escape') closeMediaModal();
+            if (e.key === 'ArrowRight') navigateMediaModal(1);
+            if (e.key === 'ArrowLeft') navigateMediaModal(-1);
         });
 
-        document.addEventListener("DOMContentLoaded", async () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             await Promise.all([
+                loadSettings(),
                 loadAboutMe(),
                 loadClientData()
             ]);
+            document.getElementById('loadingContainer').classList.add('hidden');
         });
     </script>
 </body>

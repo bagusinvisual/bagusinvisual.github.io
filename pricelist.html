@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Pricelist & Paket Layanan — BAGUSINVISUAL</title>
+    <meta name="description" content="Daftar harga paket dokumentasi pernikahan, prewedding, dan produksi video oleh Bagusinvisual.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#B5835A',
+                            dark: '#FAF9F6',
+                            card: '#FFFFFF',
+                            border: '#E7E5E4'
+                        },
+                        gallery: {
+                            bg: '#FAF9F6',
+                            surface: '#FFFFFF',
+                            subtle: '#F4F2EE',
+                            line: '#E6E2DC',
+                            ink: '#1C1917',
+                            muted: '#78716C',
+                            accent: '#B5835A',
+                            accentHover: '#9E6F49',
+                            accentSoft: '#FBF7F2'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) e.preventDefault();
+        });
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    </script>
+    <style>
+        .bg-gallery-clean {
+            background-color: #FAF9F6;
+            background-image:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(181, 131, 90, 0.08) 0%, transparent 70%);
+        }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card {
+            animation: cardFadeUp 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D6D3CD; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B5835A; }
+    </style>
+</head>
+<body data-page="pricelist" style="background-color: #FAF9F6; color: #1C1917;" class="bg-gallery-bg text-gallery-ink antialiased font-sans selection:bg-gallery-accent selection:text-white bg-gallery-clean min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 w-full bg-white/85 backdrop-blur-xl z-40 border-b border-gallery-line/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 h-16 sm:h-20 flex justify-between items-center">
+            <a href="index.html" data-txt="brand_logo" class="text-base sm:text-lg font-bold tracking-[0.18em] text-gallery-ink uppercase">
+                BAGUS<span class="text-brand-red">INVISUAL</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gallery-muted">
+                <a href="index.html" data-txt="nav_home" class="hover:text-gallery-ink transition-colors">Beranda</a>
+                <a href="galeri.html" data-txt="nav_galeri" class="hover:text-gallery-ink transition-colors">Galeri Karya</a>
+                <a href="pricelist.html" data-txt="nav_pricelist" class="text-gallery-ink font-semibold transition-colors">Pricelist</a>
+                <a href="tentang.html" data-txt="nav_tentang" class="hover:text-gallery-ink transition-colors">Tentang</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <a href="pilih-foto.html" class="hidden sm:inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200/80 border border-gallery-line text-gallery-ink text-xs font-semibold px-4 py-2.5 rounded-full transition">
+                    <i class="fa-regular fa-heart text-gallery-accent"></i>
+                    <span data-txt="nav_portal_btn">Portal Klien</span>
+                </a>
+                <a id="navWaBtn" href="#kontak" target="_blank" class="bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-all shadow-sm flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span data-txt="nav_booking_btn">Booking</span>
+                </a>
+                <button type="button" onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line text-gallery-ink flex items-center justify-center">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenuPanel" class="hidden lg:hidden bg-white border-b border-gallery-line px-6 py-5 space-y-3 text-sm font-medium">
+            <a href="index.html" data-txt="nav_home" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Beranda</a>
+            <a href="galeri.html" data-txt="nav_galeri" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Galeri Karya</a>
+            <a href="pricelist.html" data-txt="nav_pricelist" class="block py-1.5 text-gallery-accent font-semibold">Pricelist</a>
+            <a href="tentang.html" data-txt="nav_tentang" class="block py-1.5 text-gallery-ink hover:text-gallery-accent">Tentang</a>
+            <div class="pt-2 border-t border-gallery-line">
+                <a href="pilih-foto.html" class="inline-flex items-center gap-2 text-xs font-semibold text-gallery-accent">
+                    <i class="fa-regular fa-heart"></i>
+                    <span data-txt="nav_mobile_portal">Portal Pilih Foto Klien</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-28 sm:pt-36 pb-20 px-5 sm:px-10 max-w-7xl mx-auto w-full flex-grow space-y-12">
+
+        <!-- EDITORIAL HEADER -->
+        <section class="max-w-3xl mx-auto text-center space-y-4">
+            <span data-txt="pricelist_badge" class="inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-4 py-1.5 rounded-full">
+                Investment & Packages
+            </span>
+
+            <h1 data-txt="pricelist_title" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-gallery-ink tracking-tight leading-[1.15]">
+                Daftar Harga & Paket Layanan
+            </h1>
+
+            <p data-txt="pricelist_subtitle" class="text-gallery-muted text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                Pilihan paket dokumentasi foto dan video yang transparan. Seluruh paket dapat disesuaikan kembali mengikuti kebutuhan rangkaian acara Anda.
+            </p>
+        </section>
+
+        <!-- FILTER KATEGORI (OTOMATIS MUNCUL JIKA > 1 KATEGORI DI PRICELIST.TXT) -->
+        <div id="categoryFilterWrapper" class="hidden flex justify-center">
+            <div id="categoryFilterBar" class="inline-flex flex-wrap justify-center gap-2 bg-white border border-gallery-line p-2 rounded-full shadow-[0_2px_12px_rgba(28,25,23,0.03)]">
+            </div>
+        </div>
+
+        <!-- LOADING INDICATOR -->
+        <div id="loadingState" class="hidden py-20 text-center space-y-3">
+            <div class="w-10 h-10 border-2 border-gallery-line border-t-gallery-accent rounded-full animate-spin mx-auto"></div>
+            <p class="font-serif text-xl font-medium text-gallery-ink">Memuat daftar paket...</p>
+        </div>
+
+        <!-- GRID DAFTAR PAKET UTAMA -->
+        <section id="packagesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        </section>
+
+        <!-- BAGIAN LAYANAN TAMBAHAN / ADD-ON -->
+        <section id="addonsSection" class="hidden pt-6 space-y-6">
+            <div class="max-w-2xl mx-auto text-center space-y-2">
+                <span data-txt="pricelist_addon_badge" class="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3.5 py-1 rounded-full">
+                    Optional Upgrades
+                </span>
+                <h2 data-txt="pricelist_addon_title" class="font-serif text-2xl sm:text-4xl font-semibold text-gallery-ink">Layanan Tambahan (Add-On)</h2>
+            </div>
+
+            <div id="addonsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            </div>
+        </section>
+
+        <!-- CUSTOM PACKAGE & CATATAN KETENTUAN -->
+        <section id="customSection" class="bg-white border border-gallery-line rounded-3xl p-7 sm:p-10 shadow-[0_4px_24px_rgba(28,25,23,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+                <span data-txt="pricelist_custom_badge" class="text-[11px] font-semibold uppercase tracking-wider text-gallery-accent">Custom Arrangement</span>
+                <h3 data-txt="pricelist_custom_title" class="font-serif text-2xl sm:text-3xl font-semibold text-gallery-ink">Butuh Paket Custom atau Luar Kota?</h3>
+                <p data-txt="pricelist_custom_desc" class="text-xs sm:text-sm text-gallery-muted leading-relaxed">
+                    Kami melayani penyesuaian durasi liputan, penambahan personel kru, maupun dokumentasi luar kota. Konsultasikan rencana acara Anda untuk mendapatkan penawaran terbaik.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <a href="galeri.html" class="inline-flex items-center justify-center gap-2 bg-gallery-subtle hover:bg-stone-200/80 border border-gallery-line text-gallery-ink text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition">
+                    <i class="fa-solid fa-images text-gallery-accent"></i>
+                    <span>Lihat Hasil Karya</span>
+                </a>
+                <a id="customWaBtn" href="#kontak" target="_blank" class="inline-flex items-center justify-center gap-2 bg-gallery-ink hover:bg-gallery-accent text-white text-xs sm:text-sm font-semibold px-7 py-3.5 rounded-full transition shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span data-txt="pricelist_custom_btn">Tanya Paket Custom</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="kontak" class="w-full bg-white border-t border-gallery-line py-14 px-5 sm:px-10 mt-auto">
+        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-gallery-line">
+            <div class="md:col-span-6 space-y-3">
+                <a href="index.html" data-txt="brand_logo" class="text-lg font-bold tracking-[0.18em] text-gallery-ink uppercase">
+                    BAGUS<span class="text-gallery-accent">INVISUAL</span>
+                </a>
+                <p data-txt="cta_subtitle" class="text-gallery-muted text-xs sm:text-sm leading-relaxed max-w-md">
+                    Studio dokumentasi pernikahan, prewedding, dan produksi visual kreatif. Siap mengabadikan momen penting Anda.
+                </p>
+                <div class="pt-1 flex flex-wrap gap-3 text-xs text-gallery-muted">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-location-dot text-gallery-accent"></i>
+                        <span id="footerAlamat">Ponorogo, Jawa Timur</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone text-gallery-accent"></i>
+                        <span id="footerHpText">-</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 space-y-2.5 text-xs">
+                <p data-txt="footer_nav_header" class="font-bold uppercase tracking-wider text-gallery-ink">Navigasi</p>
+                <ul class="space-y-2 text-gallery-muted">
+                    <li><a href="index.html" data-txt="footer_nav_home" class="hover:text-gallery-ink transition">Beranda</a></li>
+                    <li><a href="galeri.html" data-txt="footer_nav_galeri" class="hover:text-gallery-ink transition">Galeri Karya</a></li>
+                    <li><a href="pricelist.html" data-txt="footer_nav_pricelist" class="hover:text-gallery-ink transition">Pricelist</a></li>
+                    <li><a href="tentang.html" data-txt="footer_nav_tentang" class="hover:text-gallery-ink transition">Tentang Founder</a></li>
+                    <li><a href="pilih-foto.html" data-txt="footer_nav_portal" class="hover:text-gallery-ink transition">Portal Pilih Foto Klien</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-3 text-xs">
+                <p data-txt="footer_contact_header" class="font-bold uppercase tracking-wider text-gallery-ink">Hubungi Kami</p>
+                <div class="flex items-center gap-2.5">
+                    <a data-link="instagram" href="https://instagram.com/bagusinvisual" target="_blank" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a id="footerWaLink" href="#" target="_blank" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a id="footerEmailLink" href="#" class="w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gallery-muted gap-3">
+            <p data-txt="footer_copyright">&copy; 2026 BAGUSINVISUAL. All rights reserved.</p>
+            <a href="tentang.html" data-txt="footer_credit" class="hover:text-gallery-ink transition">Bagus Wahyu Widodo — Visual Artist & Editor</a>
+        </div>
+    </footer>
+
+    <!-- SCRIPT ENGINE -->
+    <script>
+        const PRICELIST_FILE = 'aset/pricelist.txt';
+        const SETTING_FILE = 'setting.txt';
+        const ABOUT_FILE = 'aboutme.txt';
+
+        let vendorWaNumber = '';
+        let waBookingMessage = 'Halo Bagusinvisual, saya ingin konsultasi paket dokumentasi dan cek ketersediaan tanggal.';
+        let packageItems = [];
+        let addonItems = [];
+        let showAddons = true;
+        let showCustom = true;
+        let currentCategory = 'all';
+        let loadErrorMsg = '';
+
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobileMenuPanel');
+            const icon = document.getElementById('mobileMenuIcon');
+            panel.classList.toggle('hidden');
+            icon.className = panel.classList.contains('hidden') ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function parseYesNo(val, defaultVal = true) {
+            const normalized = String(val || '').trim().toLowerCase();
+            if (normalized === 'ya' || normalized === 'yes' || normalized === 'true' || normalized === '1') return true;
+            if (normalized === 'tidak' || normalized === 'no' || normalized === 'false' || normalized === '0') return false;
+            return defaultVal;
+        }
+
+        function buildWaUrl(customText) {
+            if (!vendorWaNumber) return '#kontak';
+            return `https://wa.me/${vendorWaNumber}?text=${encodeURIComponent(customText)}`;
+        }
+
+        function updateGlobalWaLinks() {
+            if (!vendorWaNumber) return;
+            document.getElementById('footerWaLink').href = `https://wa.me/${vendorWaNumber}`;
+            document.getElementById('navWaBtn').href = buildWaUrl(waBookingMessage);
+            document.getElementById('customWaBtn').href = buildWaUrl('Halo Bagusinvisual, saya ingin konsultasi paket custom / luar kota. Boleh dibantu infonya?');
+        }
+
+        // =========================================================================
+        // 1. LOAD SETTINGS & KONTAK VENDOR
+        // =========================================================================
+        async function loadSettings() {
+            try {
+                const response = await fetch(SETTING_FILE);
+                if (!response.ok) return;
+                const text = await response.text();
+
+                text.trim().split('\n').forEach(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.startsWith('#')) return;
+
+                    const [key, ...valArr] = trimmed.split('|').map(s => s.trim());
+                    const val = valArr.join('|');
+                    if (!key) return;
+
+                    if (key === 'page_title_pricelist') {
+                        document.title = val;
+                    } else if (key === 'wa_booking_message') {
+                        waBookingMessage = val;
+                        updateGlobalWaLinks();
+                    } else if (key === 'social_instagram_url') {
+                        document.querySelectorAll('[data-link="instagram"]').forEach(el => el.href = val);
+                    } else {
+                        document.querySelectorAll(`[data-txt="${key}"]`).forEach(el => {
+                            el.innerHTML = val;
+                        });
+                    }
+                });
+            } catch (e) {
+                console.warn('setting.txt tidak termuat.');
+            }
+        }
+
+        async function loadStudioContact() {
+            try {
+                const response = await fetch(ABOUT_FILE);
+                if (!response.ok) return;
+                const text = await response.text();
+
+                text.trim().split('\n').forEach(line => {
+                    if (!line.trim() || line.trim().startsWith('#')) return;
+                    const [key, val] = line.split('|').map(s => s.trim());
+
+                    if (key === 'alamat' && val) {
+                        document.getElementById('footerAlamat').innerText = val;
+                    } else if (key === 'hp' && val) {
+                        const cleanHp = val.replace(/[^0-9]/g, '');
+                        vendorWaNumber = cleanHp.startsWith('0') ? '62' + cleanHp.slice(1) : cleanHp;
+                        document.getElementById('footerHpText').innerText = val;
+                        updateGlobalWaLinks();
+                    } else if (key === 'email' && val) {
+                        document.getElementById('footerEmailLink').href = `mailto:${val}`;
+                    }
+                });
+            } catch (e) {
+                console.warn('aboutme.txt tidak termuat.');
+            }
+        }
+
+        // =========================================================================
+        // 2. PARSER ASET/PRICELIST.TXT
+        // =========================================================================
+        function parsePricelistTxt(text) {
+            const blocks = text.split(/^---$/m);
+            const packages = [];
+            const addons = [];
+            let isAddonsVisible = true;
+            let isCustomVisible = true;
+
+            blocks.forEach((block, idx) => {
+                const trimmedBlock = block.trim();
+                if (!trimmedBlock) return;
+
+                const item = {
+                    id: `pkg-${idx + 1}`,
+                    type: 'package',
+                    category: 'Umum',
+                    badge: '',
+                    title: '',
+                    subtitle: '',
+                    price: '',
+                    old_price: '',
+                    features: [],
+                    note: '',
+                    button_text: 'Booking Paket Ini'
+                };
+
+                trimmedBlock.split('\n').forEach(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.startsWith('#')) return;
+
+                    if (trimmed.startsWith('- ')) {
+                        item.features.push(trimmed.slice(2).trim());
+                        return;
+                    }
+
+                    const colonIdx = trimmed.indexOf(':');
+                    if (colonIdx !== -1) {
+                        const key = trimmed.slice(0, colonIdx).trim().toLowerCase();
+                        const val = trimmed.slice(colonIdx + 1).trim();
+
+                        if (key === 'tampilkan tambahan' || key === 'tampilkan tambakan' || key === 'show_addon' || key === 'show_addons') {
+                            isAddonsVisible = parseYesNo(val, true);
+                        } else if (key === 'tampilkan custom' || key === 'show_custom') {
+                            isCustomVisible = parseYesNo(val, true);
+                        } else if (key === 'type' || key === 'tipe') {
+                            item.type = val.toLowerCase();
+                        } else if (key === 'category' || key === 'kategori') {
+                            item.category = val || 'Umum';
+                        } else if (key === 'badge' || key === 'label') {
+                            item.badge = val;
+                        } else if (key === 'title' || key === 'nama' || key === 'paket') {
+                            item.title = val;
+                        } else if (key === 'subtitle' || key === 'deskripsi' || key === 'desc') {
+                            item.subtitle = val;
+                        } else if (key === 'price' || key === 'harga') {
+                            item.price = val;
+                        } else if (key === 'old_price' || key === 'harga_coret') {
+                            item.old_price = val;
+                        } else if (key === 'features' || key === 'fitur' || key === 'fasilitas') {
+                            const splitFeatures = val.split('|').map(f => f.trim()).filter(Boolean);
+                            item.features.push(...splitFeatures);
+                        } else if (key === 'note' || key === 'catatan') {
+                            item.note = val;
+                        } else if (key === 'button_text' || key === 'tombol') {
+                            item.button_text = val;
+                        }
+                    }
+                });
+
+                if (item.title && item.price) {
+                    if (item.type === 'addon' || item.type === 'add-on' || item.type === 'tambahan') {
+                        addons.push(item);
+                    } else {
+                        packages.push(item);
+                    }
+                }
+            });
+
+            return { packages, addons, isAddonsVisible, isCustomVisible };
+        }
+
+        async function loadPricelistData() {
+            try {
+                const res = await fetch(PRICELIST_FILE);
+                if (!res.ok) {
+                    throw new Error(`File ${PRICELIST_FILE} tidak ditemukan (HTTP ${res.status}).`);
+                }
+                const text = await res.text();
+                const parsed = parsePricelistTxt(text);
+                packageItems = parsed.packages;
+                addonItems = parsed.addons;
+                showAddons = parsed.isAddonsVisible;
+                showCustom = parsed.isCustomVisible;
+            } catch (err) {
+                console.error('Gagal memuat pricelist:', err);
+                loadErrorMsg = err.message;
+            }
+        }
+
+        // =========================================================================
+        // 3. RENDER FILTER KATEGORI, KARTU HARGA, ADD-ONS & CUSTOM SECTION
+        // =========================================================================
+        function renderCategoryTabs() {
+            const wrapper = document.getElementById('categoryFilterWrapper');
+            const bar = document.getElementById('categoryFilterBar');
+            const categories = [...new Set(packageItems.map(p => p.category).filter(Boolean))];
+
+            if (categories.length <= 1) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            const allTabs = ['all', ...categories];
+
+            bar.innerHTML = allTabs.map(cat => {
+                const isActive = cat === currentCategory;
+                const label = cat === 'all' ? 'Semua Paket' : cat;
+                return `
+                    <button type="button"
+                            onclick="setCategory('${escapeHtml(cat)}')"
+                            class="${isActive
+                                ? 'bg-gallery-ink text-white font-semibold'
+                                : 'text-gallery-muted hover:text-gallery-ink font-medium'
+                            } text-xs px-4 py-2 rounded-full transition">
+                        ${escapeHtml(label)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            renderCategoryTabs();
+            renderPackages();
+        }
+
+        function renderPackages() {
+            const container = document.getElementById('packagesContainer');
+
+            const visiblePackages = currentCategory === 'all'
+                ? packageItems
+                : packageItems.filter(p => p.category === currentCategory);
+
+            if (visiblePackages.length === 0) {
+                container.className = 'w-full';
+                container.innerHTML = `
+                    <div class="bg-white border border-gallery-line rounded-3xl py-16 px-6 text-center max-w-xl mx-auto space-y-2">
+                        <p class="font-serif text-2xl font-medium text-gallery-ink">Daftar Harga Belum Tersedia</p>
+                        <p class="text-xs sm:text-sm text-gallery-muted">
+                            ${loadErrorMsg ? escapeHtml(loadErrorMsg) : 'Silakan tambahkan daftar paket pada file aset/pricelist.txt.'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (visiblePackages.length === 1) {
+                container.className = 'grid grid-cols-1 max-w-md mx-auto gap-6 items-stretch';
+            } else if (visiblePackages.length === 2) {
+                container.className = 'grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 sm:gap-8 items-stretch';
+            } else {
+                container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch';
+            }
+
+            container.innerHTML = visiblePackages.map((pkg, idx) => {
+                const isFeatured = Boolean(pkg.badge);
+                const waMsg = `Halo Bagusinvisual, saya tertarik dengan *${pkg.title}* (${pkg.price}). Boleh info ketersediaan tanggal dan detailnya?`;
+                const waHref = buildWaUrl(waMsg);
+
+                const featuresHtml = pkg.features.map(feat => `
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-gallery-ink/90 leading-relaxed">
+                        <i class="fa-solid fa-check text-[11px] text-gallery-accent mt-1.5 shrink-0"></i>
+                        <span>${escapeHtml(feat)}</span>
+                    </li>
+                `).join('');
+
+                return `
+                    <article style="animation-delay: ${idx * 70}ms"
+                             class="opacity-0 animate-card relative bg-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition duration-300 ${
+                                isFeatured
+                                    ? 'border-2 border-gallery-accent shadow-[0_12px_36px_rgba(181,131,90,0.14)]'
+                                    : 'border border-gallery-line hover:border-stone-300 shadow-[0_4px_20px_rgba(28,25,23,0.04)]'
+                             }">
+
+                        ${isFeatured ? `
+                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                                <span class="inline-flex items-center gap-1.5 bg-gallery-accent text-white text-[11px] font-semibold uppercase tracking-wider px-4 py-1 rounded-full shadow-sm whitespace-nowrap">
+                                    <i class="fa-solid fa-sparkles text-[10px]"></i>
+                                    ${escapeHtml(pkg.badge)}
+                                </span>
+                            </div>
+                        ` : ''}
+
+                        <div class="space-y-6">
+                            <!-- Header Paket -->
+                            <div class="space-y-2 pb-6 border-b border-gallery-line">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gallery-accent">
+                                        ${escapeHtml(pkg.category)}
+                                    </span>
+                                </div>
+                                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-gallery-ink leading-tight">
+                                    ${escapeHtml(pkg.title)}
+                                </h2>
+                                ${pkg.subtitle ? `
+                                    <p class="text-xs text-gallery-muted leading-relaxed">
+                                        ${escapeHtml(pkg.subtitle)}
+                                    </p>
+                                ` : ''}
+
+                                <div class="pt-3">
+                                    ${pkg.old_price ? `
+                                        <p class="text-xs text-gallery-muted line-through mb-0.5">${escapeHtml(pkg.old_price)}</p>
+                                    ` : ''}
+                                    <p class="font-serif text-3xl sm:text-4xl font-bold text-gallery-ink tracking-tight">
+                                        ${escapeHtml(pkg.price)}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Daftar Fasilitas -->
+                            <ul class="space-y-3">
+                                ${featuresHtml}
+                            </ul>
+                        </div>
+
+                        <!-- Footer Kartu & Tombol Booking -->
+                        <div class="pt-8 mt-8 border-t border-gallery-line space-y-3.5">
+                            ${pkg.note ? `
+                                <p class="text-[11px] text-gallery-muted leading-relaxed flex items-start gap-1.5">
+                                    <i class="fa-regular fa-circle-question text-gallery-accent mt-0.5 shrink-0"></i>
+                                    <span>${escapeHtml(pkg.note)}</span>
+                                </p>
+                            ` : ''}
+
+                            <a href="${waHref}" target="_blank"
+                               class="w-full inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold py-3.5 px-6 rounded-full transition duration-200 ${
+                                   isFeatured
+                                       ? 'bg-gallery-accent hover:bg-gallery-accentHover text-white shadow-sm'
+                                       : 'bg-gallery-ink hover:bg-gallery-accent text-white'
+                               }">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>${escapeHtml(pkg.button_text)}</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderAddons() {
+            const section = document.getElementById('addonsSection');
+            const container = document.getElementById('addonsContainer');
+
+            if (!showAddons || addonItems.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+
+            container.innerHTML = addonItems.map(addon => {
+                const descText = addon.features.join(' • ') || addon.subtitle;
+                const waMsg = `Halo Bagusinvisual, saya ingin menanyakan tambahan layanan *${addon.title}* (${addon.price}).`;
+                const waHref = buildWaUrl(waMsg);
+
+                return `
+                    <div class="bg-white border border-gallery-line hover:border-stone-300 rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-[0_2px_10px_rgba(28,25,23,0.03)] transition">
+                        <div class="space-y-1.5">
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="font-serif text-lg font-semibold text-gallery-ink leading-snug">
+                                    ${escapeHtml(addon.title)}
+                                </h3>
+                                <span class="shrink-0 text-xs font-bold text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3 py-1 rounded-full">
+                                    ${escapeHtml(addon.price)}
+                                </span>
+                            </div>
+                            ${descText ? `<p class="text-xs text-gallery-muted leading-relaxed pt-1">${escapeHtml(descText)}</p>` : ''}
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="${waHref}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gallery-ink hover:text-gallery-accent transition">
+                                <i class="fa-brands fa-whatsapp text-gallery-accent"></i>
+                                <span>Tambahkan ke Paket</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCustomSection() {
+            const section = document.getElementById('customSection');
+            if (!section) return;
+
+            if (!showCustom) {
+                section.classList.add('hidden');
+            } else {
+                section.classList.remove('hidden');
+            }
+        }
+
+        // =========================================================================
+        // 4. INIT PAGE
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('loadingState').classList.remove('hidden');
+
+            await Promise.all([
+                loadSettings(),
+                loadStudioContact(),
+                loadPricelistData()
+            ]);
+
+            document.getElementById('loadingState').classList.add('hidden');
+
+            renderCategoryTabs();
+            renderPackages();
+            renderAddons();
+            renderCustomSection();
+        });
+    </script>
+</body>
+</html>
