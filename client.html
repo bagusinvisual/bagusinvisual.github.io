@@ -257,28 +257,36 @@
                 </div>
             </div>
 
-            <!-- Footer Info & Navigasi Modal -->
-            <div class="px-4 sm:px-6 py-3.5 bg-white border-t border-gallery-line rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <p id="modalDesc" class="text-xs sm:text-sm text-gallery-muted line-clamp-2">Dokumentasi oleh Bagusinvisual</p>
+            <!-- Footer Info, Peringatan Mobile & Navigasi Modal -->
+            <div class="px-4 sm:px-6 py-3.5 bg-white border-t border-gallery-line rounded-b-3xl space-y-3">
+                <!-- Peringatan Khusus Pemutaran Video di HP -->
+                <div id="modalMobileVideoNote" class="hidden md:hidden bg-gallery-accentSoft border border-gallery-accent/25 rounded-xl px-3.5 py-2.5 text-[11px] text-gallery-ink leading-relaxed flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info text-gallery-accent mt-0.5 shrink-0"></i>
+                    <span>Tampilan preview video di HP kurang maksimal. Untuk tampilan penuh dan kualitas terbaik, silakan buka melalui <strong>Desktop/PC</strong> atau langsung klik <strong>Buka di Drive</strong>.</span>
                 </div>
 
-                <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="navigateMediaModal(-1)" class="inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200 text-gallery-ink text-xs font-semibold px-3.5 py-2 rounded-full transition border border-gallery-line">
-                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
-                            <span>Prev</span>
-                        </button>
-                        <button type="button" onclick="navigateMediaModal(1)" class="inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200 text-gallery-ink text-xs font-semibold px-3.5 py-2 rounded-full transition border border-gallery-line">
-                            <span>Next</span>
-                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                        </button>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p id="modalDesc" class="text-xs sm:text-sm text-gallery-muted line-clamp-2">Dokumentasi oleh Bagusinvisual</p>
                     </div>
 
-                    <a id="modalOpenDriveBtn" href="#" target="_blank" class="hidden inline-flex items-center gap-1.5 bg-gallery-ink hover:bg-gallery-accent text-white text-xs font-semibold px-4 py-2 rounded-full transition shadow-sm">
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-                        <span>Buka di Drive</span>
-                    </a>
+                    <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="navigateMediaModal(-1)" class="inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200 text-gallery-ink text-xs font-semibold px-3.5 py-2 rounded-full transition border border-gallery-line">
+                                <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                <span>Prev</span>
+                            </button>
+                            <button type="button" onclick="navigateMediaModal(1)" class="inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200 text-gallery-ink text-xs font-semibold px-3.5 py-2 rounded-full transition border border-gallery-line">
+                                <span>Next</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+
+                        <a id="modalOpenDriveBtn" href="#" target="_blank" class="hidden inline-flex items-center gap-1.5 bg-gallery-ink hover:bg-gallery-accent text-white text-xs font-semibold px-4 py-2 rounded-full transition shadow-sm">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                            <span>Buka di Drive</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1114,10 +1122,15 @@
 
             const imgEl = document.getElementById('modalImage');
             const videoWrap = document.getElementById('modalVideoWrapper');
+            const mobileNoteEl = document.getElementById('modalMobileVideoNote');
 
             if (item.isVideo) {
                 if (bgPlayer && typeof bgPlayer.pauseVideo === 'function') {
                     bgPlayer.pauseVideo();
+                }
+
+                if (mobileNoteEl) {
+                    mobileNoteEl.classList.remove('hidden');
                 }
 
                 imgEl.classList.add('hidden');
@@ -1167,6 +1180,9 @@
             } else {
                 const oldVid = document.getElementById('modalNativeVideo');
                 if (oldVid) oldVid.pause();
+                if (mobileNoteEl) {
+                    mobileNoteEl.classList.add('hidden');
+                }
                 videoWrap.innerHTML = '';
                 videoWrap.classList.add('hidden');
                 imgEl.src = item.fullImageUrl || item.thumbUrl;
@@ -1178,8 +1194,10 @@
             const modal = document.getElementById('mediaModal');
             const videoWrap = document.getElementById('modalVideoWrapper');
             const oldVid = document.getElementById('modalNativeVideo');
+            const mobileNoteEl = document.getElementById('modalMobileVideoNote');
 
             if (oldVid) oldVid.pause();
+            if (mobileNoteEl) mobileNoteEl.classList.add('hidden');
             videoWrap.innerHTML = '';
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
