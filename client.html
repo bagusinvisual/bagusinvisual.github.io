@@ -71,12 +71,12 @@
             transform: translate(-50%, -50%);
         }
 
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.95) translateY(8px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
+        @keyframes modalFadeOnly {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        .animate-modal {
-            animation: modalFadeIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        .animate-modal-safe {
+            animation: modalFadeOnly 220ms ease-out;
         }
 
         ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -221,22 +221,25 @@
                 </div>
             </div>
 
+            <!-- NOTICE JIKA ADA MEDIA LAIN (MISAL TEASER) TAPI FOLDER DRIVE BELUM SIAP -->
+            <p id="folderPendingNotice" class="hidden text-center text-xs sm:text-sm text-gallery-muted bg-white border border-gallery-line rounded-2xl py-4 px-5"></p>
+
             <!-- MASONRY GALLERY -->
             <div id="portoContainer" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
             </div>
         </div>
     </main>
 
-    <!-- LIGHTBOX MODAL (YOUTUBE + GOOGLE DRIVE PHOTO & VIDEO) -->
-    <div id="mediaModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-md">
+    <!-- LIGHTBOX MODAL (MOBILE-SAFE VIDEO & FOTO PREVIEW) -->
+    <div id="mediaModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-stone-950/85">
         <div onclick="closeMediaModal()" class="absolute inset-0"></div>
 
-        <div class="relative w-full max-w-5xl bg-white border border-gallery-line rounded-3xl overflow-hidden shadow-2xl z-10 animate-modal flex flex-col max-h-[92vh]">
+        <div class="relative w-full max-w-4xl bg-white border border-gallery-line rounded-3xl shadow-2xl z-10 animate-modal-safe flex flex-col max-h-[94vh]">
             <!-- Header Modal -->
-            <div class="px-5 sm:px-6 py-3.5 border-b border-gallery-line flex justify-between items-center bg-white">
-                <div class="flex items-center gap-3 min-w-0">
-                    <span id="modalIndexBadge" class="text-[11px] font-semibold bg-gallery-subtle text-gallery-ink border border-gallery-line px-3 py-1 rounded-full">001 / 009</span>
-                    <span id="modalCategoryBadge" class="hidden sm:inline-block text-[11px] font-semibold text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3 py-1 rounded-full">Media</span>
+            <div class="px-4 sm:px-6 py-3.5 border-b border-gallery-line flex justify-between items-center bg-white rounded-t-3xl">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modalIndexBadge" class="text-[11px] font-semibold bg-gallery-subtle text-gallery-ink border border-gallery-line px-3 py-1 rounded-full shrink-0">001 / 009</span>
+                    <span id="modalCategoryBadge" class="hidden sm:inline-block text-[11px] font-semibold text-gallery-accent bg-gallery-accentSoft border border-gallery-accent/25 px-3 py-1 rounded-full shrink-0">Media</span>
                     <h3 id="modalTitle" class="font-serif font-semibold text-base sm:text-lg text-gallery-ink truncate pr-2">Media Preview</h3>
                 </div>
                 <button onclick="closeMediaModal()" class="w-8 h-8 rounded-full bg-gallery-subtle text-gallery-muted hover:text-gallery-ink hover:bg-stone-200 flex items-center justify-center transition shrink-0">
@@ -245,27 +248,38 @@
             </div>
 
             <!-- Area Media Preview -->
-            <div class="relative flex-grow bg-gallery-subtle flex items-center justify-center overflow-hidden min-h-[280px] sm:min-h-[440px] p-2 sm:p-4">
-                <button onclick="navigateMediaModal(-1)" class="absolute left-3 sm:left-5 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-gallery-ink text-gallery-ink hover:text-white flex items-center justify-center transition shadow-md border border-gallery-line">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-
+            <div class="relative flex-grow bg-stone-950 flex items-center justify-center min-h-[260px] sm:min-h-[420px] p-2 sm:p-4">
                 <!-- Preview Foto -->
-                <img id="modalImage" src="" alt="Preview" class="hidden max-h-[62vh] w-auto object-contain select-none rounded-xl shadow-sm">
+                <img id="modalImage" src="" alt="Preview" class="hidden max-h-[62vh] w-auto object-contain select-none rounded-xl">
 
-                <!-- Preview Video (YouTube / Google Drive) -->
-                <div id="modalVideoWrapper" class="hidden w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-950 shadow-lg">
+                <!-- Preview Video (Native HTML5 Stream + Auto-Fallback Google Drive Iframe / YouTube) -->
+                <div id="modalVideoWrapper" class="hidden w-full max-w-3xl aspect-video bg-black">
                 </div>
-
-                <button onclick="navigateMediaModal(1)" class="absolute right-3 sm:right-5 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-gallery-ink text-gallery-ink hover:text-white flex items-center justify-center transition shadow-md border border-gallery-line">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
             </div>
 
-            <!-- Footer Info Modal -->
-            <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-gallery-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <p id="modalDesc" class="text-xs sm:text-sm text-gallery-muted line-clamp-2">Dokumentasi oleh Bagusinvisual</p>
-                <span id="modalSourceTag" class="text-[11px] font-medium text-gallery-muted shrink-0"></span>
+            <!-- Footer Info & Navigasi Modal -->
+            <div class="px-4 sm:px-6 py-3.5 bg-white border-t border-gallery-line rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p id="modalDesc" class="text-xs sm:text-sm text-gallery-muted line-clamp-2">Dokumentasi oleh Bagusinvisual</p>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="navigateMediaModal(-1)" class="inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200 text-gallery-ink text-xs font-semibold px-3.5 py-2 rounded-full transition border border-gallery-line">
+                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                            <span>Prev</span>
+                        </button>
+                        <button type="button" onclick="navigateMediaModal(1)" class="inline-flex items-center gap-1.5 bg-gallery-subtle hover:bg-stone-200 text-gallery-ink text-xs font-semibold px-3.5 py-2 rounded-full transition border border-gallery-line">
+                            <span>Next</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <a id="modalOpenDriveBtn" href="#" target="_blank" class="hidden inline-flex items-center gap-1.5 bg-gallery-ink hover:bg-gallery-accent text-white text-xs font-semibold px-4 py-2 rounded-full transition shadow-sm">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                        <span>Buka di Drive</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -285,7 +299,7 @@
                 <a id="footerVendorWa" href="#" target="_blank" class="hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="WhatsApp Vendor">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
-                <a id="footerVendorEmail" href="#" class="hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Email Vendor">
+                <a id="footerVendorEmail" href="#" target="_blank" class="hidden w-10 h-10 rounded-full bg-gallery-subtle border border-gallery-line flex items-center justify-center text-gallery-ink hover:bg-gallery-ink hover:text-white transition" title="Email Vendor">
                     <i class="fa-solid fa-envelope"></i>
                 </a>
             </div>
@@ -301,6 +315,7 @@
 
     <!-- SCRIPT ENGINE -->
     <script>
+        const FOLDER_NOT_FOUND_TEXT = 'Folder drive belum ditemukan, silahkan refresh halaman secara berkala';
         let appsScriptUrl = 'https://script.google.com/macros/s/AKfycbymRcJn460rlL3Tu-hCGOx8RhXI3tbbEGGOWbfkhxRVHE5_Ms80jKft2PedizzmIC1M/exec';
 
         let bgPlayer = null;
@@ -311,7 +326,7 @@
         let filteredClientMedia = [];
         let currentFilter = 'all';
         let currentModalIndex = 0;
-        let folderWarningMessage = '';
+        let hasFolderWarning = false;
 
         function onYouTubeIframeAPIReady() {
             isYtApiReady = true;
@@ -423,7 +438,6 @@
             return 'landscape';
         }
 
-        // Request JSONP ke Google Apps Script (anti-CORS redirect)
         function requestAppsScriptJsonp(url, timeoutMs = 15000) {
             return new Promise((resolve, reject) => {
                 const cbName = '__gasClientCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
@@ -439,7 +453,7 @@
                     if (settled) return;
                     settled = true;
                     cleanup();
-                    reject(new Error('Koneksi ke Google Apps Script timeout (15 detik).'));
+                    reject(new Error(FOLDER_NOT_FOUND_TEXT));
                 }, timeoutMs);
 
                 window[cbName] = (payload) => {
@@ -455,7 +469,7 @@
                     settled = true;
                     clearTimeout(timer);
                     cleanup();
-                    reject(new Error('Gagal terhubung ke Google Apps Script. Pastikan deployment diatur ke "Anyone".'));
+                    reject(new Error(FOLDER_NOT_FOUND_TEXT));
                 };
 
                 const sep = url.includes('?') ? '&' : '?';
@@ -465,15 +479,15 @@
         }
 
         async function fetchDriveFolderItems(folderBlock) {
-            if (!isAppsScriptConfigured()) {
-                throw new Error('URL Google Apps Script belum diatur.');
+            if (!isAppsScriptConfigured() || !folderBlock.drive_folder) {
+                throw new Error(FOLDER_NOT_FOUND_TEXT);
             }
 
             const endpoint = `${appsScriptUrl.trim()}?folder=${encodeURIComponent(folderBlock.drive_folder)}`;
             const data = await requestAppsScriptJsonp(endpoint);
 
             if (!data || !data.ok) {
-                throw new Error((data && data.error) ? data.error : 'Apps Script gagal membaca folder Google Drive.');
+                throw new Error(FOLDER_NOT_FOUND_TEXT);
             }
 
             const rawFiles = Array.isArray(data.items) ? data.items : [];
@@ -494,6 +508,7 @@
                     source: 'drive',
                     youtubeId: null,
                     driveId: fileId,
+                    viewUrl: fileItem.viewUrl || `https://drive.google.com/file/d/${fileId}/view`,
                     thumbUrl: fileItem.thumbUrl || `https://lh3.googleusercontent.com/d/${fileId}=s900`,
                     fallbackThumb: fileItem.fallbackThumb || `https://drive.google.com/thumbnail?id=${fileId}&sz=w900`,
                     previewUrl: fileItem.previewUrl || `https://drive.google.com/file/d/${fileId}/preview`,
@@ -505,7 +520,6 @@
         function resolveSingleMediaItem(itemData, index) {
             const typeLower = (itemData.type || '').toLowerCase();
 
-            // 1. Cek YouTube terlebih dahulu
             const ytId = getYoutubeId(itemData.url);
             if (ytId) {
                 return {
@@ -518,6 +532,7 @@
                     source: 'youtube',
                     youtubeId: ytId,
                     driveId: null,
+                    viewUrl: itemData.url,
                     thumbUrl: `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg`,
                     fallbackThumb: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
                     previewUrl: `https://www.youtube.com/embed/${ytId}`,
@@ -525,7 +540,6 @@
                 };
             }
 
-            // 2. Cek File Satuan Google Drive (Foto maupun Video)
             const driveId = getDriveFileId(itemData.drive_id || itemData.url);
             if (driveId) {
                 const isExplicitPhoto = typeLower === 'photo' || typeLower === 'foto';
@@ -542,6 +556,7 @@
                     source: 'drive',
                     youtubeId: null,
                     driveId: driveId,
+                    viewUrl: `https://drive.google.com/file/d/${driveId}/view`,
                     thumbUrl: `https://lh3.googleusercontent.com/d/${driveId}=s900`,
                     fallbackThumb: `https://drive.google.com/thumbnail?id=${driveId}&sz=w900`,
                     previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
@@ -649,7 +664,6 @@
                     const rawKey = trimmed.slice(0, colonIndex).trim().toLowerCase();
                     const val = trimmed.slice(colonIndex + 1).trim();
 
-                    // Normalisasi alias key
                     let key = rawKey;
                     if (rawKey === 'folder' || rawKey === 'folder_drive' || rawKey === 'folder_id') key = 'drive_folder';
                     else if (rawKey === 'description' || rawKey === 'deskripsi') key = 'desc';
@@ -687,7 +701,6 @@
 
                 const text = await response.text();
 
-                // Pass 1: Cek jika ada apps_script_url khusus di dalam file klien
                 text.split('\n').forEach(line => {
                     const trimmed = line.trim();
                     if (!trimmed || trimmed.startsWith('#')) return;
@@ -723,12 +736,15 @@
                     if (!trimmedBlock) return;
 
                     const lowerBlock = trimmedBlock.toLowerCase();
-                    const hasMediaField =
-                        lowerBlock.includes('url:') ||
-                        lowerBlock.includes('drive_id:') ||
+                    const hasFolderField =
                         lowerBlock.includes('drive_folder:') ||
                         lowerBlock.includes('folder:') ||
                         lowerBlock.includes('folder_drive:');
+
+                    const hasMediaField =
+                        hasFolderField ||
+                        lowerBlock.includes('url:') ||
+                        lowerBlock.includes('drive_id:');
 
                     const hasMetaField =
                         lowerBlock.includes('name:') ||
@@ -759,8 +775,12 @@
                             itemData.drive_folder = itemData.url;
                         }
 
-                        if (itemData.drive_folder) {
-                            mediaTasks.push(fetchDriveFolderItems(itemData));
+                        if (hasFolderField || itemData.drive_folder) {
+                            if (!itemData.drive_folder) {
+                                hasFolderWarning = true;
+                            } else {
+                                mediaTasks.push(fetchDriveFolderItems(itemData));
+                            }
                         } else {
                             const singleItem = resolveSingleMediaItem(itemData, index);
                             if (singleItem) {
@@ -772,19 +792,14 @@
 
                 const settled = await Promise.allSettled(mediaTasks);
                 const collectedMedia = [];
-                const folderErrors = [];
 
                 settled.forEach(res => {
                     if (res.status === 'fulfilled') {
                         collectedMedia.push(...res.value);
                     } else {
-                        folderErrors.push(res.reason?.message || 'Gagal membaca folder Google Drive.');
+                        hasFolderWarning = true;
                     }
                 });
-
-                if (folderErrors.length > 0) {
-                    folderWarningMessage = folderErrors[0];
-                }
 
                 allClientMedia = collectedMedia;
 
@@ -810,7 +825,6 @@
 
             let bannerSet = false;
 
-            // 1. Prioritas video YouTube untuk background hero bergerak
             for (const item of mediaItems) {
                 if (item.youtubeId) {
                     initBgPlayer(item.youtubeId);
@@ -819,7 +833,6 @@
                 }
             }
 
-            // 2. Fallback foto atau thumbnail video Google Drive
             if (!bannerSet) {
                 for (const item of mediaItems) {
                     if (item.driveId) {
@@ -935,6 +948,7 @@
         function renderMediaGrid() {
             const container = document.getElementById('portoContainer');
             const counterEl = document.getElementById('mediaCounter');
+            const folderNoticeEl = document.getElementById('folderPendingNotice');
             const keyword = document.getElementById('searchClientInput').value.trim().toLowerCase();
 
             filteredClientMedia = allClientMedia.filter(item => {
@@ -955,17 +969,24 @@
                 counterEl.innerText = `${allClientMedia.length} Media Item`;
             }
 
+            if (folderNoticeEl) {
+                if (hasFolderWarning && filteredClientMedia.length > 0) {
+                    folderNoticeEl.innerText = FOLDER_NOT_FOUND_TEXT;
+                    folderNoticeEl.classList.remove('hidden');
+                } else {
+                    folderNoticeEl.classList.add('hidden');
+                }
+            }
+
             if (filteredClientMedia.length === 0) {
                 container.className = 'w-full';
-                const emptyTitle = folderWarningMessage ? 'Folder Google Drive Belum Terhubung' : 'Belum Ada Media Ditemukan';
-                const emptyDesc = folderWarningMessage
-                    ? escapeHtml(folderWarningMessage)
+                const emptyText = (hasFolderWarning || allClientMedia.length === 0)
+                    ? FOLDER_NOT_FOUND_TEXT
                     : 'Tidak ada foto atau video yang cocok dengan filter atau kata kunci pencarian saat ini.';
 
                 container.innerHTML = `
-                    <div class="bg-white border border-gallery-line rounded-3xl py-16 px-6 text-center space-y-2">
-                        <p class="font-serif text-xl font-medium text-gallery-ink">${emptyTitle}</p>
-                        <p class="text-xs sm:text-sm text-gallery-muted max-w-lg mx-auto leading-relaxed">${emptyDesc}</p>
+                    <div class="bg-white border border-gallery-line rounded-3xl py-16 px-6 text-center">
+                        <p class="text-sm sm:text-base text-gallery-muted font-medium">${escapeHtml(emptyText)}</p>
                     </div>
                 `;
                 return;
@@ -978,7 +999,7 @@
 
                 return `
                     <article onclick="openMediaModal(${idx})"
-                             class="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer border border-gallery-line bg-white hover:border-stone-300 shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-md transition duration-300 animate-modal flex flex-col mb-6">
+                             class="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer border border-gallery-line bg-white hover:border-stone-300 shadow-[0_2px_10px_rgba(28,25,23,0.03)] hover:shadow-md transition duration-300 flex flex-col mb-6">
 
                         <div class="relative w-full overflow-hidden bg-gallery-subtle">
                             <img src="${escapeHtml(item.thumbUrl)}"
@@ -1046,6 +1067,33 @@
             renderModalContent();
         }
 
+        function fallbackToDriveIframe() {
+            const item = filteredClientMedia[currentModalIndex];
+            const videoWrap = document.getElementById('modalVideoWrapper');
+            if (!item || !videoWrap) return;
+
+            videoWrap.innerHTML = `
+                <iframe class="w-full h-full bg-black"
+                        src="${escapeHtml(item.previewUrl)}"
+                        title="${escapeHtml(item.title)}"
+                        frameborder="0"
+                        allow="autoplay; encrypted-media; fullscreen"
+                        allowfullscreen>
+                </iframe>
+            `;
+        }
+
+        function applyVideoAspectFrame(videoWrap, typeStr) {
+            const t = (typeStr || '').toLowerCase();
+            if (t === 'portrait' || t === 'reels' || t === 'story') {
+                videoWrap.className = 'w-full max-w-[330px] sm:max-w-sm aspect-[9/16] max-h-[65vh] bg-black mx-auto';
+            } else if (t === 'square') {
+                videoWrap.className = 'w-full max-w-xl aspect-square max-h-[62vh] bg-black mx-auto';
+            } else {
+                videoWrap.className = 'w-full max-w-3xl aspect-video bg-black mx-auto';
+            }
+        }
+
         function renderModalContent() {
             const item = filteredClientMedia[currentModalIndex];
 
@@ -1053,7 +1101,16 @@
             document.getElementById('modalCategoryBadge').innerText = item.category || (item.isVideo ? 'Video' : 'Foto');
             document.getElementById('modalTitle').innerText = item.title || 'Media Preview';
             document.getElementById('modalDesc').innerHTML = item.desc || 'Dokumentasi oleh Bagusinvisual';
-            document.getElementById('modalSourceTag').innerText = item.source === 'youtube' ? 'YouTube Player' : 'Google Drive Preview';
+
+            const openDriveBtn = document.getElementById('modalOpenDriveBtn');
+            if (openDriveBtn) {
+                if (item.source === 'drive' && item.viewUrl) {
+                    openDriveBtn.href = item.viewUrl;
+                    openDriveBtn.classList.remove('hidden');
+                } else {
+                    openDriveBtn.classList.add('hidden');
+                }
+            }
 
             const imgEl = document.getElementById('modalImage');
             const videoWrap = document.getElementById('modalVideoWrapper');
@@ -1065,30 +1122,51 @@
 
                 imgEl.classList.add('hidden');
                 videoWrap.classList.remove('hidden');
+                applyVideoAspectFrame(videoWrap, item.type);
 
-                const t = (item.type || '').toLowerCase();
-                if (t === 'portrait' || t === 'reels' || t === 'story') {
-                    videoWrap.className = 'w-full max-w-sm aspect-[9/16] max-h-[62vh] rounded-2xl overflow-hidden bg-stone-950 shadow-lg';
-                } else if (t === 'square') {
-                    videoWrap.className = 'w-full max-w-xl aspect-square max-h-[62vh] rounded-2xl overflow-hidden bg-stone-950 shadow-lg';
+                if (item.source === 'youtube') {
+                    const embedSrc = `${item.previewUrl}?autoplay=1&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3`;
+                    videoWrap.innerHTML = `
+                        <iframe class="w-full h-full bg-black"
+                                src="${escapeHtml(embedSrc)}"
+                                title="${escapeHtml(item.title)}"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                                allowfullscreen>
+                        </iframe>
+                    `;
                 } else {
-                    videoWrap.className = 'w-full max-w-3xl aspect-video rounded-2xl overflow-hidden bg-stone-950 shadow-lg';
+                    videoWrap.innerHTML = `
+                        <video id="modalNativeVideo"
+                               class="w-full h-full object-contain bg-black"
+                               controls
+                               autoplay
+                               playsinline
+                               webkit-playsinline
+                               preload="metadata"
+                               poster="${escapeHtml(item.thumbUrl)}">
+                            <source src="https://lh3.googleusercontent.com/d/${escapeHtml(item.driveId)}=m22" type="video/mp4">
+                            <source src="https://lh3.googleusercontent.com/d/${escapeHtml(item.driveId)}=m18" type="video/mp4">
+                            <source src="https://drive.google.com/uc?export=download&id=${escapeHtml(item.driveId)}" type="video/mp4" onerror="fallbackToDriveIframe()">
+                        </video>
+                    `;
+
+                    const vidEl = document.getElementById('modalNativeVideo');
+                    if (vidEl) {
+                        vidEl.onloadedmetadata = function() {
+                            if (this.videoHeight > this.videoWidth) {
+                                applyVideoAspectFrame(videoWrap, 'portrait');
+                            } else if (this.videoHeight === this.videoWidth) {
+                                applyVideoAspectFrame(videoWrap, 'square');
+                            } else {
+                                applyVideoAspectFrame(videoWrap, 'landscape');
+                            }
+                        };
+                    }
                 }
-
-                const embedSrc = item.source === 'youtube'
-                    ? `${item.previewUrl}?autoplay=1&modestbranding=1&rel=0&iv_load_policy=3`
-                    : item.previewUrl;
-
-                videoWrap.innerHTML = `
-                    <iframe class="w-full h-full"
-                            src="${escapeHtml(embedSrc)}"
-                            title="${escapeHtml(item.title)}"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen>
-                    </iframe>
-                `;
             } else {
+                const oldVid = document.getElementById('modalNativeVideo');
+                if (oldVid) oldVid.pause();
                 videoWrap.innerHTML = '';
                 videoWrap.classList.add('hidden');
                 imgEl.src = item.fullImageUrl || item.thumbUrl;
@@ -1099,7 +1177,9 @@
         function closeMediaModal() {
             const modal = document.getElementById('mediaModal');
             const videoWrap = document.getElementById('modalVideoWrapper');
+            const oldVid = document.getElementById('modalNativeVideo');
 
+            if (oldVid) oldVid.pause();
             videoWrap.innerHTML = '';
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
