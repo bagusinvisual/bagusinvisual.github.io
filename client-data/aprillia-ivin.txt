@@ -1,0 +1,19 @@
+-----HEADLINE-----
+name: Aprillia & Ivin
+category: Wedding Video
+date: 21 November 2026
+drive: https://drive.google.com/drive/folders/1gaUgscq9hKVFz-1FqfoL-KPAjv12tYYD
+vendor_name: Amreesha Photography
+vendor_ig: https://instagram.com/amreeshaphotography
+desc:
+///
+A Work for Amreesha Photography
+///
+
+-----MEDIA ISI DISINI-----
+---
+
+drive_folder: https://drive.google.com/drive/folders/1gaUgscq9hKVFz-1FqfoL-KPAjv12tYYD
+category: Dokumentasi Akad & Resepsi
+desc: Galeri foto & video dokumentasi lengkap
+---
